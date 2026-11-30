@@ -1,2 +1,5 @@
 markdown==3.11
 pillow
+reportlab>=4.2,<6
+pypdf>=5,<7
+svglib>=1.5,<1.6

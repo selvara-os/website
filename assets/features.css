@@ -38,3 +38,6 @@ body{margin:0;background:#0c1311}
 :root .fx22.fx22.fx22{border-top: 1px solid rgba(233,239,236,0.10)}
 :root .fx23.fx23.fx23{max-width: 1240px; margin: 0 auto; padding: 48px 32px 64px}
 :root .fx24.fx24.fx24{margin: 0; max-width: 720px; font-size: 14px; line-height: 1.6; color: #9fb0a9}
+:root .fx22 nav{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+:root .fx22 nav a{color:#8fd6b4;text-decoration:none}
+:root .fx22 nav a:hover{color:#c4ecd8}

@@ -322,8 +322,17 @@ figcaption{font-size:14px;color:var(--ink-3);margin-top:12px}
   .rings,.ring{animation:none}
   .wp img,.faq summary::after{transition:none}
 }
-/* tally:start */
-.bar .b-ready{flex:17 1 0}
-.bar .b-progress{flex:4 1 0}
-.bar .b-planned{flex:16 1 0}
-/* tally:end */
+
+.shots .frame img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}
+.shots:has(.frame){align-items:start}
+
+@media (max-width:680px){
+  .site-header .wrap{gap:10px;padding-block:8px}
+  .head-right{flex:1;min-width:0}
+  .site-header .nav{
+    flex:1;min-width:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;
+    padding:3px 4px;
+  }
+  .site-header .nav a{flex:none}
+  .head-btns{flex:none}
+}

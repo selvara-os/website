@@ -1,0 +1,16 @@
+{
+  "language": "en",
+  "url": "https://selvaraos.org/",
+  "links": {
+    "project": "https://github.com/selvara-os",
+    "discord": "https://discord.gg/3zVqjyQsq6",
+    "tester_application": "https://forms.gle/Z6By2JMZiq7L3i2GA"
+  },
+  "release": {
+    "name": "SelvaraOS Canopy Beta 1",
+    "status": "planned",
+    "candidate_window": "when it is ready",
+    "candidate_window_title": "When it is ready",
+    "download_url": null
+  }
+}

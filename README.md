@@ -1,66 +1,53 @@
 # SelvaraOS website
 
-Static website for SelvaraOS, published at https://selvaraos.org/.
-No JavaScript, no cookies, no analytics, nothing loaded from other servers.
+English-only static website for SelvaraOS, published at <https://selvaraos.org/>. The site uses no cookies, analytics or third-party assets. A local script powers documentation search.
+
+## Content sources
+
+- `site.json` contains the site language, canonical address, project and community links, and the current release state. Keep a release marked `planned` until a real public download is available. The build rejects a planned release that has a download URL and an available release without one.
+- `pages/index.html` and `pages/features.html` are the authored landing and feature pages. They pass through the same build and image checks as the generated pages.
+- `build.py` creates the privacy, release, screenshots, FAQ, 404, news index, article pages and Atom feed.
+- `news/*.md` contains news posts. A leading underscore keeps a post private; `draft: true` also excludes it.
+- `screenshots/` holds dated Dark and Light screenshot folders. The build creates optimized WebP images and captions from their file names.
+- `assets/` contains the site's local fonts, screenshots and styles.
 
 ## Writing a news post
 
-1. Open the `news` folder on GitHub and click **Add file → Create new file**.
-2. Name it `YYYY-MM-DD-short-name.md`, for example `2026-11-20-dev-beta-1.md`.
-   The part after the date becomes the address: `news/dev-beta-1.html`.
-3. Copy the top block from `news/_template.md`, fill it in and write the post below it in Markdown.
-4. Commit. The site rebuilds and goes online by itself in about a minute (see the **Actions** tab).
+1. Copy `news/_template.md` to `news/YYYY-MM-DD-short-name.md`.
+2. Fill in the title, date and category fields. Remove `draft: true` when the post is ready.
+3. Add optional cover art under `news/img/` and set its path in the post.
 
-Images go in `news/img/` (**Add file → Upload files**). WebP or JPEG, about 1600 px wide.
-
-Fields at the top of a post:
-
-| Field | Required | Notes |
-|---|---|---|
-| `title` | yes | |
-| `date` | yes | `2026-11-20` |
-| `category` | yes | `Release`, `Announcement`, `Behind the scenes` or `Changelog` |
-| `author` | no | defaults to `SelvaraOS team` |
-| `cover` | no | `img/file.webp`, shown at the top of the post and in the news list |
-| `cover_alt` | no | description of the cover image |
-| `summary` | no | shown in the lists and the feed; defaults to the first paragraph |
-| `draft` | no | `draft: true` keeps the post offline |
-
-If something is wrong (a missing field, a misspelled category, an image that doesn't exist),
-the build stops and the Actions tab shows a message that says exactly which file and what to fix.
-The live site stays as it was until the error is fixed.
+The build stops with a file-specific message if required fields, categories or cover images are invalid.
 
 ## Adding screenshots
 
-Screenshots live in `screenshots/`, sorted by theme and by the day they were taken:
+Use this layout:
 
 ```
 screenshots/
-  Dark/
-    2026-11-15/
-      01-desktop.png
-      02-launcher.png
-  Light/
-    2026-11-15/
-      01-desktop.png
+  Dark/2026-11-26/01-desktop.png
+  Light/2026-11-26/01-desktop.png
 ```
 
-- Upload with **Add file → Upload files** into the right `Dark/<date>` or `Light/<date>` folder. PNG, JPEG or WebP, any size.
-- The date folder (`YYYY-MM-DD`) is the day the screenshots were taken. It is shown on the page under every screenshot, newest day first.
-- Inside a day they appear in file-name order, so start names with a number: `01-desktop.png`, `02-search.png`.
-- The caption comes from the name: `03-control-center.png` is shown as "Control Center". Use English words separated by dashes.
-- To remove a screenshot, delete its file.
-- Commit, and the Screenshots page updates by itself in about a minute. A wrong folder name or a broken image stops the build with a message that says which file to fix.
+The date folder is shown on the page. File names determine the order and caption; for example, `03-control-center.png` becomes “Control Center”.
 
-## Building locally
+## Building and previewing
+
+Install the requirements and build the site:
 
 ```
-pip install -r requirements.txt
-python build.py
+python3 -m pip install -r requirements.txt
+python3 build.py
 ```
 
-The result is written to `_site/`.
+The site is written to `_site/`. For a local preview, run `python3 -m http.server 8000 --directory _site` and open <http://localhost:8000/>. Building does not publish or deploy the site.
 
 ## Licence
 
 Code: GPL-3.0-or-later. Wallpapers: CC-BY-SA-4.0.
+
+The feature guide reads its sections from `features.json`. The homepage shows the two latest news posts automatically. When retiring a news post, update the redirect list in `build.py` so old links keep working.
+
+## Documentation and PDF
+
+The site build generates the documentation pages, search index and downloadable PDF from the same Markdown articles. See [the documentation source guide](documentation/README.md) for editing and validation.

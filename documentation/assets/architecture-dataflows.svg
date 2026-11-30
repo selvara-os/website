@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" role="img" aria-labelledby="title desc">
+  <title id="title">SelvaraOS desktop component relationships</title>
+  <desc id="desc">Source-based diagrams for the desktop shell, Settings search, networking, Glass compositor requests, and Assistant requests.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#537267"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="758" rx="20" fill="#f7faf8" stroke="#d7e3dd"/>
+  <text x="28" y="38" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#18221f">Implementation relationships from the checked source tree</text>
+  <text x="28" y="61" font-family="Arial,sans-serif" font-size="12" fill="#60706a">Arrows show code and service boundaries. They do not mean every path is release-verified.</text>
+
+  <g font-family="Arial,sans-serif">
+    <text x="28" y="103" font-size="13" font-weight="700" fill="#156f53">1 · Desktop shell</text>
+    <g fill="#ffffff" stroke="#b7cec2" stroke-width="1.5">
+      <rect x="28" y="116" width="175" height="56" rx="10"/><rect x="255" y="116" width="190" height="56" rx="10"/>
+      <rect x="495" y="116" width="210" height="56" rx="10"/><rect x="755" y="116" width="255" height="56" rx="10"/>
+    </g>
+    <g fill="#18221f" font-size="14" text-anchor="middle">
+      <text x="115" y="149">User input / session</text><text x="350" y="140">Shell QML surfaces</text><text x="350" y="158" font-size="11" fill="#60706a">top bar · dock · panels · desktop</text>
+      <text x="600" y="140">Shell C++ models</text><text x="600" y="158" font-size="11" fill="#60706a">registered in ShellPrivate</text>
+      <text x="882" y="140">KWin + KDE services</text><text x="882" y="158" font-size="11" fill="#60706a">compositor · KRunner · audio · files</text>
+    </g>
+    <g stroke="#537267" stroke-width="2" marker-end="url(#arrow)"><path d="M203 144 H250"/><path d="M445 144 H490"/><path d="M705 144 H750"/></g>
+    <text x="250" y="190" font-size="11" fill="#60706a">shared visual components come from distro-design</text>
+
+    <text x="28" y="229" font-size="13" font-weight="700" fill="#156f53">2 · Settings page search</text>
+    <g fill="#ffffff" stroke="#b7cec2" stroke-width="1.5">
+      <rect x="28" y="242" width="185" height="60" rx="10"/><rect x="255" y="242" width="190" height="60" rx="10"/>
+      <rect x="487" y="242" width="155" height="60" rx="10"/><rect x="685" y="242" width="165" height="60" rx="10"/><rect x="893" y="242" width="117" height="60" rx="10"/>
+    </g>
+    <g fill="#18221f" font-size="12" text-anchor="middle">
+      <text x="120" y="265">Page IDs + layout</text><text x="120" y="283" fill="#60706a" font-size="10">settingsbackend.cpp</text>
+      <text x="350" y="265">pages.tsv + KCM metadata</text><text x="350" y="283" fill="#60706a" font-size="10">build output + installed modules</text>
+      <text x="564" y="276">SettingsRunner</text><text x="767" y="276">KRunner result</text><text x="951" y="265">Settings</text><text x="951" y="283" fill="#60706a" font-size="10">page ID</text>
+    </g>
+    <g stroke="#537267" stroke-width="2" marker-end="url(#arrow)"><path d="M213 272 H250"/><path d="M445 272 H482"/><path d="M642 272 H680"/><path d="M850 272 H888"/></g>
+
+    <text x="28" y="359" font-size="13" font-weight="700" fill="#156f53">3 · Network connections</text>
+    <g fill="#ffffff" stroke="#b7cec2" stroke-width="1.5">
+      <rect x="90" y="372" width="245" height="58" rx="10"/><rect x="397" y="372" width="270" height="58" rx="10"/><rect x="730" y="372" width="240" height="58" rx="10"/>
+    </g>
+    <g fill="#18221f" font-size="13" text-anchor="middle">
+      <text x="212" y="396">Shell panel or Settings page</text><text x="212" y="414" fill="#60706a" font-size="10">two separate QML views</text>
+      <text x="532" y="396">Plasma NetworkManagement</text><text x="532" y="414" fill="#60706a" font-size="10">models · proxy · Handler</text>
+      <text x="850" y="405">System network service</text>
+    </g>
+    <g stroke="#537267" stroke-width="2" marker-end="url(#arrow)"><path d="M335 401 H392"/><path d="M667 401 H725"/></g>
+
+    <text x="28" y="486" font-size="13" font-weight="700" fill="#156f53">4 · Glass and compositing</text>
+    <g fill="#ffffff" stroke="#b7cec2" stroke-width="1.5">
+      <rect x="90" y="499" width="210" height="58" rx="10"/><rect x="360" y="499" width="195" height="58" rx="10"/><rect x="615" y="499" width="220" height="58" rx="10"/><rect x="880" y="499" width="110" height="58" rx="10"/>
+    </g>
+    <g fill="#18221f" font-size="13" text-anchor="middle">
+      <text x="195" y="523">Shell QML surface</text><text x="195" y="541" fill="#60706a" font-size="10">shared design tokens</text>
+      <text x="457" y="533">GlassArea region</text>
+      <text x="725" y="523">Compositor effect API</text><text x="725" y="541" fill="#60706a" font-size="10">Wayland protocols / X11 effect</text>
+      <text x="935" y="533">KWin</text>
+    </g>
+    <g stroke="#537267" stroke-width="2" marker-end="url(#arrow)"><path d="M300 528 H355"/><path d="M555 528 H610"/><path d="M835 528 H875"/></g>
+
+    <text x="28" y="613" font-size="13" font-weight="700" fill="#156f53">5 · Optional Assistant request</text>
+    <g fill="#ffffff" stroke="#b7cec2" stroke-width="1.5">
+      <rect x="28" y="626" width="182" height="58" rx="10"/><rect x="250" y="626" width="200" height="58" rx="10"/>
+      <rect x="490" y="626" width="205" height="58" rx="10"/><rect x="738" y="626" width="272" height="58" rx="10"/>
+    </g>
+    <g fill="#18221f" font-size="12" text-anchor="middle">
+      <text x="119" y="650">Ask UI + consent</text><text x="119" y="668" fill="#60706a" font-size="10">Search or Assistant</text>
+      <text x="350" y="650">AskClient + AskProtocol</text><text x="350" y="668" fill="#60706a" font-size="10">validate and stream</text>
+      <text x="592" y="650">KWallet key or loopback</text><text x="592" y="668" fill="#60706a" font-size="10">only when sending</text>
+      <text x="874" y="650">Chosen provider / local server</text><text x="874" y="668" fill="#60706a" font-size="10">HTTPS or loopback HTTP</text>
+    </g>
+    <g stroke="#537267" stroke-width="2" marker-end="url(#arrow)"><path d="M210 655 H245"/><path d="M450 655 H485"/><path d="M695 655 H733"/></g>
+  </g>
+</svg>

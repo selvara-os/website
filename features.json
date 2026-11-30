@@ -1,0 +1,56 @@
+{
+  "Desktop and navigation": [
+    [
+      "Taskbar",
+      "Default on new installs. It brings the app menu, app icons, live activity and system controls into one bar."
+    ],
+    [
+      "Dock layouts",
+      "Settings also offers a dock with or without a top bar. Existing users keep their layout when updating."
+    ],
+    [
+      "App menu and launcher",
+      "Open pinned apps from the app menu or use the full screen launcher."
+    ],
+    [
+      "Selvara Search",
+      "Find apps, files and settings from one field."
+    ]
+  ],
+  "Everyday controls": [
+    [
+      "Control Center",
+      "Find quick settings such as dark mode, Night Light, sound and brightness."
+    ],
+    [
+      "Live activity",
+      "The taskbar activity pill gives you access to media and a running timer."
+    ],
+    [
+      "Notifications",
+      "See incoming banners and open notification history from the taskbar."
+    ],
+    [
+      "Desktop widgets",
+      "Development screenshots show timers, a calculator, media and system monitors on the desktop."
+    ]
+  ],
+  "Apps and system tools": [
+    [
+      "Selvara Files",
+      "Browse folders in a view with a sidebar and file previews."
+    ],
+    [
+      "Selvara Settings",
+      "Change the desktop layout and find display, accessibility and system options."
+    ],
+    [
+      "Rings",
+      "The development build shows a timeline of system snapshots and their details."
+    ],
+    [
+      "Migration Assistant",
+      "The development build shows an option to look for files and settings on another Linux installation."
+    ]
+  ]
+}
