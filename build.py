@@ -33,6 +33,8 @@ SITE_URL = SITE["url"]
 GITHUB = SITE["links"]["project"]
 DISCORD = SITE["links"]["discord"]
 TICKET = SITE["links"]["ticket"]
+JOIN = SITE["links"]["discord_join"]
+DISCORD_MARK = '<svg viewBox="13 17 38 30" aria-hidden="true"><path fill="currentColor" d="M 26.84 18.00 C 24.27 18.45 21.80 19.24 19.51 20.32 C 19.49 20.32 19.48 20.34 19.46 20.36 C 14.80 27.47 13.52 34.41 14.14 41.27 C 14.15 41.30 14.16 41.33 14.19 41.35 C 17.27 43.66 20.25 45.06 23.18 45.99 C 23.23 46.00 23.28 45.99 23.31 45.95 C 24.00 44.98 24.62 44.19 25.15 43.12 C 25.18 43.05 25.15 42.98 25.08 42.95 C 24.10 42.57 23.17 42.11 22.28 41.59 C 22.21 41.55 22.20 41.44 22.26 41.39 C 22.45 41.25 22.64 41.10 22.82 40.95 C 22.85 40.92 22.90 40.91 22.94 40.93 C 28.83 43.68 35.21 43.68 41.03 40.93 C 41.07 40.91 41.11 40.92 41.15 40.94 C 41.33 41.10 41.52 41.25 41.71 41.39 C 41.77 41.44 41.77 41.55 41.69 41.59 C 40.80 42.12 39.87 42.58 38.89 42.95 C 38.82 42.98 38.79 43.05 38.83 43.12 C 39.37 44.18 39.98 44.98 40.66 45.95 C 40.69 45.99 40.74 46.00 40.79 45.99 C 43.73 45.06 46.71 43.66 49.79 41.35 C 49.82 41.33 49.84 41.30 49.84 41.27 C 50.59 33.34 48.58 26.46 44.51 20.36 C 44.50 20.34 44.49 20.32 44.47 20.32 C 42.18 19.24 39.72 18.45 37.14 18.00 C 37.10 17.99 37.05 18.01 37.02 18.05 C 36.71 18.63 36.36 18.70 36.11 19.28 C 33.35 18.86 30.59 18.86 27.88 19.28 C 27.64 18.68 27.27 18.63 26.96 18.05 C 26.93 18.01 26.88 17.99 26.84 18.00 z M 25.49 31 C 27.46 31 29.03 32.58 29 34.5 C 29 36.42 27.44 38 25.49 38 C 23.57 38 22 36.42 22 34.5 C 22 32.57 23.54 31 25.49 31 z M 38.5 31 C 40.46 31 42.03 32.58 42 34.5 C 42.00 36.42 40.46 38 38.5 38 C 36.58 38 35 36.42 35 34.5 C 35 32.57 36.55 31 38.5 31 z"/></svg>'
 TESTER_FORM = SITE["links"]["tester_application"]
 RELEASE_NAME = RELEASE["name"]
 RELEASE_WINDOW = RELEASE["candidate_window"]
@@ -104,7 +106,7 @@ def page(file, title, desc, body, current=None, og_image="assets/img/og.png"):
             f'<li><a href="{href if href.startswith("https:") else base + href}"{" rel=\"noopener\"" if href.startswith("https:") else ""}>{label}</a></li>'
             for href, label in items) + "</ul></div>"
         for title, items in FOOTER)
-    cta = f'<a class="btn btn-primary btn-sm head-cta" href="{base}download.html">Download</a>'
+    cta = f'<a class="btn btn-quiet btn-sm head-discord" href="{JOIN}" rel="noopener" aria-label="Join our Discord server">{DISCORD_MARK}<span>Discord</span></a><a class="btn btn-primary btn-sm head-cta" href="{base}download.html">Download</a>'
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -141,7 +143,7 @@ def page(file, title, desc, body, current=None, og_image="assets/img/og.png"):
     <a class="brand" href="{base}index.html" aria-label="SelvaraOS home">{LOGO}<span class="word">Selvara<span class="os">OS</span></span></a>
     <nav class="nav" aria-label="Main">{links}</nav>
     <div class="head-right">{cta}
-      <details class="mnav"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu">{all_links}<a href="{GITHUB}" rel="noopener">GitHub</a><a href="{DISCORD}" rel="noopener">Discord</a></nav></details>
+      <details class="mnav"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu">{all_links}<a href="{GITHUB}" rel="noopener">GitHub</a><a href="{JOIN}" rel="noopener">Discord</a></nav></details>
     </div>
   </div>
 </header>

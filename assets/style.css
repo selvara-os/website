@@ -54,6 +54,8 @@ code,pre{font-family:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consol
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current]{color:var(--ink);background:rgba(236,246,240,.1)}
 .head-right{display:flex;align-items:center;gap:8px}
+.head-discord{gap:8px}
+.head-discord svg{width:20px;height:16px;flex:none}
 .mnav{display:none;position:relative}
 .mnav summary{display:grid;place-content:center;gap:6px;width:42px;height:42px;border-radius:50%;cursor:pointer;list-style:none}
 .mnav summary::-webkit-details-marker{display:none}
@@ -219,6 +221,8 @@ dialog.lb p{position:fixed;inset:auto 20px 20px;text-align:center;color:var(--in
   .nav{display:none}
   .mnav{display:block}
   .head-right{margin-left:auto}
+  .head-discord{width:42px;padding:0;justify-content:center}
+  .head-discord span{display:none}
   .site-header .wrap{max-width:none}
   .chapter-head,.split{grid-template-columns:minmax(0,1fr)}
   .split .sec-head{position:static}
@@ -228,6 +232,14 @@ dialog.lb p{position:fixed;inset:auto 20px 20px;text-align:center;color:var(--in
   .foot-brand{grid-column:1/-1}
   .news-item .txt{grid-template-columns:minmax(0,1fr)}
   .news-item .meta{flex-direction:row;padding:0}
+}
+@media (max-width:480px){
+  .site-header .wrap{gap:8px;padding:0 6px 0 14px}
+  .brand{gap:8px;font-size:17px}
+  .brand svg{width:25px;height:25px}
+  .head-right{gap:4px}
+  .head-right .btn-sm{padding-inline:14px}
+  .head-right .head-discord{width:38px;padding:0}
 }
 @media (max-width:620px){
   body{font-size:16px}
