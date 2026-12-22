@@ -13,46 +13,26 @@
     </div>
 
     <div class="deskstage">
-      <div class="desk" data-desk data-state="idle">
+      <div class="desk" data-desk>
         <img class="desk-base" src="assets/desk/base.webp" width="2560" height="1600" alt="The SelvaraOS desktop: a forest road, a few widgets and a floating glass taskbar." >
-        <img class="widget w-cal" src="assets/desk/cal.webp" alt="">
-        <img class="widget w-pad" src="assets/desk/pad.webp" alt="">
-
-        <div class="dwin w-files" data-win="files"><img src="assets/desk/files.webp" alt="Files window"><button type="button" class="x" aria-label="Close Files"></button></div>
-        <div class="dwin w-store" data-win="store"><img src="assets/desk/store.webp" alt="Store window"><button type="button" class="x" aria-label="Close Store"></button></div>
-        <div class="dwin w-settings" data-win="settings"><img src="assets/desk/settings.webp" alt="Settings window"><button type="button" class="x" aria-label="Close Settings"></button></div>
-        <div class="dwin w-term" data-win="term"><img src="assets/desk/term.webp" alt="Terminal window"><button type="button" class="x" aria-label="Close Terminal"></button></div>
-        <div class="dwin w-calc" data-win="calc"><img src="assets/desk/calc.webp" alt="Calculator window"><button type="button" class="x" aria-label="Close Calculator"></button></div>
-
-        <img class="panel p-start" src="assets/desk/start.webp" alt="">
-        <img class="panel p-sbar" src="assets/desk/sbar.webp" alt="">
-        <img class="panel p-sres" src="assets/desk/sres.webp" alt="">
-        <img class="panel p-control" src="assets/desk/control.webp" alt="">
-        <img class="panel p-noti" src="assets/desk/noti.webp" alt="">
-
-        <button type="button" class="hot h-start" data-panel="start" aria-label="Open the Start menu"></button>
-        <button type="button" class="hot h-files" data-open="files" aria-label="Open Files"></button>
-        <button type="button" class="hot h-store" data-open="store" aria-label="Open the Store"></button>
-        <button type="button" class="hot h-settings" data-open="settings" aria-label="Open Settings"></button>
-        <button type="button" class="hot h-term" data-open="term" aria-label="Open Terminal"></button>
-        <button type="button" class="hot h-status" data-panel="control" aria-label="Open Control Center"></button>
-        <button type="button" class="hot h-clock" data-panel="noti" aria-label="Open notifications"></button>
       </div>
     </div>
 
     <div class="caps" aria-live="polite">
-      <div class="cap" data-cap="start"><h2>Everything starts here.</h2><p>Pinned apps, recent files and your account, one click from the corner.</p></div>
+      <div class="cap" data-cap="start"><h2>Everything starts here.</h2><p>Your apps and your account, one click from the corner.</p></div>
       <div class="cap" data-cap="search"><h2>Type and it's there.</h2><p>Apps, files, settings and quick sums from a single field.</p></div>
-      <div class="cap" data-cap="control"><h2>The switches you use.</h2><p>Network, dark mode, Night Light, brightness and sound.</p></div>
+      <div class="cap" data-cap="pill"><h2>Meet the Activity Pill.</h2><p>Timers, downloads and music live in the bar. Click it, pause it, swap the cards.</p></div>
+      <div class="cap" data-cap="control"><h2>The switches you use.</h2><p>Try them: Night Light, dark mode, brightness, sound.</p></div>
       <div class="cap" data-cap="noti"><h2>Quiet unless it matters.</h2><p>What happened, in one place, right above the clock.</p></div>
-      <div class="cap" data-cap="apps"><h2>The apps are included.</h2><p>Go on: drag a window, close it, click the taskbar. It works.</p></div>
+      <div class="cap" data-cap="apps"><h2>The apps are included.</h2><p>Go on: drag a window, close it, open the Start menu. It works.</p></div>
     </div>
     <div class="dots" role="group" aria-label="Tour steps">
       <button type="button" data-goto="0" aria-label="Start menu"></button>
       <button type="button" data-goto="1" aria-label="Search"></button>
-      <button type="button" data-goto="2" aria-label="Control Center"></button>
-      <button type="button" data-goto="3" aria-label="Notifications"></button>
-      <button type="button" data-goto="4" aria-label="Apps"></button>
+      <button type="button" data-goto="2" aria-label="Activity Pill"></button>
+      <button type="button" data-goto="3" aria-label="Control Center"></button>
+      <button type="button" data-goto="4" aria-label="Notifications"></button>
+      <button type="button" data-goto="5" aria-label="Apps"></button>
     </div>
   </div>
 </section>
@@ -76,23 +56,21 @@
 </section>
 
 <section class="wrap sec pill-sec" data-pill>
-  <div class="pill-head rise">
+  <div class="pill-text">
     <h2 class="h2">The taskbar knows what you're waiting for.</h2>
-    <p class="lead">Start a timer or a download and it appears in the Activity Pill, right in the bar. Click it for the controls. When nothing is going on, it isn't there.</p>
+    <p class="lead">Start a recording, a timer or a song and it appears in the Activity Pill, right in the bar. When nothing is going on, it isn't there.</p>
+    <div class="pill-tabs" role="group" aria-label="Parts of the recording">
+      <button type="button" data-seek="0"><strong>One pill, many things</strong><span>A second activity waits in the bubble. Scroll to switch.</span></button>
+      <button type="button" data-seek="1.7"><strong>Click it for the controls</strong><span>Play, skip or open the volume mixer from the bar.</span></button>
+      <button type="button" data-seek="4.6"><strong>Swap the cards</strong><span>Pick another activity and it moves to the front.</span></button>
+      <button type="button" data-seek="8.6"><strong>Back into the bar</strong><span>Close it and it shrinks into the pill, still counting.</span></button>
+    </div>
   </div>
-  <div class="pill-stage rise">
-    {{piece:pill-timer:is-on:A 15 minute timer in the Activity Pill, with Pause, one more minute and Cancel. A download waits in a small bubble next to it.}}
-    {{piece:pill-download::A download in the Activity Pill, with its size, speed and time left}}
-    {{piece:pill-record::A screen recording in the Activity Pill, with the time and a Stop button}}
-    {{piece:pill-keep::Keep Awake in the Activity Pill, with the time left}}
-  </div>
-  <div class="pill-tabs" role="group" aria-label="What the Activity Pill shows">
-    <button type="button" data-show="0" aria-pressed="true"><strong>Timer</strong><span>Pause it or add a minute. A second activity waits in the bubble.</span></button>
-    <button type="button" data-show="1" aria-pressed="false"><strong>Downloads and copies</strong><span>Speed, time left, and a button to the folder.</span></button>
-    <button type="button" data-show="2" aria-pressed="false"><strong>Screen recording</strong><span>The time so far, and one button to stop.</span></button>
-    <button type="button" data-show="3" aria-pressed="false"><strong>Keep Awake</strong><span>The screen stays on until the time you chose.</span></button>
-  </div>
-  <p class="pill-more">It does the same for music, calls, Focus sessions, a low battery and files you set aside for later. If something is using your microphone or camera, you see a coloured dot.</p>
+  <figure class="pill-film">
+    <video src="assets/video/pill.mp4" width="514" height="516" poster="assets/video/pill.webp" muted loop playsinline preload="metadata" aria-label="A screen recording of the Activity Pill switching between music, a screen recording and Keep Awake"></video>
+    <button type="button" class="film-btn" aria-label="Pause the video"></button>
+  </figure>
+  <p class="pill-more">It does the same for downloads, calls, Focus sessions, a low battery and files you set aside for later. If something is using your microphone or camera, you see a coloured dot.</p>
 </section>
 
 <section class="wrap sec bar-sec">

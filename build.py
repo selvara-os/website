@@ -73,6 +73,8 @@ LOGO = rings()
 STYLE_VERSION = hashlib.sha256((SRC / "assets/style.css").read_bytes()).hexdigest()[:12]
 JS_VERSION = hashlib.sha256((SRC / "assets/site.js").read_bytes()).hexdigest()[:12]
 HOME_CSS_VERSION = hashlib.sha256((SRC / "assets/home.css").read_bytes()).hexdigest()[:12]
+OS_CSS_VERSION = hashlib.sha256((SRC / "assets/os.css").read_bytes()).hexdigest()[:12]
+OS_JS_VERSION = hashlib.sha256((SRC / "assets/os.js").read_bytes()).hexdigest()[:12]
 HOME_JS_VERSION = hashlib.sha256((SRC / "assets/home.js").read_bytes()).hexdigest()[:12]
 NAV = [("features.html", "Features"), ("screenshots.html", "Screenshots"),
        ("privacy.html", "Privacy"), ("documentation/index.html", "Docs")]
@@ -92,8 +94,8 @@ def page(file, title, desc, body, current=None, og_image="assets/img/og.png"):
     docs_css = f'<link rel="stylesheet" href="{base}assets/documentation.css">' if file.startswith("documentation/") else ""
     search_script = f'<script src="{base}assets/documentation.js" defer></script>' if file == "documentation/index.html" else ""
     home = file == "index.html"
-    home_css = f'<link rel="stylesheet" href="{base}assets/home.css?v={HOME_CSS_VERSION}">' if home else ""
-    home_js = f'<script src="{base}assets/home.js?v={HOME_JS_VERSION}" defer></script>' if home else ""
+    home_css = f'<link rel="stylesheet" href="{base}assets/home.css?v={HOME_CSS_VERSION}"><link rel="stylesheet" href="{base}assets/os.css?v={OS_CSS_VERSION}">' if home else ""
+    home_js = f'<script src="{base}assets/os.js?v={OS_JS_VERSION}" defer></script><script src="{base}assets/home.js?v={HOME_JS_VERSION}" defer></script>' if home else ""
     body_class = ' class="home"' if home else ""
     def nav_links(items):
         return "".join(f'<a href="{base}{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>'

@@ -12,42 +12,48 @@
   var desk = story.querySelector('[data-desk]');
   var caps = story.querySelectorAll('.cap');
   var dots = story.querySelectorAll('.dots button');
-  var wins = desk.querySelectorAll('.dwin');
+  var os = new SelvaraOS(desk);
 
-  var STEPS = ['start', 'search', 'control', 'noti', 'apps'];
+  var STEPS = ['start', 'search', 'pill', 'control', 'noti', 'apps'];
   var LEAD = 0.14;           // share of the scroll spent on the headline
-  var APPS = ['files', 'calc', 'term'];
-  var step = -1, timers = [], front = 20;
+  var step = -1, timers = [];
+  // On phones the desktop is shown closer: where to look at each step.
+  var LOOK = { start: [110, 252], search: [376, 90], pill: [770, 270], control: [905, 270], noti: [905, 270], apps: [905, 40], idle: [500, 270] };
 
-  function win(name) { return desk.querySelector('[data-win="' + name + '"]'); }
-  function raise(el) { el.style.zIndex = String(++front); if (front > 29) { restack(el); } }
-  // Keep window numbers below the panels, without changing their order.
-  function restack(top) {
-    var list = Array.prototype.slice.call(wins).sort(function (a, b) { return (a.style.zIndex || 0) - (b.style.zIndex || 0); });
-    front = 10;
-    list.forEach(function (e) { if (e !== top) e.style.zIndex = String(++front); });
-    top.style.zIndex = String(++front);
-  }
-  function closeAll() {
-    wins.forEach(function (e) { e.classList.remove('is-open'); e.style.left = ''; e.style.top = ''; });
-  }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function later(ms, fn) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
+  function look(name) {
+    os.small = flat.matches;
+    var e = desk.querySelector('.sos'), p = LOOK[name] || LOOK.idle;
+    e.style.transform = flat.matches ? 'translate(calc(var(--u)*' + -p[0] + '),calc(var(--u)*' + -p[1] + '))' : '';
+  }
 
   function show(n) {
     if (n === step) return;
     step = n;
     clearTimers();
-    closeAll();
+    os.reset(); os.rearm();
     var name = STEPS[n];
-    desk.dataset.state = name === 'apps' || !name ? 'idle' : name;
-    if (name === 'apps') {
-      APPS.forEach(function (a, i) {
-        timers.push(setTimeout(function () { var e = win(a); e.classList.add('is-open'); raise(e); }, reduce ? 0 : i * 180));
-      });
-    }
+    look(name);
+    if (name === 'apps') ['files', 'term', 'calc'].forEach(function (a, i) { later(120 + i * 200, function () { os.open(a); }); });
+    else if (name === 'pill') {
+      os.start('timer', true);
+      later(500, function () { os.start('download', true); });
+      later(1000, function () { os.start('music', true); });
+      later(1700, function () { if (!os.panel()) os.show('pop'); });
+      later(3600, function () { if (os.panel() === 'pop') os.lead('timer'); });
+      later(5400, function () { if (os.panel() === 'pop') os.lead('download'); });
+    } else if (name === 'search') {
+      later(60, function () { os.show('search'); });
+      later(1500, function () { if (os.panel() === 'sbar') os.type('ca'); });
+      later(1700, function () { if (os.panel() === 'sbar') os.type('cal'); });
+      later(3400, function () { if (os.panel() === 'sbar') os.type('128 × 4'); });
+    } else if (name) later(60, function () { os.show(name); });
     caps.forEach(function (c) { c.classList.toggle('is-on', c.dataset.cap === name); });
     dots.forEach(function (b, i) { b.classList.toggle('is-on', i === n); });
   }
+  // The tour stops moving things as soon as somebody uses the desktop.
+  os.onuse = function () { clearTimers(); stopAuto(); };
 
   // ---- scroll tour
   var startOffset = 0, ticking = false;
@@ -100,52 +106,18 @@
     stopAuto();
     if (!flat.matches) return;
     show(0);
-    if (!reduce) auto = setInterval(function () { show((step + 1) % STEPS.length); }, 3200);
+    if (!reduce) auto = setInterval(function () { show((step + 1) % STEPS.length); }, 6200);
   }
 
   // ---- using the desktop
-  desk.querySelectorAll('[data-panel]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      stopAuto();
-      var p = b.dataset.panel;
-      desk.dataset.state = desk.dataset.state === p ? 'idle' : p;
-    });
-  });
-  desk.querySelectorAll('[data-open]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      stopAuto();
-      var e = win(b.dataset.open);
-      desk.dataset.state = 'idle';
-      var open = !e.classList.contains('is-open') || Number(e.style.zIndex || 0) !== front;
-      e.classList.toggle('is-open', open);
-      if (open) raise(e);
-    });
-  });
-  desk.querySelector('.desk-base').addEventListener('click', function () { desk.dataset.state = 'idle'; });
   d.addEventListener('keydown', function (ev) {
     var r = desk.getBoundingClientRect();
     if (r.bottom < 0 || r.top > w.innerHeight) return;
-    if (ev.key === 'Escape') { desk.dataset.state = 'idle'; }
-    if (ev.key === '/' && !/input|textarea/i.test(ev.target.tagName)) { ev.preventDefault(); stopAuto(); desk.dataset.state = 'search'; }
+    if (ev.key === 'Escape') { os.onuse(); os.shut(); }
+    if (ev.key === '/' && !/input|textarea/i.test(ev.target.tagName)) { ev.preventDefault(); os.onuse(); os.show('search'); os.focusSearch(); }
   });
-
-  wins.forEach(function (e) {
-    e.querySelector('.x').addEventListener('click', function () { stopAuto(); e.classList.remove('is-open'); });
-    e.addEventListener('pointerdown', function (ev) {
-      if (ev.target.classList.contains('x') || flat.matches) return;
-      stopAuto(); raise(e); e.classList.add('is-drag');
-      desk.dataset.state = 'idle';
-      var box = desk.getBoundingClientRect();
-      var sx = ev.clientX, sy = ev.clientY, x0 = e.offsetLeft, y0 = e.offsetTop;
-      e.setPointerCapture(ev.pointerId);
-      function move(m) {
-        e.style.left = Math.min(92, Math.max(-20, (x0 + m.clientX - sx) / box.width * 100)) + '%';
-        e.style.top = Math.min(86, Math.max(0, (y0 + m.clientY - sy) / box.height * 100)) + '%';
-      }
-      function up() { e.classList.remove('is-drag'); e.removeEventListener('pointermove', move); e.removeEventListener('pointerup', up); e.removeEventListener('pointercancel', up); }
-      e.addEventListener('pointermove', move); e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up);
-    });
-  });
+  if ('IntersectionObserver' in w) new IntersectionObserver(function (e) { os.active = e[e.length - 1].isIntersecting; }).observe(desk);
+  look();
 
   w.addEventListener('scroll', onScroll, { passive: true });
   w.addEventListener('resize', measure);
@@ -174,14 +146,16 @@
   });
   ring(picks[0]);
 
-  // ---- the activity pill
-  var pill = d.querySelector('[data-pill]'), shots = pill.querySelectorAll('.pill-stage img'), tabs = pill.querySelectorAll('[data-show]');
-  tabs.forEach(function (b, i) {
-    b.addEventListener('click', function () {
-      tabs.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      shots.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
-    });
-  });
+  // ---- the recording of the Activity Pill, with its parts as buttons
+  var pill = d.querySelector('[data-pill]'), film = pill.querySelector('video'), parts = pill.querySelectorAll('[data-seek]'), hold = pill.querySelector('.film-btn'), wanted = !reduce;
+  function play() { var p = film.play(); if (p) p.catch(function () {}); }
+  function state() { hold.classList.toggle('is-paused', film.paused); hold.setAttribute('aria-label', film.paused ? 'Play the video' : 'Pause the video'); }
+  function part() { var on = parts[0]; parts.forEach(function (b) { if (film.currentTime + .05 >= Number(b.dataset.seek)) on = b; }); parts.forEach(function (b) { b.setAttribute('aria-pressed', String(b === on)); }); }
+  film.addEventListener('timeupdate', part); film.addEventListener('seeked', part); film.addEventListener('play', state); film.addEventListener('pause', state);
+  hold.addEventListener('click', function () { wanted = film.paused; if (wanted) play(); else film.pause(); });
+  parts.forEach(function (b) { b.addEventListener('click', function () { film.currentTime = Number(b.dataset.seek); wanted = true; play(); }); });
+  part(); state();
+  if ('IntersectionObserver' in w) new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { if (wanted) play(); } else film.pause(); }, { threshold: .25 }).observe(film);
 
   // ---- make it yours
   var box = d.querySelector('[data-try]'), range = d.querySelector('[data-glass-range]');
