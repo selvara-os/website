@@ -236,10 +236,34 @@
 .sos .toast{overflow:hidden}
 .desk.is-live{background:#0b120e}
 .desk.is-live>.desk-base{display:none}
-/* phones: the same desktop, closer, following the tour */
+/* phones: a 500x660 screen of its own, with everything inside it */
 @media (max-width:760px),(max-height:560px){
-  .desk.is-live{aspect-ratio:600/690}
-  .desk.is-live .sos{--os-w:600;right:auto;bottom:auto;width:calc(100cqw*2.56);height:calc(100cqw*1.6);transition:transform .7s cubic-bezier(.3,1,.4,1)}
-  .sos .win,.sos .sld{touch-action:pan-y}
+  .desk.is-live{aspect-ratio:500/660}
+  .desk.is-live .sos{--os-w:500}
 }
+.sos.is-small .icons{left:calc(var(--u)*394);top:calc(var(--u)*482)}
+.sos.is-small .tbar{left:calc(var(--u)*10);right:calc(var(--u)*10)}
+.sos.is-small .tb:not(.logo){transition:background .22s,width .28s cubic-bezier(.33,1,.68,1),margin .28s cubic-bezier(.33,1,.68,1),opacity .2s}
+.sos.is-small .tb:nth-of-type(n+8),.sos.is-small .has-pill .tb:nth-of-type(n+4){width:0;margin:0;opacity:0;visibility:hidden}
+.sos.is-small .st{height:calc(var(--u)*36);min-width:calc(var(--u)*36);font-size:calc(var(--u)*14)}
+.sos.is-small .st.stat{justify-content:center}
+.sos.is-small .st.stat svg:not(:nth-child(2)){display:none}
+.sos.is-small .st.clock{padding:0 calc(var(--u)*11)}
+.sos.is-small .face .words{display:none}
+.sos.is-small .face .level{width:calc(var(--u)*56)}
+.sos.is-small .pan.start{width:calc(var(--u)*476);height:calc(var(--u)*462)}
+.sos.is-small .start .grid{grid-template-columns:repeat(4,1fr)}
+.sos.is-small .start .app-i{height:calc(var(--u)*86);font-size:calc(var(--u)*14)}
+.sos.is-small .start .app-i img{width:calc(var(--u)*46);height:calc(var(--u)*46)}
+.sos.is-small .start .hint{top:calc(var(--u)*378);margin:0}
+.sos.is-small :is(.pan.sbar,.pan.sres){width:calc(var(--u)*476)}
+.sos.is-small .sbar .field{padding:0 calc(var(--u)*22);gap:calc(var(--u)*16)}
+.sos.is-small .sres .app-i{height:calc(var(--u)*92)}
+.sos.is-small .sres .app-i img{width:calc(var(--u)*46);height:calc(var(--u)*46)}
+.sos.is-small .win{touch-action:pan-y}
+.sos.is-small .win .bar{height:calc(var(--u)*70);touch-action:none}
+.sos.is-small .win .wb.min{display:none}
+.sos.is-small .win .wb.cls{right:0;top:0;width:calc(var(--u)*110);height:calc(var(--u)*80)}
+.sos.is-small .win .wb.cls::before{opacity:0}
+.sos.is-small .sld{touch-action:pan-y}
 @media (prefers-reduced-motion:reduce){.sos *{animation:none!important;transition:none!important}}

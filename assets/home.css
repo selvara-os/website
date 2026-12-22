@@ -156,7 +156,8 @@
   .ambient{display:none}
   .intro{position:relative;inset:auto}
   .deskstage{position:relative;top:auto;margin-top:46px}
-  .desk{width:94vw;border-radius:9px}
+  /* On its side a phone is short: small enough to see most of it at once */
+  .desk{width:min(94vw,500px,max(300px,(100vh - 90px)*.76));border-radius:14px}
   .demo-note{position:relative;inset:auto;margin-top:16px;opacity:1}
   .caps{position:relative;inset:auto;margin-top:24px;height:104px}
   .cap{inset:0 0 auto}

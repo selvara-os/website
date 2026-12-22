@@ -98,10 +98,14 @@
     calc: ['Calculator', 'calculator', 'calc', 1150, 80, 330, 547], pictures: ['Pictures', 'preview', 'pictures', 238, 110, 1060, 660],
     shot: ['Screenshot', 'screenshot'], rings: ['Rings', 'rings', 'rings', 228, 60, 1080, 760]
   };
+  // On a phone the desktop is a screen of its own, not a piece of the big one:
+  // x, y and width of each window there; the picture is scaled to the width.
+  var BIG = [1536, 960], PHONE = [500, 660];
+  var FITS = { files: [12, 24, 476], term: [36, 190, 452], calc: [236, 150, 252], store: [12, 90, 476], settings: [12, 60, 476], calendar: [12, 90, 476], editor: [12, 70, 476], pictures: [12, 110, 476], rings: [12, 80, 476] };
   var BAR = ['files', 'web', 'store', 'settings', 'term', 'calendar', 'editor', 'music'];
 
   function SelvaraOS(host) {
-    var os = el('div', 'sos'), me = this, touched = false;
+    var os = el('div', 'sos'), me = this, touched = false, W = BIG[0], H = BIG[1];
     host.append(os); host.classList.add('is-live');
     os.innerHTML = '<img class="wall" src="' + A + 'os/wall.webp" alt=""><img class="wdg cal" src="' + A + 'desk/cal.webp" alt="">' +
       '<div class="icons"><img src="' + A + 'icons/trash.svg" alt="">Trash</div>';
@@ -111,19 +115,27 @@
 
     // ---- windows
     var wins = {}, z = 10, front = null, order = [];
+    function place(o) {
+      var a = APPS[o.id], f = me.small && FITS[o.id];
+      o.k = f ? f[2] / a[5] : 1;
+      o.x = f ? f[0] : a[3]; o.y = f ? f[1] : a[4]; o.w = a[5] * o.k; o.h = a[6] * o.k;
+      // Everything in the window is measured in its own, smaller, unit.
+      if (f) o.e.style.setProperty('--os-w', String(W / o.k)); else o.e.style.removeProperty('--os-w');
+    }
     function build(id) {
       var a = APPS[id], e = el('div', 'win');
       e.style.width = u(a[5]); e.style.height = u(a[6]);
       e.innerHTML = '<img src="' + A + 'desk/' + a[2] + '.webp" alt="' + a[0] + ' window"><div class="bar"></div>';
-      var o = wins[id] = { id: id, e: e, x: a[3], y: a[4], w: a[5], h: a[6], open: false, min: false, mode: 'open' };
+      var o = wins[id] = { id: id, e: e, open: false, min: false, mode: 'open' };
+      place(o);
       o.p = new Spring('window', 0, function (p) {
         var s, q = clamp(p, 0, 1), x = o.x, y = o.y, blur, op;
         if (o.mode === 'min') {
           var i = slot(id), t = 1 - p, cx = x + o.w / 2, cy = y + o.h / 2;
-          s = Math.max(.04, 1 + (40 / o.w - 1) * t); x = cx + (i - cx) * t - o.w / 2; y = cy + (921 - cy) * t - o.h / 2; blur = 16 * (1 - q);
+          s = Math.max(.04, 1 + (40 / o.w - 1) * t); x = cx + (i - cx) * t - o.w / 2; y = cy + (H - 39 - cy) * t - o.h / 2; blur = 16 * (1 - q);
           op = clamp(q / .45, 0, 1); op = op * op * (3 - 2 * op);
         } else { var from = o.mode === 'close' ? .94 : .92; s = from + (1 - from) * p; blur = (o.mode === 'close' ? 12 : 10) * (1 - q); op = o.mode === 'close' ? clamp((q - .15) / .85, 0, 1) : clamp(q / .6, 0, 1); }
-        e.style.transform = 'translate(' + u(x) + ',' + u(y) + ') scale(' + s.toFixed(4) + ')';
+        e.style.transform = 'translate(' + u(x / o.k) + ',' + u(y / o.k) + ') scale(' + s.toFixed(4) + ')';
         e.style.opacity = op.toFixed(3);
         e.style.filter = blur > .1 ? 'blur(' + u(blur) + ')' : '';
       });
@@ -132,10 +144,10 @@
       button('cls', 'Close', function () { close(id); });
       e.addEventListener('pointerdown', function (ev) {
         shut(); raise(o);
-        if (!ev.target.classList.contains('bar') || me.small) return;
-        var k = os.getBoundingClientRect().width / os.offsetWidth * os.offsetWidth / 1536, sx = ev.clientX, sy0 = ev.clientY, x0 = o.x, y0 = o.y, bar = ev.target;
+        if (!ev.target.classList.contains('bar')) return;
+        var k = os.getBoundingClientRect().width / W, sx = ev.clientX, sy0 = ev.clientY, x0 = o.x, y0 = o.y, bar = ev.target;
         bar.setPointerCapture(ev.pointerId); e.classList.add('is-drag');
-        function move(m) { o.x = clamp(x0 + (m.clientX - sx) / k, 60 - o.w, 1476); o.y = clamp(y0 + (m.clientY - sy0) / k, 0, 860); if (!live.has(o.p)) o.p.draw(o.p.x); }
+        function move(m) { o.x = clamp(x0 + (m.clientX - sx) / k, 60 - o.w, W - 60); o.y = clamp(y0 + (m.clientY - sy0) / k, 0, H - 100); if (!live.has(o.p)) o.p.draw(o.p.x); }
         function up() { e.classList.remove('is-drag'); bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); }
         bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
       });
@@ -164,7 +176,7 @@
         e.append(b);
       });
     }
-    function slot(id) { var b = tbs[id]; if (!b) return 145; var r = b.getBoundingClientRect(), q = os.getBoundingClientRect(); return (r.left + r.width / 2 - q.left) / q.width * 1536; }
+    function slot(id) { var b = tbs[id]; if (!b) return 145; var r = b.getBoundingClientRect(), q = os.getBoundingClientRect(); return (r.left + r.width / 2 - q.left) / q.width * W; }
     function raise(o) { front = o.id; order = order.filter(function (i) { return i !== o.id; }).concat(o.id); order.forEach(function (i, n) { wins[i].e.style.zIndex = 10 + n; }); marks(); }
     function open(id) {
       var a = APPS[id];
@@ -175,7 +187,7 @@
       raise(o); o.p.set(1, null, again ? 'glide' : 'window');
       if (!again) bounce(id);
     }
-    function close(id) { var o = wins[id]; if (!o || !o.open) return; if (o.min) { o.open = o.min = false; marks(); return; } o.mode = 'close'; o.open = false; next(o); o.p.set(0, function () { o.e.style.visibility = 'hidden'; o.x = APPS[id][3]; o.y = APPS[id][4]; }, 'morph'); }
+    function close(id) { var o = wins[id]; if (!o || !o.open) return; if (o.min) { o.open = o.min = false; marks(); return; } o.mode = 'close'; o.open = false; next(o); o.p.set(0, function () { o.e.style.visibility = 'hidden'; place(o); }, 'morph'); }
     function hide(o) { o.mode = 'min'; o.min = true; next(o); o.p.set(0, function () { o.e.style.visibility = 'hidden'; }, 'glide'); }
     function next(o) { order = order.filter(function (i) { return i !== o.id; }); front = null; for (var i = order.length - 1; i >= 0; i--) if (wins[order[i]].open && !wins[order[i]].min) { front = order[i]; break; } marks(); }
     function marks() {
@@ -199,12 +211,12 @@
       b.addEventListener('click', function () { shut(); var o = wins[id]; if (o && o.open && !o.min && front === id) hide(o); else open(id); });
       tbar.append(b);
     });
-    var pillBox = el('div', 'pill'), status = el('button', 'st', sy('wired') + sy('volume')), clk = el('button', 'st clock');
+    var pillBox = el('div', 'pill'), status = el('button', 'st stat', sy('wired') + sy('volume')), clk = el('button', 'st clock');
     status.setAttribute('aria-label', 'Control Center'); clk.setAttribute('aria-label', 'Notifications');
     status.addEventListener('click', function () { toggle('control'); }); clk.addEventListener('click', function () { toggle('noti'); });
     tbar.append(el('span', 'sp'), pillBox, status, clk);
     os.append(tbar);
-    function time() { var n = new Date(); clk.textContent = n.toDateString().replace(/^(\w+) (\w+) 0?(\d+).*/, '$1 $3 $2') + '  ' + clock(n); }
+    function time() { var n = new Date(); clk.textContent = (me.small ? '' : n.toDateString().replace(/^(\w+) (\w+) 0?(\d+).*/, '$1 $3 $2') + '  ') + clock(n); }
     time();
 
     // ---- panels
@@ -215,13 +227,13 @@
       var p = pans[name] = { e: e, o: o, x: 0 };
       p.s = new Spring(o.spring || 'menu', 0, function (v) {
         var q = clamp(v, 0, 1), s = o.from + (1 - o.from) * v;
-        e.style.transform = 'translate(' + u(p.x) + ',' + u((o.y || 0) + (o.bottom ? 1 : -1) * 14 * (1 - v)) + ') scale(' + s.toFixed(4) + ')';
+        e.style.transform = 'translate(' + u(p.x) + ',' + u((me.small && o.sy || o.y || 0) + (o.bottom ? 1 : -1) * 14 * (1 - v)) + ') scale(' + s.toFixed(4) + ')';
         e.style.opacity = clamp(q / .4, 0, 1).toFixed(3);
         e.style.filter = q < .985 ? 'blur(' + u(14 * (1 - q)) + ')' : '';
       });
       return p;
     }
-    function mid(t) { var r = t.getBoundingClientRect(), q = os.getBoundingClientRect(); return (r.left + r.width / 2 - q.left) / q.width * 1536; }
+    function mid(t) { var r = t.getBoundingClientRect(), q = os.getBoundingClientRect(); return (r.left + r.width / 2 - q.left) / q.width * W; }
     function reveal(name) {
       var p = pans[name]; if (openPan === name) return; shut(name === 'sres' ? 'sbar' : null);
       openPan = name; if (p.o.fill) p.o.fill(p.e);
@@ -229,7 +241,7 @@
       p.e.style.visibility = 'visible'; p.s.set(1);
       if (p.o.mark) p.o.mark.setAttribute('aria-expanded', 'true');
       if (name === 'pop') pillBox.classList.add('is-open');
-      if (name === 'sbar') { fillSearch(''); pans.sres.x = 388; pans.sres.e.style.transformOrigin = '50% 0'; pans.sres.e.style.visibility = 'visible'; setTimeout(function () { if (openPan === 'sbar') pans.sres.s.set(1); }, reduce ? 0 : 60); }
+      if (name === 'sbar') { fillSearch(''); pans.sres.x = me.small ? 12 : 388; pans.sres.e.style.transformOrigin = '50% 0'; pans.sres.e.style.visibility = 'visible'; setTimeout(function () { if (openPan === 'sbar') pans.sres.s.set(1); }, reduce ? 0 : 60); }
     }
     function drop(name) { var p = pans[name]; if (p.o.mark) p.o.mark.setAttribute('aria-expanded', 'false'); p.s.set(0, function () { p.e.style.visibility = 'hidden'; }); }
     function shut() { if (!openPan) return; var n = openPan; openPan = null; drop(n); if (n === 'sbar') drop('sres'); pillBox.classList.remove('is-open'); }
@@ -237,15 +249,15 @@
     function appButton(id, i) { var b = el('button', 'app-i row', '<img src="' + A + 'icons/' + APPS[id][1] + '.svg" alt=""><span>' + APPS[id][0] + '</span>'); b.style.animationDelay = i * 18 + 'ms'; b.addEventListener('click', function () { shut(); open(id); }); return b; }
     function field(ph) { var f = el('label', 'field', sy('search') + '<input type="text" autocomplete="off" spellcheck="false" placeholder="' + ph + '" aria-label="' + ph + '">'); return f; }
 
-    pan('start', 'start', { bottom: 1, from: .3, mark: logo, at: function () { return [123, 150]; }, fill: function (e) {
-      e.innerHTML = '<h4 class="t1">Pinned</h4><div class="grid"></div><p class="hint">Click an app to open it.</p><div class="foot"><span class="av">E</span>Emma' + sy('power') + '</div>';
+    pan('start', 'start', { bottom: 1, from: .3, mark: logo, at: function () { return me.small ? [12, 38] : [123, 150]; }, fill: function (e) {
+      e.innerHTML = '<h4 class="t1">Pinned</h4><div class="grid"></div><p class="hint">' + (me.small ? 'Tap' : 'Click') + ' an app to open it.</p><div class="foot"><span class="av">E</span>Emma' + sy('power') + '</div>';
       var f = field('Search apps, files and settings'); e.prepend(f);
       f.addEventListener('click', function (ev) { ev.preventDefault(); reveal('sbar'); focusSearch(); });
       e.querySelector('h4').style.top = u(78);
       var g = e.querySelector('.grid'); Object.keys(APPS).forEach(function (id, i) { g.append(appButton(id, i)); });
     } });
-    pan('sbar', 'sbar', { from: .9, y: 192, spring: 'popover', at: function () { return [388, 768]; } });
-    pan('sres', 'sres', { from: .94, y: 260, spring: 'popover', at: function () { return [388, 768]; } });
+    pan('sbar', 'sbar', { from: .9, y: 192, sy: 36, spring: 'popover', at: function () { return me.small ? [12, 250] : [388, 768]; } });
+    pan('sres', 'sres', { from: .94, y: 260, sy: 104, spring: 'popover', at: function () { return me.small ? [12, 250] : [388, 768]; } });
     var sf = field('Search anything'), si = sf.querySelector('input'); pans.sbar.e.append(sf);
     function focusSearch() { si.focus({ preventScroll: true }); }
     si.addEventListener('input', function () { fillSearch(si.value); });
@@ -275,7 +287,7 @@
       sync();
     }
     var TILES = [['Dark Mode', 'moon', 'dark'], ['Night Light', 'night', 'night'], ['Do Not Disturb', 'dnd', 'dnd'], ['Airplane Mode', 'airplane', 'air'], ['Keep Awake', 'cup', '#awake'], ['Timer', 'timer', '#timer'], ['Record Screen', 'desktop', '#record'], ['Calculator', 'balance', '@calc']];
-    var ctl = pan('control', 'control', { bottom: 1, from: .3, spring: 'popover', mark: status, at: function () { var m = mid(status); return [clamp(m - 170, 12, 1073), m]; } });
+    var ctl = pan('control', 'control', { bottom: 1, from: .3, spring: 'popover', mark: status, at: function () { var m = mid(status); return [clamp(m - 170, 12, me.small ? 148 : 1073), m]; } });
     (function () {
       var e = ctl.e;
       e.append(el('div', 'net on', '<span class="disc">' + sy('wired') + '</span><div><b>Network</b><span></span></div>'));
@@ -311,7 +323,7 @@
     // ---- notifications
     var NOTES = [['calendar', 'Calendar', '10 min', 'Lunch with Sofia', 'Today at 1:00 PM'], ['store', 'Store', '1 h', 'GIMP is installed', 'Open it from the Start menu.']], notes = NOTES.slice();
     function note(n) { return '<div class="w"><img src="' + A + 'icons/' + n[0] + '.svg" alt="">' + n[1] + '<time>' + n[2] + '</time></div><b>' + n[3] + '</b><p>' + n[4] + '</p>'; }
-    pan('noti', 'noti', { bottom: 1, from: .3, spring: 'popover', mark: clk, at: function () { return [1056, mid(clk)]; }, fill: function (e) {
+    pan('noti', 'noti', { bottom: 1, from: .3, spring: 'popover', mark: clk, at: function () { return [me.small ? 131 : 1056, mid(clk)]; }, fill: function (e) {
       e.innerHTML = '<div class="top"><h4>Notifications</h4></div>';
       if (!notes.length) { e.append(el('p', 'none', 'Nothing new.')); return; }
       var c = el('button', '', 'Clear All'); e.firstChild.append(c); c.addEventListener('click', function () { notes = []; pans.noti.o.fill(e); });
@@ -388,9 +400,10 @@
       if (!a.media) quick(a, f);
       return f;
     }
-    function fit() { if (!face) return; var k = os.offsetWidth / 1536; if (k) pw.set(face.offsetWidth / k + 14); }
+    function fit() { if (!face) return; var k = os.offsetWidth / W; if (k) pw.set(face.offsetWidth / k + 14); }
     function rebuild() {
       var a = event || shown, key = a ? a.id + (a.title || '') : '';
+      tbar.classList.toggle('has-pill', !!a);
       if (!a) { pa.set(0); pw.set(0); pb.set(0); faceKey = ''; faceOf = null; if (face) { face.remove(); face = null; } return; }
       if (key !== faceKey) {
         var old = face; face = makeFace(a); faceOf = a; faceKey = key; clip.append(face); tick();
@@ -423,7 +436,7 @@
     main.addEventListener('keydown', function (ev) { if (ev.target === main && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); if (acts.length) toggle('pop'); } });
     pillBox.addEventListener('wheel', function (ev) { if (acts.length > 1 && !me.small) { ev.preventDefault(); if (!pillBox.w) { pillBox.w = 1; cycle(ev.deltaY > 0 ? 1 : -1); setTimeout(function () { pillBox.w = 0; }, 260); } } }, { passive: false });
     bub.addEventListener('click', function () { cycle(1); if (openPan === 'pop') lead(shown); });
-    var pop = pan('pop', 'pop', { bottom: 1, from: .45, spring: 'popover', at: function () { var m = mid(pillBox); return [clamp(m - 170, 12, 1184), m]; }, fill: function (e) { e.innerHTML = '<div class="cards"></div>'; cards(true); } });
+    var pop = pan('pop', 'pop', { bottom: 1, from: .45, spring: 'popover', at: function () { var m = mid(pillBox); return [clamp(m - 170, 12, W - 352), m]; }, fill: function (e) { e.innerHTML = '<div class="cards"></div>'; cards(true); } });
     function lead(a) { acts = [a].concat(acts.filter(function (x) { return x !== a; })); shown = a; rebuild(); cards(); }
     function cards(first) {
       var box = pop.e.firstChild, was = {}, big = shown && acts.indexOf(shown) >= 0 ? shown : acts[0];
@@ -452,6 +465,16 @@
     setInterval(function () { var n = Date.now(), t = Math.min(2, (n - last) / 1000); last = n; if (!me.active) return; acts.slice().forEach(function (a) { a.step(t); }); tick(); }, 250);
     setInterval(time, 10000);
     set('dark', true);
+
+    // ---- the screen: the big one, or the phone's
+    me.size = function (small) {
+      if (me.small === small) return;
+      shut();
+      me.small = small; W = (small ? PHONE : BIG)[0]; H = (small ? PHONE : BIG)[1];
+      os.classList.toggle('is-small', small);
+      Object.keys(wins).forEach(function (id) { place(wins[id]); wins[id].p.draw(wins[id].p.x); });
+      time(); fit();
+    };
 
     // ---- used by the tour
     me.active = true; me.small = false;

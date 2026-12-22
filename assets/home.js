@@ -17,24 +17,15 @@
   var STEPS = ['start', 'search', 'pill', 'control', 'noti', 'apps'];
   var LEAD = 0.14;           // share of the scroll spent on the headline
   var step = -1, timers = [];
-  // On phones the desktop is shown closer: where to look at each step.
-  var LOOK = { start: [110, 252], search: [376, 90], pill: [770, 270], control: [905, 270], noti: [905, 270], apps: [905, 40], idle: [500, 270] };
 
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
   function later(ms, fn) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
-  function look(name) {
-    os.small = flat.matches;
-    var e = desk.querySelector('.sos'), p = LOOK[name] || LOOK.idle;
-    e.style.transform = flat.matches ? 'translate(calc(var(--u)*' + -p[0] + '),calc(var(--u)*' + -p[1] + '))' : '';
-  }
-
   function show(n) {
     if (n === step) return;
     step = n;
     clearTimers();
     os.reset(); os.rearm();
     var name = STEPS[n];
-    look(name);
     if (name === 'apps') ['files', 'term', 'calc'].forEach(function (a, i) { later(120 + i * 200, function () { os.open(a); }); });
     else if (name === 'pill') {
       os.start('timer', true);
@@ -117,11 +108,11 @@
     if (ev.key === '/' && !/input|textarea/i.test(ev.target.tagName)) { ev.preventDefault(); os.onuse(); os.show('search'); os.focusSearch(); }
   });
   if ('IntersectionObserver' in w) new IntersectionObserver(function (e) { os.active = e[e.length - 1].isIntersecting; }).observe(desk);
-  look();
 
   w.addEventListener('scroll', onScroll, { passive: true });
   w.addEventListener('resize', measure);
-  flat.addEventListener('change', function () { step = -1; measure(); startAuto(); });
+  flat.addEventListener('change', function () { step = -1; os.size(flat.matches); measure(); startAuto(); });
+  os.size(flat.matches);
   measure();
   startAuto();
   if (d.fonts) d.fonts.ready.then(measure);
