@@ -57,9 +57,9 @@
     }
     function mul() { var v = atom(); while (s[i] === '*' || s[i] === '/') { var o = s[i++], r = atom(); v = o === '*' ? v * r : v / r; } return v; }
     function add() { var v = mul(); while (s[i] === '+' || s[i] === '-') { var o = s[i++], r = mul(); v = o === '+' ? v + r : v - r; } return v; }
-    try { var v = add(); return i === s.length && isFinite(v) ? v : null; } catch (e) { return null; }
+    try { var v = add(); return i === s.length ? v : null; } catch (e) { return null; }
   }
-  function num(v) { var p = String(Number(v.toPrecision(10))).replace(/^-/, '−').split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+$)/g, ','); return p.join('.'); }
+  function num(v) { if (!isFinite(v)) return 'Can\'t divide by 0'; var p = String(Number(v.toPrecision(14))).replace(/^-/, '−').split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+$)/g, ','); return p.join('.'); }
   function roll(box, text) {
     text = String(text);
     if (box.dataset.t === text) return;
@@ -150,11 +150,16 @@
         var b = el('button', 'key'); b.setAttribute('aria-label', k);
         b.style.left = u(13.2 + i % 4 * 74); b.style.top = u(278 + Math.floor(i / 4) * 52.2);
         b.addEventListener('click', function () {
-          if (k === 'AC') t = ''; else if (k === '⌫') t = t.slice(0, -1); else if (k === '±') t = t[0] === '−' ? t.slice(1) : '−' + t; else if (t.length < 22) t += k;
+          if (k === 'AC') t = ''; else if (k === '⌫') t = t.slice(0, -1); else if (k === '±') t = t[0] === '−' ? t.slice(1) : '−' + t; else if (t.length < 22) {
+            var sign = /[÷×−+]/;
+            if (k === '.' && /\.\d*$/.test(t)) return;
+            if (sign.test(k)) { if (!t && k !== '−') return; if (sign.test(t.slice(-1))) t = t.slice(0, -1); }
+            t += k;
+          }
           var v = sum(t);
           inp.textContent = t || '\u00a0';
           if (!t) out.textContent = '0'; else if (v !== null) out.textContent = num(v);
-          out.style.fontSize = u(Math.min(62, 460 / Math.max(1, out.textContent.length)));
+          out.style.fontSize = u(Math.min(62, 500 / Math.max(1, out.textContent.length)));
         });
         e.append(b);
       });
