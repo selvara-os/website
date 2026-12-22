@@ -1,6 +1,7 @@
 """Build the SelvaraOS documentation pages and PDF from shared Markdown."""
 from __future__ import annotations
 
+import math
 import html
 import json
 import re
@@ -191,17 +192,19 @@ def build_pdf(site_root: Path, entries: list[dict], output: Path, stamp: str) ->
         def decorate(self, canvas, doc):
             canvas.saveState()
             if doc.page == 1:
-                canvas.setStrokeColor(green)
-                canvas.setLineWidth(4)
-                canvas.arc(A4[0]-67*mm, A4[1]-69*mm, A4[0]-15*mm, A4[1]-17*mm, 30, 285)
-                canvas.setStrokeColor(colors.HexColor("#66C39E"))
-                canvas.setLineWidth(3.2)
-                canvas.arc(A4[0]-59*mm, A4[1]-61*mm, A4[0]-23*mm, A4[1]-25*mm, 60, 275)
-                canvas.setStrokeColor(colors.HexColor("#A0DEC1"))
-                canvas.setLineWidth(2.5)
-                canvas.arc(A4[0]-51*mm, A4[1]-53*mm, A4[0]-31*mm, A4[1]-33*mm, 150, 280)
-                canvas.setFillColor(green)
-                canvas.circle(A4[0]-41*mm, A4[1]-43*mm, 3.2*mm, stroke=0, fill=1)
+                # The rings mark, with the measures of the SVG in build.py: radius,
+                # start and length of the stroke in its 200 unit box. The two inner
+                # rings are 80% and 60% of the green on white.
+                unit = 24*mm / 70
+                x, y = A4[0]-41*mm, A4[1]-43*mm
+                canvas.setLineCap(1)
+                canvas.setLineWidth(10*unit)
+                for radius, start, length, tint in ((70, -30, 380, "#2FAE85"), (52, 60, 280, "#59BE9D"), (34, 150, 180, "#82CEB6")):
+                    canvas.setStrokeColor(colors.HexColor(tint))
+                    r = radius*unit
+                    canvas.arc(x-r, y-r, x+r, y+r, -start, -math.degrees(length/radius))
+                canvas.setFillColor(colors.HexColor("#8FD6B4"))
+                canvas.circle(x, y, 12*unit, stroke=0, fill=1)
                 canvas.setFillColor(muted)
                 canvas.setFont("Helvetica-Bold", 8)
                 canvas.drawString(self.leftMargin, A4[1]-17*mm, "SELVARAOS  /  TECHNICAL MANUAL")
