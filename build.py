@@ -151,7 +151,7 @@ def page(file, title, desc, body, current=None, og_image="assets/img/og.png"):
   <div class="wrap">
     <div class="foot">
       <div class="foot-brand"><a class="brand" href="{base}index.html" aria-label="SelvaraOS home">{LOGO}<span class="word">Selvara<span class="os">OS</span></span></a>
-      <p>Linux, made simple.</p></div>
+      <p>A calm Linux desktop, built on Debian.</p></div>
       {foot}
     </div>
     <div class="foot-note">
@@ -558,7 +558,7 @@ def tree_rings(count=19, marked=(18, 13, 9, 3)):
 
 # ------------------------------------------------------------------ authored pages
 AUTHORED_PAGES = {
-    "index.html": ("SelvaraOS: Linux, made simple",
+    "index.html": ("Meet SelvaraOS, a calm Linux desktop",
                    "SelvaraOS Canopy Beta 1 is a beautiful, private Linux desktop for the computer you already have. Free, no telemetry, runs well on 4 GB."),
     "features.html": ("SelvaraOS features", "A tour of SelvaraOS Canopy Beta 1: the taskbar, Control Center, Search, Files, Store, Rings and the privacy tools."),
     "screenshots.html": ("SelvaraOS screenshots", "Real screenshots of SelvaraOS Canopy Beta 1: desktop, apps, Settings and privacy pages."),
