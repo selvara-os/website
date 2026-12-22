@@ -468,6 +468,8 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
         + "</ul></section>"
         for i, (label, items) in enumerate(group_nav)
     )
+    links = json.loads((site_root / "site.json").read_text(encoding="utf-8"))["links"]
+    ticket = html.escape(links["ticket"], quote=True)
     index_body = f'''<section class="wrap docs-home">
 <header class="docs-title">
 <h1>How can we help?</h1>
@@ -480,6 +482,7 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
 <a class="docs-card" href="development-and-build.html"><strong>Build it yourself</strong><span>Source code, builds and tests</span></a>
 </nav>
 <div class="docs-topics">{topics}</div>
+<div class="docs-download"><p><strong>Still stuck?</strong> Open a ticket in our Discord server and we will help you.</p><a class="btn btn-primary" href="{ticket}" rel="noopener">Open a ticket</a></div>
 <div class="docs-download"><p>{len(entries)} articles for SelvaraOS Canopy Beta 1, updated {stamp}.</p>{download}</div>
 </section>'''
     page_function("documentation/index.html", "SelvaraOS Documentation",

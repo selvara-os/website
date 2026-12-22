@@ -32,6 +32,7 @@ if RELEASE["status"] == "planned" and RELEASE.get("download_url"):
 SITE_URL = SITE["url"]
 GITHUB = SITE["links"]["project"]
 DISCORD = SITE["links"]["discord"]
+TICKET = SITE["links"]["ticket"]
 TESTER_FORM = SITE["links"]["tester_application"]
 RELEASE_NAME = RELEASE["name"]
 RELEASE_WINDOW = RELEASE["candidate_window"]
@@ -78,7 +79,7 @@ FOOTER = [
                    ("download.html", "Download"), ("releases.html", "Release notes")]),
     ("Help", [("documentation/index.html", "Documentation"), ("faq.html", "Questions"),
               ("documentation/troubleshooting.html", "Troubleshooting")]),
-    ("Project", [("news.html", "News"), ("privacy.html", "Privacy"), (GITHUB, "GitHub"), (DISCORD, "Discord")]),
+    ("Project", [("news.html", "News"), ("privacy.html", "Privacy"), (GITHUB, "GitHub"), (DISCORD, "Discord"), (TICKET, "Get help")]),
 ]
 
 
@@ -610,6 +611,7 @@ for name, (title, desc) in AUTHORED_PAGES.items():
         "{{RELEASE_DATE}}": html.escape(RELEASE.get("date", "December 2026")),
         "{{PROJECT_URL}}": html.escape(GITHUB, quote=True),
         "{{DISCORD_URL}}": html.escape(DISCORD, quote=True),
+        "{{TICKET_URL}}": html.escape(TICKET, quote=True),
         "{{TESTER_APPLICATION_URL}}": html.escape(TESTER_FORM, quote=True),
         "{{LATEST_NEWS}}": LATEST,
         "{{GALLERY}}": gallery() if "{{GALLERY}}" in content else "",

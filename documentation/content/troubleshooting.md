@@ -42,9 +42,16 @@ This is the one procedure for a computer that does not start, whether it follows
 
 {{screenshot: troubleshooting-about}}
 
-## If something goes wrong
+## Open a ticket on Discord
 
-If none of this helps, ask for help with the hardware report described in "Where the other answers are" above.
+If none of this helps, ask us. You need a Discord account.
+
+1. Open [the ticket channel of our Discord server](https://discord.gg/wGJ56eGv3G) and create a ticket there.
+2. Say what you were doing, what happened and which computer you have.
+3. Add a photo or a screenshot of the problem.
+4. If the desktop still opens, add the hardware report described above. Read it first, and send it only if you are happy with what it says.
+
+Never send passwords or recovery keys, not even in a ticket.
 
 ```steps
 # Machine-readable steps for the walkthrough harness, not shown in the app.

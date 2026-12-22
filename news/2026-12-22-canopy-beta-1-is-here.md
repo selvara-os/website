@@ -11,4 +11,4 @@ The taskbar shows what is going on while you work. Start a timer, a download or 
 
 It is a beta. It has been tested in virtual machines and on a small number of computers, so keep a copy of your important files before you install it.
 
-Start with the [Download page](../download.html), read the [release notes](../releases.html), and tell us what breaks on [Discord](https://discord.gg/3zVqjyQsq6) or [GitHub](https://github.com/selvara-os).
+Start with the [Download page](../download.html), read the [release notes](../releases.html), and tell us what breaks on [Discord](https://discord.gg/3zVqjyQsq6) or [GitHub](https://github.com/selvara-os/selvara). If you need help, [open a ticket](https://discord.gg/wGJ56eGv3G).
