@@ -176,3 +176,50 @@ html:not(.js) :is(.dots,.caps,.demo-note,.controls,.film-btn){display:none}
   .bar-pair figure:first-child img{object-position:50% 100%}
   .try .t-bar time{display:none}
 }
+
+/* ------------------------------------------------------------ phones */
+@media (max-width:640px){
+  .dots button{width:36px;height:40px}
+  .caps{height:96px}
+  .say{padding-block:64px 84px}
+  .say .big{font-size:min(13.4vw,60px)}
+  /* The apps are cards to swipe, with the windows large enough to read */
+  .apps{display:flex;gap:12px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .apps::-webkit-scrollbar,.walls::-webkit-scrollbar{display:none}
+  .app,.app:nth-child(n){flex:0 0 84%;scroll-snap-align:start}
+  .js .apps .rise{opacity:1;transform:none}
+  .app:nth-child(n) .scene{height:auto;aspect-ratio:4/4.5;place-items:center start}
+  .app:nth-child(n) .scene-win{width:176%;max-width:none;margin-left:8%}
+  /* The recording right under the headline, its chapters after it */
+  .pill-sec{gap:22px}
+  .pill-text{display:contents}
+  .pill-text .lead{margin:0}
+  .pill-film{order:1}
+  .pill-tabs{order:2;margin:0}
+  .pill-more{order:3}
+  .pill-tabs button{padding:13px 0}
+  .bar-pair{gap:32px 0}
+  .bar-pair img{height:auto;aspect-ratio:1/.86}
+  .bar-sec .items{margin-top:28px}
+  /* The trunk next to its rings */
+  .rings-sec{gap:22px}
+  .rings-sec>div{display:contents}
+  .rings-sec .lead,.ring-list{margin:0}
+  .rings-sec .trunk{order:1;width:84%;justify-self:center}
+  .ring-list{order:2}
+  .try{aspect-ratio:4/4.4}
+  .controls{gap:22px}
+  .walls{display:grid;grid-template-columns:repeat(6,1fr);width:100%;gap:8px;padding:0;overflow:visible}
+  .walls button{width:auto;aspect-ratio:1}
+  .range{width:100%}
+  .range input{flex:1;width:auto;height:32px}
+  .choice{width:100%}
+  .choice button{flex:1;padding:13px 6px}
+  .old .num{font-size:52vw}
+  .last{min-height:620px}
+  .last .actions .btn{flex:1 1 auto}
+}
+@media (max-width:380px){
+  .intro .actions{gap:8px}
+  .intro .btn{padding-inline:19px;font-size:16px}
+}

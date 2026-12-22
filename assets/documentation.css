@@ -68,3 +68,14 @@
 .docs-download{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between;padding-block:28px;border-top:1px solid var(--line);color:var(--ink-2)}
 @media(max-width:900px){.docs-topics{columns:2}}
 @media(max-width:640px){.docs-card-grid{grid-template-columns:minmax(0,1fr);gap:12px}.docs-card{min-height:0}.docs-topics{columns:1}.search-hint{display:none}.docs-search input{padding-right:26px}}
+@media(max-width:640px){
+  .docs-home{padding-top:120px}
+  .docs-article-wrap{padding-top:104px}
+  .docs-topics{margin-top:44px}
+  .docs-topics section{margin-bottom:34px}
+  .docs-topics a{padding:9px 0}
+  .docs-search{margin-bottom:26px}
+  .docs-search input{min-height:58px;font-size:17px}
+  .docs-card{padding:20px 22px}
+  .docs-sidebar nav a,.docs-home-link{padding:10px 8px;font-size:16px}
+}

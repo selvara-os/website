@@ -13,6 +13,7 @@
   }
   // Close the phone menu when a link is chosen.
   d.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+  d.addEventListener('pointerdown', function (e) { d.querySelectorAll('.mnav[open]').forEach(function (m) { if (!m.contains(e.target)) m.open = false; }); });
   // Gallery filter
   var chips = d.querySelectorAll('.chip');
   chips.forEach(function (c) {
@@ -37,10 +38,21 @@
         img.src = a.getAttribute('href'); img.alt = im ? im.alt : '';
         var fc = a.parentNode.querySelector('figcaption'); cap.textContent = fc ? fc.textContent : '';
         dlg.showModal();
+        // On a phone the picture is wider than the screen: start in the middle.
+        var centre = function () { dlg.scrollLeft = (dlg.scrollWidth - dlg.clientWidth) / 2; };
+        if (img.complete) centre(); else img.onload = centre;
       });
     });
     dlg.addEventListener('click', function (e) { if (e.target !== img) dlg.close(); });
   }
+  // Send the page from the phone to the computer
+  d.querySelectorAll('[data-share]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var link = 'https://selvaraos.org/download.html';
+      if (navigator.share) navigator.share({ title: 'Download SelvaraOS', url: link }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { b.textContent = 'Link copied'; });
+    });
+  });
   // Copy buttons
   d.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
