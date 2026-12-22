@@ -30,6 +30,14 @@ The taskbar holds your apps, what is going on right now, and the clock.
 4. Drag a file onto it to open the file with that app.
 5. Drag the icon along the bar to change the order.
 
+## Add or remove an app
+
+1. Click the Selvara button and find the app. It can also be one you removed by mistake.
+2. Right-click it and choose Pin to taskbar.
+3. To take it off again, right-click its icon on the taskbar and choose Unpin from taskbar. The app stays installed.
+
+Right-clicking an app in Search or in the Launcher works too.
+
 ## Add a widget
 
 1. Right-click an empty part of the taskbar.
