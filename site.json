@@ -2,15 +2,18 @@
   "language": "en",
   "url": "https://selvaraos.org/",
   "links": {
-    "project": "https://github.com/selvara-os",
+    "project": "https://github.com/selvara-os/selvara",
     "discord": "https://discord.gg/3zVqjyQsq6",
     "tester_application": "https://forms.gle/Z6By2JMZiq7L3i2GA"
   },
   "release": {
     "name": "SelvaraOS Canopy Beta 1",
-    "status": "planned",
+    "status": "available",
     "candidate_window": "when it is ready",
     "candidate_window_title": "When it is ready",
-    "download_url": null
+    "download_url": "https://updates.selvaraos.org/iso/selvaraos-canopy-beta-1-amd64.iso",
+    "filename": "selvaraos-canopy-beta-1-amd64.iso",
+    "size": "3.2 GB",
+    "sha256": "ccac3ff8798e704f177219bafcde8c5e759b4084f9ba01b7bfc3dc3defc522a0"
   }
 }

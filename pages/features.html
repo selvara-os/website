@@ -1,54 +1,76 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SelvaraOS features</title>
-<meta name="description" content="Explore the SelvaraOS Canopy taskbar, desktop controls and apps shown in development builds.">
-<meta name="color-scheme" content="dark light">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'self'; form-action 'none'">
-<meta property="og:title" content="SelvaraOS features">
-<meta property="og:description" content="Explore the SelvaraOS Canopy taskbar, desktop controls and apps shown in development builds.">
-<meta property="og:image" content="https://selvaraos.org/assets/img/og.png">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/atom+xml" title="SelvaraOS news" href="feed.xml">
-<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/home.css?v={{HOME_CSS_VERSION}}">
-<link rel="stylesheet" href="assets/features.css">
-</head>
-<body>
-<div class="fx1">
-
-<header class="top">
-<div class="top-in">
-<a href="index.html" class="logo" aria-label="SelvaraOS home">
-<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70" fill="none" stroke="#2fae85" stroke-width="12" stroke-linecap="round" stroke-dasharray="380 60" transform="rotate(-30 100 100)"/><circle cx="100" cy="100" r="52" fill="none" stroke="#2fae85" stroke-width="12" stroke-linecap="round" stroke-dasharray="280 47" transform="rotate(60 100 100)"/><circle cx="100" cy="100" r="34" fill="none" stroke="#2fae85" stroke-width="12" stroke-linecap="round" stroke-dasharray="180 34" transform="rotate(150 100 100)"/><circle cx="100" cy="100" r="13" fill="#2fae85"/></svg>
-<span><span class="sx1">Selvara</span><span class="sx2">OS</span></span>
-</a>
-<nav aria-label="Main" class="nav">{{MAIN_NAV}}</nav>
-{{COMMUNITY_CTA}}
-</div>
-</header>
-
-<main id="main">
-<section class="fx2">
-<h1 class="rise fx3">Explore Canopy</h1>
-<p class="rise d1 fx4">A guide to the desktop and apps shown in the current development screenshots. Availability and behavior may change before the public beta.</p>
+<!-- SelvaraOS features; made with the help of generative AI. -->
+<section class="wrap page-head">
+  <h1>What you get.</h1>
+  <p class="lead">Everything in SelvaraOS Canopy Beta 1, in plain words.</p>
 </section>
-{{FEATURE_GROUPS}}
-<section class="fx20">
-<p class="fx21">See <a href="screenshots.html">the screenshot gallery</a> or follow testing and release updates on the <a href="releases.html">Releases page</a>.</p>
+
+<section class="wrap chapter">
+  <div class="chapter-head rise"><h2 class="h2">A desktop that stays out of the way.</h2><p>Open an app, find a file, turn the volume down. The things you do all day are one click or one key away.</p></div>
+  <div class="pair rise">{{scene:start:torrente:The Start menu with pinned apps}}{{scene:control:radura:Control Center with network, sound and brightness}}</div>
+  <ul class="items">
+    <li><h3>App menu and Launcher</h3><p>Your pinned apps in the corner, or every app on the whole screen.</p></li>
+    <li><h3>Search</h3><p>Apps, files, settings and quick sums from one field.</p></li>
+    <li><h3>Control Center</h3><p>Network, sound, brightness, dark mode, Night Light and power mode.</p></li>
+    <li><h3>Notifications</h3><p>What happened while you were away, above the clock. Do Not Disturb keeps them quiet.</p></li>
+    <li><h3>Glass you can tune</h3><p>Make it clearer or more solid, or turn transparency off.</p></li>
+    <li><h3>Shortcuts your way</h3><p>Windows and Linux style keys, or Mac style.</p></li>
+  </ul>
 </section>
-</main>
 
-<footer class="fx22">
-<div class="fx23">
-<p class="fx24">This website sets no cookies and uses no analytics or third-party resources. Documentation search runs locally in your browser. SelvaraOS is free software under the GPL-3.0 licence, built on Debian and KDE technologies. Debian is a registered trademark of Software in the Public Interest, Inc. SelvaraOS is an independent project and is not affiliated with Debian, KDE or Apple.</p>
-<nav aria-label="Footer">{{FOOTER_NAV}}</nav>
-</div>
-</footer>
+<section class="wrap chapter" id="taskbar">
+  <div class="chapter-head rise"><h2 class="h2">A taskbar that does more.</h2><p>It opens your apps, and it also shows what is happening on the computer right now.</p></div>
+  <div class="shot rise">{{piece:pill-timer::A timer and a download in the Activity Pill}}</div>
+  <ul class="items">
+    <li><h3>Activity Pill</h3><p>Music, timers, downloads, calls, recordings and Focus sessions, with their controls one click away.</p></li>
+    <li><h3>Two things at once</h3><p>The second activity splits off into a small bubble. Click the bubble to swap them.</p></li>
+    <li><h3>Files to keep at hand</h3><p>Set files aside in the pill and drag them out again where you need them.</p></li>
+    <li><h3>Taskbar widgets</h3><p>Next appointment, weather, computer activity, disk space, network speed, sound output, batteries, external drives and more.</p></li>
+    <li><h3>Desktop widgets</h3><p>World clock, calendar, timer, stopwatch, system monitor, photos, calculator, music, notes and weather.</p></li>
+    <li><h3>Volume for each app</h3><p>Scroll over an app's icon. Only that app gets louder or quieter.</p></li>
+    <li><h3>Window previews</h3><p>Rest the pointer on an icon to see its open windows.</p></li>
+    <li><h3>Any edge, any size</h3><p>Four sides, floating or snapped, small or large icons, hidden when you want the space.</p></li>
+    <li><h3>Or a dock</h3><p>A dock, with or without a top bar, is one setting away.</p></li>
+  </ul>
+</section>
 
-</div>
-</body>
-</html>
+<section class="wrap chapter">
+  <div class="chapter-head rise"><h2 class="h2">Apps for the first day.</h2><p>Small tools that open quickly and share one look. When you want more, there is the Store.</p></div>
+  <div class="rise">{{scene:pictures:orizzonte:Holiday photos in a Files window}}</div>
+  <ul class="items">
+    <li><h3>Files</h3><p>Folders with a sidebar and picture previews.</p></li>
+    <li><h3>Store</h3><p>Flathub and Debian apps in one list, with their updates in the same place.</p></li>
+    <li><h3>Calendar and Calculator</h3><p>Plans and sums. Calendars stay on your computer.</p></li>
+    <li><h3>Text Editor and Preview</h3><p>Write notes with a live preview. Open pictures and PDFs.</p></li>
+    <li><h3>Terminal</h3><p>kitty, matched to your colors, for when you want it.</p></li>
+    <li><h3>Windows programs</h3><p>Many open with a double click. Some do not work as they should.</p></li>
+  </ul>
+</section>
+
+<section class="wrap chapter">
+  <div class="chapter-head rise"><h2 class="h2">Hard to break.</h2><p>Before something important changes, the system saves a copy of itself. We call the copies rings.</p></div>
+  <div class="rise">{{scene:rings:bruma:The Rings page in Settings}}</div>
+  <ul class="items">
+    <li><h3>Rings</h3><p>Copies made before updates, drivers and apps. Go back when something goes wrong, even if the computer no longer starts properly.</p></li>
+    <li><h3>Updates when you say so</h3><p>Nothing restarts on its own, and nothing interrupts your work.</p></li>
+    <li><h3>Security fixes</h3><p>Debian's security fixes install by themselves once a day. You can turn this off.</p></li>
+    <li><h3>Protected from the start</h3><p>A firewall, AppArmor and Secure Boot support.</p></li>
+    <li><h3>Disk encryption</h3><p>Offered by the installer, so a lost laptop stays closed.</p></li>
+    <li><h3>Built on Debian</h3><p>One of the oldest and most tested Linux systems.</p></li>
+  </ul>
+</section>
+
+<section class="wrap chapter">
+  <div class="chapter-head rise"><h2 class="h2">Easy to move in.</h2><p>Coming from Windows, a Mac or another Linux, you choose how things look and which keys do what.</p></div>
+  <div class="rise">{{scene:settings:valle:The Appearance page in Settings}}</div>
+  <ul class="items">
+    <li><h3>Migration Assistant</h3><p>Bring files, browser data, Wi-Fi networks and apps from another Linux on this computer or on an external disk.</p></li>
+    <li><h3>Accessibility</h3><p>Zoom, reduced motion, solid backgrounds, sticky and bounce keys.</p></li>
+    <li><h3>Languages</h3><p>English and Italian are complete. French, German, Spanish and Dutch are partial machine translations.</p></li>
+  </ul>
+</section>
+
+<section class="wrap close-band">
+  <h2 class="h2">Try it from a USB stick.</h2>
+  <p class="lead">Nothing on your computer changes until you choose to install.</p>
+  <p class="actions"><a class="btn btn-primary btn-lg" href="download.html">Download Beta 1</a><a class="btn btn-quiet btn-lg" href="screenshots.html">See screenshots</a></p>
+</section>

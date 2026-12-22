@@ -7,7 +7,7 @@ source: packages/*/debian/control, CMakeLists.txt, project README.md
 
 # Component catalog and relationships
 
-The rows below are source-package descriptions from the checked-out tree, grouped by the role their package metadata gives them. They help locate code; a package description is not a feature-completion claim. The checkout included uncommitted source changes, so verify a component against the tree and its tests before using this as an implementation audit.
+The rows below are source-package descriptions from the checked-out tree, grouped by the role their package metadata gives them. They help locate code; a package description is not a feature-completion claim.
 
 ## Source package inventory
 

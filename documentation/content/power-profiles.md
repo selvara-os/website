@@ -16,9 +16,9 @@ One setting decides how much the computer holds back to save energy and how much
 
 1. Open Settings, then Power, or use the Control Center tile.
 2. Pick one:
-   - **Energy Saving**: the screen dims sooner, the processor holds back, the animations get shorter and Glass turns off, because you asked for it.
-   - **Balanced**: the default. Full speed when you need it, quiet when you do not.
-   - **Performance**: the processor, the graphics card and the screen refresh rate go to their maximum. It uses more battery; on battery the page says so.
+    - **Energy Saving**: the screen dims sooner, the processor holds back, the animations get shorter and Glass turns off, because you asked for it.
+    - **Balanced**: the default. Full speed when you need it, quiet when you do not.
+    - **Performance**: the processor, the graphics card and the screen refresh rate go to their maximum. It uses more battery; on battery the page says so.
 3. Close the window: the change applies at once, without a restart.
 4. The profile you pick stays after a restart. Nothing switches it on its own when the battery runs low; you get a notification instead.
 

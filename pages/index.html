@@ -1,177 +1,170 @@
-<!-- html for SelvaraOS website at selvara-os/website -->
-<!-- made with the help of generative AI -->
-<!doctype html>
-<html lang="en" class="home">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SelvaraOS: Linux you'll want to show off</title>
-<meta name="description" content="SelvaraOS Canopy is a Debian-based Linux desktop for PCs. See the taskbar, screenshots and Beta 1 status.">
-<meta name="color-scheme" content="dark light">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'self'; form-action 'none'">
-<link rel="canonical" href="https://selvaraos.org/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SelvaraOS">
-<meta property="og:url" content="https://selvaraos.org/">
-<meta property="og:title" content="SelvaraOS: Linux you'll want to show off">
-<meta property="og:description" content="SelvaraOS Canopy is a Debian-based Linux desktop for PCs. See the taskbar, screenshots and Beta 1 status.">
-<meta property="og:image" content="https://selvaraos.org/assets/img/og.png">
-<meta property="og:image:alt" content="The SelvaraOS desktop in dark mode">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/atom+xml" title="SelvaraOS news" href="feed.xml">
-<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/home.css?v={{HOME_CSS_VERSION}}">
-</head>
-<body>
-<div class="page">
+<!-- SelvaraOS home page; made with the help of generative AI. -->
+<section class="story" data-story>
+  <div class="pin">
+    <div class="photo" data-photo aria-hidden="true"><img src="assets/wall/torrente.webp" width="2560" height="1440" alt="" fetchpriority="high"></div>
+    <img class="ambient" src="assets/desk/ambient.webp" width="48" height="30" alt="" aria-hidden="true">
+    <div class="intro">
+      <h1>Linux,<br>made simple.</h1>
+      <p class="sub">A calm, good-looking desktop built on Debian. It runs on the computer you already have, and it keeps to itself.</p>
+      <p class="actions">
+        <a class="btn btn-primary btn-lg" href="download.html">Download Beta 1</a>
+        <button type="button" class="btn btn-glass btn-lg" data-goto="0">Try it here</button>
+      </p>
+    </div>
 
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="top">
-<div class="top-in">
-<a href="index.html" class="logo" aria-label="SelvaraOS home">
-<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="70" fill="none" stroke="#2fae85" stroke-width="12" stroke-linecap="round" stroke-dasharray="380 60" transform="rotate(-30 100 100)"/><circle cx="100" cy="100" r="52" fill="none" stroke="#2fae85" stroke-width="12" stroke-linecap="round" stroke-dasharray="280 47" transform="rotate(60 100 100)"/><circle cx="100" cy="100" r="34" fill="none" stroke="#2fae85" stroke-width="12" stroke-linecap="round" stroke-dasharray="180 34" transform="rotate(150 100 100)"/><circle cx="100" cy="100" r="13" fill="#2fae85"/></svg>
-<span><span class="sx1">Selvara</span><span class="sx2">OS</span></span>
-</a>
-<nav aria-label="Main" class="nav">{{MAIN_NAV}}</nav>
-{{COMMUNITY_CTA}}
-</div>
-</header>
+    <div class="deskstage">
+      <div class="desk" data-desk data-state="idle">
+        <img class="desk-base" src="assets/desk/base.webp" width="2560" height="1600" alt="The SelvaraOS desktop: a forest road, a few widgets and a floating glass taskbar." >
+        <img class="widget w-cal" src="assets/desk/cal.webp" alt="">
+        <img class="widget w-pad" src="assets/desk/pad.webp" alt="">
 
-<main id="main">
+        <div class="dwin w-files" data-win="files"><img src="assets/desk/files.webp" alt="Files window"><button type="button" class="x" aria-label="Close Files"></button></div>
+        <div class="dwin w-store" data-win="store"><img src="assets/desk/store.webp" alt="Store window"><button type="button" class="x" aria-label="Close Store"></button></div>
+        <div class="dwin w-settings" data-win="settings"><img src="assets/desk/settings.webp" alt="Settings window"><button type="button" class="x" aria-label="Close Settings"></button></div>
+        <div class="dwin w-term" data-win="term"><img src="assets/desk/term.webp" alt="Terminal window"><button type="button" class="x" aria-label="Close Terminal"></button></div>
+        <div class="dwin w-calc" data-win="calc"><img src="assets/desk/calc.webp" alt="Calculator window"><button type="button" class="x" aria-label="Close Calculator"></button></div>
 
-<section class="sec hero">
-<div class="wrap hero-grid">
-<div class="hero-copy">
-{{LATEST_STORY_LINK}}
-<h1 class="h1">Linux you'll want to show off</h1>
-<p class="sub">SelvaraOS runs on Debian. Canopy is its desktop, with a taskbar for your apps, music and timers.</p>
-<div class="actions">
-{{DOWNLOAD_ACTION}}
-<a href="#taskbar" class="btn btn-main">Explore Canopy</a>
-<a href="releases.html" class="btn btn-dark">Release status</a>
-</div>
-<p class="hero-status">{{PUBLIC_DOWNLOAD_STATUS}}</p>
-</div>
-<fieldset class="hero-preview">
-<legend class="sr-only">Choose a Canopy screenshot</legend>
-<div class="view-choices">
-<label><input type="radio" name="desktop-view" value="desktop" checked><span>Desktop</span></label>
-<label><input type="radio" name="desktop-view" value="launcher"><span>Launcher</span></label>
-<label><input type="radio" name="desktop-view" value="files"><span>Files</span></label>
-</div>
-<div class="view-screen">
-<a class="view-desktop" href="screenshots/Dark/2026-11-26/01-desktop-and-widgets.png" aria-label="View Desktop screenshot at full resolution"><img class="hero-shot" src="assets/home/desktop.webp" alt="The Canopy desktop with widgets and the default taskbar" fetchpriority="high" decoding="async"></a>
-<a class="view-launcher" href="screenshots/Dark/2026-11-27/01-full-screen-launcher.png" aria-label="View Launcher screenshot at full resolution"><img class="hero-shot" src="assets/home/launcher.webp" alt="The full screen launcher with the app grid open" decoding="async"></a>
-<a class="view-files" href="screenshots/Dark/2026-11-26/05-files.png" aria-label="View Files screenshot at full resolution"><img class="hero-shot" src="assets/home/files.webp" alt="Selvara Files open to the Desktop folder" decoding="async"></a>
-</div>
-<div class="view-caption"><span>Canopy development build</span><a href="screenshots.html">Screenshot gallery <span aria-hidden="true">→</span></a></div>
-</fieldset>
-</div>
+        <img class="panel p-start" src="assets/desk/start.webp" alt="">
+        <img class="panel p-sbar" src="assets/desk/sbar.webp" alt="">
+        <img class="panel p-sres" src="assets/desk/sres.webp" alt="">
+        <img class="panel p-control" src="assets/desk/control.webp" alt="">
+        <img class="panel p-noti" src="assets/desk/noti.webp" alt="">
+
+        <button type="button" class="hot h-start" data-panel="start" aria-label="Open the Start menu"></button>
+        <button type="button" class="hot h-files" data-open="files" aria-label="Open Files"></button>
+        <button type="button" class="hot h-store" data-open="store" aria-label="Open the Store"></button>
+        <button type="button" class="hot h-settings" data-open="settings" aria-label="Open Settings"></button>
+        <button type="button" class="hot h-term" data-open="term" aria-label="Open Terminal"></button>
+        <button type="button" class="hot h-status" data-panel="control" aria-label="Open Control Center"></button>
+        <button type="button" class="hot h-clock" data-panel="noti" aria-label="Open notifications"></button>
+      </div>
+    </div>
+
+    <div class="caps" aria-live="polite">
+      <div class="cap" data-cap="start"><h2>Everything starts here.</h2><p>Pinned apps, recent files and your account, one click from the corner.</p></div>
+      <div class="cap" data-cap="search"><h2>Type and it's there.</h2><p>Apps, files, settings and quick sums from a single field.</p></div>
+      <div class="cap" data-cap="control"><h2>The switches you use.</h2><p>Network, dark mode, Night Light, brightness and sound.</p></div>
+      <div class="cap" data-cap="noti"><h2>Quiet unless it matters.</h2><p>What happened, in one place, right above the clock.</p></div>
+      <div class="cap" data-cap="apps"><h2>The apps are included.</h2><p>Go on: drag a window, close it, click the taskbar. It works.</p></div>
+    </div>
+    <div class="dots" role="group" aria-label="Tour steps">
+      <button type="button" data-goto="0" aria-label="Start menu"></button>
+      <button type="button" data-goto="1" aria-label="Search"></button>
+      <button type="button" data-goto="2" aria-label="Control Center"></button>
+      <button type="button" data-goto="3" aria-label="Notifications"></button>
+      <button type="button" data-goto="4" aria-label="Apps"></button>
+    </div>
+  </div>
 </section>
 
-<section id="taskbar" class="sec desktop-tour" aria-labelledby="taskbar-heading">
-<div id="dock" class="wrap">
-<header class="taskbar-intro">
-<h2 class="h2" id="taskbar-heading">The Canopy taskbar</h2>
-<p class="lead">Apps, system controls, music and timers share one bar. New installs use it by default. You can switch to a dock in Settings.</p>
-</header>
-<nav class="tour-jump" aria-label="Taskbar tour">
-<a href="#search">Launcher</a>
-<a href="#quick-settings">Control Center</a>
-<a href="#island">Live activity</a>
-</nav>
-<figure class="taskbar-strip">
-<img src="assets/home/taskbar.webp" alt="Canopy taskbar with app icons on the left and system controls on the right" loading="lazy" decoding="async">
-</figure>
-
-<article class="tour-launcher" id="search">
-<div class="tour-text">
-<h3>Launch an app</h3>
-<p>Open the app menu with the Selvara button. Search for an app or open the full screen launcher.</p>
-</div>
-<img src="assets/home/launcher.webp" alt="Full screen app launcher open over the Canopy desktop" loading="lazy" decoding="async">
-</article>
-
-<div class="tour-panels">
-<article class="tour-panel" id="quick-settings">
-<div class="tour-text">
-<h3>Change a setting</h3>
-<p>Open Control Center for volume, brightness and dark mode.</p>
-</div>
-<div class="tour-panel-image">
-<img src="assets/home/control-center.webp" alt="Control Center showing quick toggles, brightness and volume sliders, and media controls" loading="lazy" decoding="async">
-</div>
-</article>
-<article class="tour-panel" id="island">
-<div class="tour-text">
-<h3>Check a timer</h3>
-<p>Open the activity pill to see how much time is left or pause your music.</p>
-</div>
-<div class="tour-panel-image">
-<img src="assets/home/activity.webp" alt="The taskbar activity panel showing a running timer and playback controls" loading="lazy" decoding="async">
-</div>
-</article>
-</div>
-</div>
+<section class="wrap say" data-lit>
+  <h2 class="big"><span>No account.</span> <span>No ads.</span> <span>No telemetry.</span></h2>
+  <p class="lead">On its own, SelvaraOS does one thing online: once a day it gets security fixes. You can switch that off too. <a href="privacy.html">Everything that uses the internet</a></p>
 </section>
 
-<section id="files" class="sec desktop-apps">
-<div class="wrap split flip">
-<div class="copy">
-<h2 class="h2">Selvara Files</h2>
-<p class="lead">Use the sidebar to jump to Downloads, Documents or a connected drive. Open two folders side by side with Split View.</p>
-<div class="actions"><a href="features.html" class="btn btn-main">Explore features</a><a href="screenshots.html" class="btn btn-soft">Browse screenshots</a></div>
-</div>
-<img class="shot" src="assets/home/files.webp" alt="Selvara Files open with its sidebar and the taskbar at the bottom of the desktop" loading="lazy" decoding="async">
-</div>
+<section class="wrap sec">
+  <div class="apps-head rise">
+    <h2 class="h2">Ready on the first day.</h2>
+    <p class="lead">The apps you need are already there, and they look like they belong together.</p>
+  </div>
+  <div class="apps">
+    <figure class="app rise">{{scene:files:valle:The Files window with folders and a sidebar}}<figcaption><strong>Files</strong>Folders, drives and picture previews, with the places you use on the side.</figcaption></figure>
+    <figure class="app rise">{{scene:editor:radura:A recipe open in Text Editor, with a preview next to the text}}<figcaption><strong>Text Editor</strong>For notes, lists and Nonna's tomato sauce.</figcaption></figure>
+    <figure class="app rise">{{scene:calendar:orizzonte:A month of appointments in Calendar}}<figcaption><strong>Calendar</strong>Your plans stay on your computer.</figcaption></figure>
+    <figure class="app rise">{{scene:store:bruma:The Store with apps to install}}<figcaption><strong>Store</strong>Apps from Flathub and Debian in one place. Find one, click Install.</figcaption></figure>
+  </div>
 </section>
 
-<section id="privacy" class="sec light">
-<div class="wrap">
-<h2 class="h2">Privacy checks</h2>
-<p class="lead">SelvaraOS is designed without usage telemetry. The network audit for Canopy Beta 1 is still open.</p>
-<div class="actions"><a href="privacy.html" class="btn btn-dark">Read about privacy</a></div>
-</div>
+<section class="wrap sec pill-sec" data-pill>
+  <div class="pill-head rise">
+    <h2 class="h2">The taskbar knows what you're waiting for.</h2>
+    <p class="lead">Start a timer or a download and it appears in the Activity Pill, right in the bar. Click it for the controls. When nothing is going on, it isn't there.</p>
+  </div>
+  <div class="pill-stage rise">
+    {{piece:pill-timer:is-on:A 15 minute timer in the Activity Pill, with Pause, one more minute and Cancel. A download waits in a small bubble next to it.}}
+    {{piece:pill-download::A download in the Activity Pill, with its size, speed and time left}}
+    {{piece:pill-record::A screen recording in the Activity Pill, with the time and a Stop button}}
+    {{piece:pill-keep::Keep Awake in the Activity Pill, with the time left}}
+  </div>
+  <div class="pill-tabs" role="group" aria-label="What the Activity Pill shows">
+    <button type="button" data-show="0" aria-pressed="true"><strong>Timer</strong><span>Pause it or add a minute. A second activity waits in the bubble.</span></button>
+    <button type="button" data-show="1" aria-pressed="false"><strong>Downloads and copies</strong><span>Speed, time left, and a button to the folder.</span></button>
+    <button type="button" data-show="2" aria-pressed="false"><strong>Screen recording</strong><span>The time so far, and one button to stop.</span></button>
+    <button type="button" data-show="3" aria-pressed="false"><strong>Keep Awake</strong><span>The screen stays on until the time you chose.</span></button>
+  </div>
+  <p class="pill-more">It does the same for music, calls, Focus sessions, a low battery and files you set aside for later. If something is using your microphone or camera, you see a coloured dot.</p>
 </section>
 
-{{LATEST_NEWS}}
-
-<section id="beta" class="sec finale">
-<div class="rings" aria-hidden="true">
-<svg class="grow" viewBox="0 0 200 200" focusable="false">
-<g class="r1"><circle cx="100" cy="100" r="96" fill="none" stroke="#2fae85" stroke-opacity="0.35" stroke-width="1" stroke-linecap="round" stroke-dasharray="520 83" transform="rotate(-30 100 100)"></circle></g>
-<g class="r2"><circle cx="100" cy="100" r="80" fill="none" stroke="#2fae85" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="430 72" transform="rotate(60 100 100)"></circle></g>
-<g class="r3"><circle cx="100" cy="100" r="64" fill="none" stroke="#8fd6b4" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="345 57" transform="rotate(150 100 100)"></circle></g>
-</svg>
-</div>
-<div class="wrap center">
-<h2 class="h2 big">Test Canopy</h2>
-<p class="lead fadeup">Nightly builds are available to approved testers. You can apply to test or follow the project on Discord.</p>
-<div class="actions fadeup sx23">
-<a href="{{DISCORD_URL}}" class="btn btn-main">Join Discord</a>
-<a href="{{TESTER_APPLICATION_URL}}" class="btn btn-soft">Apply to test</a>
-<a href="news/canopy-beta-release-status.html" class="btn btn-soft">Read the release update</a>
-</div>
-</div>
+<section class="wrap sec bar-sec">
+  <h2 class="h2 rise">Add only what you use.</h2>
+  <div class="bar-pair">
+    <figure class="rise">{{piece:bar-weather::The weather in Lisbon, opened from its taskbar widget}}<figcaption><strong>Widgets, if you want them</strong>Your next appointment, the weather, free space, network speed, battery and more. Thirteen in all, and none until you add one.</figcaption></figure>
+    <figure class="rise">{{piece:bar-left::The taskbar along the left edge of the screen}}<figcaption><strong>Any side of the screen</strong>Bottom, top, left or right. Floating or snapped to the edge, always there or hidden until you need it.</figcaption></figure>
+  </div>
+  <ul class="items">
+    <li><h3>Volume for each app</h3><p>Scroll over an app's icon to turn down only that app. Click with the wheel to mute it.</p></li>
+    <li><h3>See before you switch</h3><p>Rest the pointer on an icon and its open windows appear.</p></li>
+    <li><h3>Widgets on the desktop too</h3><p>Calendar, notes, photos, world clock, calculator and more. Move them and size them as you like.</p></li>
+  </ul>
 </section>
 
-</main>
+<section class="wrap sec rings-sec" data-rings>
+  <div>
+    <h2 class="h2">An update went wrong? Go back a ring.</h2>
+    <p class="lead">SelvaraOS saves a copy of the system before an update, a driver or an app changes it. If something breaks, choose an earlier one. Your own files stay as they are.</p>
+    <ul class="ring-list">
+      <li><button type="button" data-pick="0" aria-pressed="true"><span>Before today's update</span><span>22 December</span></button></li>
+      <li><button type="button" data-pick="1" aria-pressed="false"><span>Before the graphics driver</span><span>14 December</span></button></li>
+      <li><button type="button" data-pick="2" aria-pressed="false"><span>Before installing GIMP</span><span>3 December</span></button></li>
+      <li><button type="button" data-pick="3" aria-pressed="false"><span>The day you installed it</span><span>21 November</span></button></li>
+    </ul>
+  </div>
+  {{TREE_RINGS}}
+</section>
 
-<footer class="foot">
-<div class="foot-in">
-<div class="sx24">
-<p class="sx25">
-<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="70" fill="none" stroke="#2fae85" stroke-width="12" stroke-linecap="round" stroke-dasharray="380 60" transform="rotate(-30 100 100)"/><circle cx="100" cy="100" r="52" fill="none" stroke="#2fae85" stroke-width="12" stroke-linecap="round" stroke-dasharray="280 47" transform="rotate(60 100 100)"/><circle cx="100" cy="100" r="34" fill="none" stroke="#2fae85" stroke-width="12" stroke-linecap="round" stroke-dasharray="180 34" transform="rotate(150 100 100)"/><circle cx="100" cy="100" r="13" fill="#2fae85"/></svg>
-<span><span class="sx1">Selvara</span><span class="sx2">OS</span></span>
-</p>
-<p class="legal">This website sets no cookies and uses no analytics or third-party resources. Documentation search runs locally in your browser. SelvaraOS is free software under the GPL-3.0 licence, built on Debian and KDE technologies. Debian is a registered trademark of Software in the Public Interest, Inc. SelvaraOS is an independent project and is not affiliated with Debian, KDE or Apple.</p>
-</div>
-<nav aria-label="Footer">{{FOOTER_NAV}}</nav>
-</div>
-</footer>
+<section class="wrap sec">
+  <div class="yours-head rise">
+    <h2 class="h2">Make it yours.</h2>
+    <p class="lead">Pick a wallpaper, choose how clear the glass is, and keep a taskbar or a dock.</p>
+  </div>
+  <div class="try rise" data-try data-layout="taskbar">
+    <img src="assets/wall/valle.webp" width="1920" height="1080" alt="A small copy of the desktop with the options chosen below" loading="lazy">
+    <div class="glass t-top" aria-hidden="true">{{MARK}}<span>Tue 22 Dec 3:20 PM</span></div>
+    <div class="glass t-clock" aria-hidden="true"><b>3:20</b><span>Tuesday 22 December</span></div>
+    <div class="glass t-bar" aria-hidden="true">{{MARK}}<img src="assets/icons/files.svg" alt=""><img src="assets/icons/librewolf.svg" alt=""><img src="assets/icons/store.svg" alt=""><img src="assets/icons/settings.svg" alt=""><img src="assets/icons/terminal.svg" alt=""><img src="assets/icons/mail.svg" alt=""><time>Tue 22 Dec 3:20 PM</time></div>
+  </div>
+  <div class="controls">
+    <div class="walls" role="group" aria-label="Wallpaper">
+      <button type="button" data-wall="valle" aria-pressed="true" aria-label="Valley"><img src="assets/wall/valle-s.webp" alt=""></button>
+      <button type="button" data-wall="sentiero" aria-pressed="false" aria-label="Path of light"><img src="assets/wall/sentiero-s.webp" alt=""></button>
+      <button type="button" data-wall="orizzonte" aria-pressed="false" aria-label="Horizon"><img src="assets/wall/orizzonte-s.webp" alt=""></button>
+      <button type="button" data-wall="radura" aria-pressed="false" aria-label="Clearing"><img src="assets/wall/radura-s.webp" alt=""></button>
+      <button type="button" data-wall="dendro" aria-pressed="false" aria-label="Tree rings"><img src="assets/wall/dendro-s.webp" alt=""></button>
+      <button type="button" data-wall="aurora" aria-pressed="false" aria-label="Aurora"><img src="assets/wall/aurora-s.webp" alt=""></button>
+    </div>
+    <label class="range"><span>Clear</span><input type="range" min="0" max="100" value="35" data-glass-range aria-label="Glass, from clear to solid"><span>Solid</span></label>
+    <div class="choice" role="group" aria-label="Layout">
+      <button type="button" data-pick-layout="taskbar" aria-pressed="true">Taskbar</button>
+      <button type="button" data-pick-layout="dock" aria-pressed="false">Dock</button>
+      <button type="button" data-pick-layout="both" aria-pressed="false">Dock and bar</button>
+    </div>
+  </div>
+</section>
 
-</div>
-</body>
-</html>
+<section class="wrap sec old">
+  <p class="num">4<small> GB</small></p>
+  <div class="rise">
+    <h2 class="h2">of memory is enough.</h2>
+    <p class="lead">Take the laptop out of the drawer. SelvaraOS is made for computers that still work fine and only need lighter software.</p>
+  </div>
+</section>
+
+<section class="last">
+  <img src="assets/wall/sentiero.webp" width="1920" height="1080" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Look around first.</h2>
+    <p class="lead">SelvaraOS starts from a USB stick, so you can try it before you install anything. It's free and open source.</p>
+    <p class="actions"><a class="btn btn-primary btn-lg" href="download.html">Download Beta 1</a><a class="btn btn-glass btn-lg" href="screenshots.html">See screenshots</a></p>
+    <p class="fine">64-bit Intel or AMD, 4&nbsp;GB of memory, 20&nbsp;GB of disk.</p>
+  </div>
+</section>

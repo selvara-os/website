@@ -2,7 +2,7 @@
 title: Development, debugging and testing
 category: developers
 keywords: [developer, contributor, make, build, debug, test, smoke, VM, package]
-source: project README.md, Makefile, AGENTS.md, package CMake files
+source: project README.md, Makefile, package CMake files
 ---
 
 # Development, debugging and testing
@@ -11,8 +11,8 @@ This is the contributor entry point for the source checkout. It collects command
 
 ## Before changing code
 
-1. Read the root `AGENTS.md`, `docs/decisions.md`, the product brief and the component specification.
-2. Review `git status` and preserve existing uncommitted edits. This matters because the current Canopy checkout is a working tree with outstanding changes.
+1. Get the source from [github.com/selvara-os/selvara](https://github.com/selvara-os/selvara), then read its `README.md` and the package you want to change.
+2. Run `git status` first and do not discard work you did not make.
 3. Find the owning source package and its `debian/control`, CMake targets, tests and installed files.
 4. Keep changes scoped to the package and identify related consumers (for example QML importers or a KRunner plugin).
 5. Separate source presence, a passing test, VM behavior and physical-hardware results in your report.
@@ -83,4 +83,4 @@ The checked-in documentation does not define one universal log-capture command o
 
 There is no general external plugin SDK documented in the inspected source. Extension points currently visible in the tree are specific to their component: KDE KCM metadata for Settings pages, KRunner plugins, `.action` files for the shell Actions menu, MIME/desktop entries and Qt QML modules. Each has its own lifecycle, dependencies and tests. Do not treat internal `ShellPrivate` registrations as a compatibility promise.
 
-For a Settings page, see [Settings and system search architecture](settings-and-search-architecture.html). For visual components, see [Selvara Glass and window management](glass-and-window-management.html). For system behavior and implementation evidence, see [Component catalog and relationships](component-catalog.html) and [Release status and evidence](release-status-and-evidence.html).
+For a Settings page, see [Settings and system search architecture](settings-and-search-architecture.html). For visual components, see [Selvara Glass and window management](glass-and-window-management.html).

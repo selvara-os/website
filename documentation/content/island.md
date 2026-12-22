@@ -8,7 +8,7 @@ related: [top-bar.md, control-center.md, no-sound-no-wifi.md]
 
 # Activity Island
 
-This guide describes the Island in the optional top bar layout. In the default [taskbar layout](desktop.md), use the activity pill for music and timers.
+This guide describes the Island in the optional top bar layout. In the default taskbar layout, the same information is in the [Activity Pill](activity-pill.md).
 
 The Island sits in the middle of the top bar. It shows what is playing and what is happening, and stays out of the way when nothing needs you.
 

@@ -8,7 +8,7 @@ related: [desktop.md, island.md, window-tiling.md]
 
 # The Dock
 
-New Canopy installs use the [taskbar](desktop.md). Choose a Dock layout in Settings to use this guide.
+New installs use the [taskbar](desktop.md). Choose a Dock layout in Settings to use this guide.
 
 The Dock is the row of icons at the bottom of the screen. It opens apps, shows which ones are running and holds the files you use most.
 

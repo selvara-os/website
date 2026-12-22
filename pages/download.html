@@ -1,0 +1,46 @@
+<!-- Download page. The link, size and checksum come from site.json. -->
+<section class="wrap page-head">
+  <h1>Download</h1>
+  <p class="lead">One file, written to a USB stick. You can try SelvaraOS from the stick before you install anything.</p>
+</section>
+
+<section class="wrap" id="get">
+  <div class="dl"><img src="assets/wall/torrente.webp" width="2560" height="1440" alt="">{{DOWNLOAD_BLOCK}}</div>
+</section>
+
+<section class="wrap sec-tight">
+  <div class="sec-head"><h2>What you need</h2></div>
+  <dl class="reqs">
+    <div><dt>Processor</dt><dd>64-bit Intel or AMD</dd></div>
+    <div><dt>Memory</dt><dd>4&nbsp;GB or more</dd></div>
+    <div><dt>Disk</dt><dd>20&nbsp;GB free</dd></div>
+    <div><dt>USB stick</dt><dd>8&nbsp;GB</dd></div>
+  </dl>
+</section>
+
+<section class="wrap sec-tight">
+  <div class="sec-head"><h2>Install it</h2></div>
+  <ol class="steps">
+    <li><strong>Check the file</strong>
+      <p>On Linux, in the folder with the download:</p>
+      <div class="cmd"><pre><code id="verify">{{VERIFY_LINE}}</code></pre><button type="button" class="btn btn-quiet btn-sm" data-copy="#verify">Copy</button></div>
+      <p>On Windows, in PowerShell, run <code>Get-FileHash {{FILENAME}}</code> and compare the result with the checksum above.</p></li>
+    <li><strong>Write it to a USB stick</strong>
+      <p>Use a USB writing tool such as balenaEtcher or Raspberry Pi Imager. Everything on the stick is erased.</p></li>
+    <li><strong>Start from the stick</strong>
+      <p>Restart the computer and open its boot menu, usually with F12, F9 or Esc. Choose the USB stick.</p></li>
+    <li><strong>Try it, then install</strong>
+      <p>Look around first. When you are ready, open the installer. It can keep the system you already have next to SelvaraOS.</p></li>
+  </ol>
+</section>
+
+<section class="wrap sec-tight">
+  <div class="sec-head"><h2>Before you install</h2><p class="lead">This is a beta, tested on fewer computers than a finished release. Back up your files first.</p></div>
+  <ul class="limits">
+    <li><strong>Hardware</strong> Wi-Fi, graphics cards, sleep and sound differ from computer to computer. Try them from the USB stick.</li>
+    <li><strong>Older NVIDIA cards</strong> These may use a compatibility mode.</li>
+    <li><strong>Touch screens</strong> They work, but there is no on-screen keyboard yet.</li>
+    <li><strong>Languages</strong> English and Italian are complete. The other four are partial.</li>
+  </ul>
+  <p class="muted after">Found a problem? Report it on <a href="{{PROJECT_URL}}">GitHub</a> or on <a href="{{DISCORD_URL}}">Discord</a>.</p>
+</section>

@@ -31,6 +31,10 @@ GROUPS = {
 GROUP_ORDER = list(GROUPS)
 
 
+# A real screenshot in an article; the PDF and the search leave it out.
+SHOT = re.compile(r"^!\[([^\]]*)\]\(shot:([a-z-]+)\)$", re.M)
+
+
 def fail(message: str) -> None:
     raise SystemExit(f"documentation: {message}")
 
@@ -44,7 +48,10 @@ def frontmatter(path: Path) -> tuple[dict[str, str], str]:
     for line in match.group(1).splitlines():
         key, sep, value = line.partition(":")
         if sep:
-            meta[key.strip().lower()] = value.strip()
+            value = value.strip()
+            if len(value) > 1 and value[0] == value[-1] and value[0] in "\"'":
+                value = value[1:-1]
+            meta[key.strip().lower()] = value
     for key in ("title", "category", "keywords"):
         if not meta.get(key):
             fail(f"{path}: '{key}' is required")
@@ -74,6 +81,8 @@ def render_markdown(body: str) -> str:
     body = clean_body(body)
     # The article page supplies its title in the page header.
     body = re.sub(r"^# .+$\n?", "", body, count=1, flags=re.M)
+    # "shot:NAME" is a picture the site build cuts from the screenshots.
+    body = SHOT.sub(lambda m: f"![{m.group(1)}](../assets/desk/{m.group(2)}.webp)", body)
     rendered = markdown.markdown(body, extensions=["extra", "sane_lists", "smarty", "toc"])
 
     def local_link(match: re.Match) -> str:
@@ -173,7 +182,7 @@ def build_pdf(site_root: Path, entries: list[dict], output: Path, stamp: str) ->
         def __init__(self, filename: str):
             super().__init__(filename, pagesize=A4, leftMargin=19*mm, rightMargin=19*mm,
                 topMargin=20*mm, bottomMargin=18*mm, title="SelvaraOS Complete Manual",
-                author="SelvaraOS project documentation", subject="SelvaraOS documentation snapshot")
+                author="SelvaraOS project documentation", subject="SelvaraOS manual")
             frame = Frame(self.leftMargin, self.bottomMargin, self.width, self.height,
                           id="normal", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
             self.addPageTemplates(PageTemplate(id="manual", frames=[frame], onPage=self.decorate))
@@ -201,7 +210,7 @@ def build_pdf(site_root: Path, entries: list[dict], output: Path, stamp: str) ->
                 canvas.line(self.leftMargin, 14*mm, A4[0]-self.rightMargin, 14*mm)
                 canvas.setFont("Helvetica", 8)
                 canvas.setFillColor(muted)
-                canvas.drawString(self.leftMargin, 9.5*mm, "SelvaraOS - Documentation snapshot")
+                canvas.drawString(self.leftMargin, 9.5*mm, "SelvaraOS manual")
                 canvas.drawRightString(A4[0]-self.rightMargin, 9.5*mm, f"{doc.page}")
             canvas.restoreState()
 
@@ -260,10 +269,9 @@ def build_pdf(site_root: Path, entries: list[dict], output: Path, stamp: str) ->
     story = [Spacer(1, 38*mm), Paragraph("SelvaraOS", styles["CoverTitle"]),
         Paragraph("Complete Manual", styles["CoverTitle"]),
         Paragraph("A source-based guide to using SelvaraOS and understanding its project structure.", styles["CoverSub"]),
-        Spacer(1, 7*mm), Paragraph(f"Documentation snapshot - {stamp}", styles["DocBody"]),
-        Paragraph("Configured system context: SelvaraOS Canopy Beta 1, version 0.1.0~beta1, beta channel (branding.env). The reviewed working tree contained uncommitted changes; this label does not identify a released ISO.", styles["DocBody"]),
-        Spacer(1, 4*mm), Paragraph("Status: the project README identifies Canopy Beta 1 as a beta; the release ledger marks the Beta 1 release candidate not ready. Guide content is not proof of verification.", styles["DocCallout"]),
-        Paragraph("This manual and the website are built from the same Markdown articles. The imported user guides are snapshots of the project’s English guide set. Check the source checkout, tests and findings ledger for current implementation and evidence.", styles["DocBody"]),
+        Spacer(1, 7*mm), Paragraph(f"SelvaraOS Canopy Beta 1 - {stamp}", styles["DocBody"]),
+        Spacer(1, 4*mm), Paragraph("SelvaraOS is a beta. Keep a copy of your important files.", styles["DocCallout"]),
+        Paragraph("This manual and the website are built from the same articles.", styles["DocBody"]),
         PageBreak(), Paragraph("Contents", styles["ContentsTitle"])]
     toc = ChapterTOC()
     story.extend([toc, PageBreak()])
@@ -340,6 +348,8 @@ def build_pdf(site_root: Path, entries: list[dict], output: Path, stamp: str) ->
                 else:
                     story.append(code_block)
                 continue
+            if SHOT.match(line):
+                flush_paragraph(); i += 1; continue
             if line.startswith("{{screenshot:"):
                 flush_paragraph(); story.append(para("Illustration placeholder in source guide; image not included.", "DocCallout")); i += 1; continue
             diagram = re.match(r"^!\[[^\]]*\]\(([^)]+\.svg)\)$", line)
@@ -425,11 +435,15 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
     ids = [e["slug"] for e in entries]
     if len(ids) != len(set(ids)):
         fail("article IDs must be unique")
-    entries.sort(key=lambda e: (GROUP_ORDER.index(e["category"]), e["title"].casefold()))
+    # The articles a new person needs come first in their group, the rest by title.
+    first = ["desktop", "taskbar", "activity-pill", "control-center", "spotlight", "window-tiling", "panorama",
+             "whats-new-beta-1", "store", "install-app-file", "updates", "rings"]
+    entries.sort(key=lambda e: (GROUP_ORDER.index(e["category"]),
+        first.index(e["slug"]) if e["slug"] in first else len(first), e["title"].casefold()))
     by_id = {e["slug"]: e for e in entries}
     search_index = [{"id": e["slug"], "title": e["title"], "section": e["group"],
         "href": f"{e['slug']}.html", "keywords": e["keywords"],
-        "text": re.sub(r"\s+", " ", re.sub(r"[`*_#>|]", "", clean_body(e["body"]))) }
+        "text": re.sub(r"\s+", " ", re.sub(r"[`*_#>|]", "", SHOT.sub("", clean_body(e["body"])))) }
         for e in entries]
     docs_out = output_root / "documentation"
     docs_out.mkdir(parents=True, exist_ok=True)
@@ -443,15 +457,11 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
         if group_items:
             group_nav.append((GROUPS[group_id], group_items))
 
-    article_nav = "".join(f'<details class="docs-nav-group"><summary>{html.escape(label)} <span>{len(items)}</span></summary><ul>' +
-        "".join(f'<li><a href="{e["slug"]}.html">{html.escape(e["title"])}</a></li>' for e in items) +
-        "</ul></details>" for label, items in group_nav)
     search_box = '''<form class="docs-search" role="search" action="#">
-<label for="docs-search-input">Search all documentation</label>
-<input id="docs-search-input" type="search" autocomplete="off" aria-controls="docs-search-results" placeholder="Search topics, components, and guides">
-<span class="search-hint">Press Ctrl+K or ⌘K to focus</span><ol id="docs-search-results" class="docs-search-results" aria-live="polite" hidden></ol>
+<label class="sr" for="docs-search-input">Search all documentation</label>
+<input id="docs-search-input" type="search" autocomplete="off" aria-controls="docs-search-results" placeholder="Search the guides"><kbd class="search-hint">Ctrl K</kbd><ol id="docs-search-results" class="docs-search-results" aria-live="polite" hidden></ol>
 </form>'''
-    download = '<a class="btn btn-primary" href="selvaraos-complete-manual.pdf" download>Download the complete PDF manual</a>'
+    download = '<a class="btn btn-primary" href="selvaraos-complete-manual.pdf" download>Download as PDF</a>'
     topics = "".join(
         f'<section aria-labelledby="section-{i}"><h2 id="section-{i}">{html.escape(label)}</h2><ul>'
         + "".join(f'<li><a href="{entry["slug"]}.html">{html.escape(entry["title"])}</a></li>' for entry in items)
@@ -459,24 +469,19 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
         for i, (label, items) in enumerate(group_nav)
     )
     index_body = f'''<section class="wrap docs-home">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Documentation</span></nav>
 <header class="docs-title">
-<h1>SelvaraOS documentation</h1>
-<p class="lead">Learn to use the Canopy desktop, troubleshoot a problem, or build SelvaraOS from source.</p>
-<p class="fine">Canopy Beta 1 · {stamp} · {len(entries)} articles</p>
-<div class="docs-download">{download}</div>
+<h1>How can we help?</h1>
+<p class="lead">Learn to use SelvaraOS, solve a problem, or build it from source.</p>
 </header>
 {search_box}
-<div class="docs-layout"><aside class="docs-sidebar" aria-label="Documentation sections"><h2>Browse by section</h2>{article_nav}</aside>
-<div class="docs-index-main">
 <nav class="docs-card-grid docs-shortcuts" aria-label="Popular starting points">
-<a class="docs-card" href="desktop.html"><strong>Using Canopy</strong><span>Taskbar, apps and desktop layouts</span></a>
-<a class="docs-card" href="troubleshooting.html"><strong>Troubleshooting</strong><span>Find a fix or report an issue</span></a>
-<a class="docs-card" href="development-and-build.html"><strong>Developer guide</strong><span>Source tree, builds and tests</span></a>
-<a class="docs-card" href="release-status-and-evidence.html"><strong>Release status</strong><span>Build context and verification</span></a>
+<a class="docs-card" href="desktop.html"><strong>Start here</strong><span>The taskbar, your apps and your windows</span></a>
+<a class="docs-card" href="troubleshooting.html"><strong>Something is wrong</strong><span>Find a fix or report a problem</span></a>
+<a class="docs-card" href="development-and-build.html"><strong>Build it yourself</strong><span>Source code, builds and tests</span></a>
 </nav>
 <div class="docs-topics">{topics}</div>
-</div></div></section>'''
+<div class="docs-download"><p>{len(entries)} articles for SelvaraOS Canopy Beta 1, updated {stamp}.</p>{download}</div>
+</section>'''
     page_function("documentation/index.html", "SelvaraOS Documentation",
         "English SelvaraOS user and developer documentation with local search and a complete downloadable manual.", index_body,
         current="documentation/index.html")
@@ -505,11 +510,9 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
         pager += f'<a rel="prev" href="{prev_entry["slug"]}.html"><span>Previous</span><strong>{html.escape(prev_entry["title"])}</strong></a>' if prev_entry else '<span></span>'
         pager += f'<a rel="next" href="{next_entry["slug"]}.html"><span>Next</span><strong>{html.escape(next_entry["title"])}</strong></a>' if next_entry else '<span></span>'
         pager += '</nav>'
-        status = ('Project-status article, source checked for this edition.' if entry["category"] == "project-status" else
-                  'Guide text is a documentation snapshot; it does not by itself establish that the behavior is verified or release-ready.')
         article_body = f'''<section class="wrap docs-article-wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(entry["title"])}</span></nav>
 <div class="docs-layout"><aside class="docs-sidebar" aria-label="Documentation sections"><a class="docs-home-link" href="index.html">← All documentation</a><h2>{html.escape(entry["group"])}</h2><nav aria-label="Articles in this section">{section_nav}</nav><div class="docs-side-download">{download}</div></aside>
-<article class="docs-article"><header class="docs-article-head"><p class="eyebrow">{html.escape(entry["group"])}</p><h1>{html.escape(entry["title"])}</h1><p class="fine">Source: <code>{html.escape(entry["source"])}</code></p><p class="docs-evidence">{status}</p></header><div class="prose docs-prose">{rendered}</div>{pager}</article></div></section>'''
+<article class="docs-article"><header class="docs-article-head"><p class="eyebrow">{html.escape(entry["group"])}</p><h1>{html.escape(entry["title"])}</h1></header><div class="prose docs-prose">{rendered}</div>{pager}</article></div></section>'''
         page_function(f"documentation/{entry['slug']}.html", f'{entry["title"]} · SelvaraOS Documentation',
             f'{entry["title"]}: SelvaraOS documentation.', article_body, current="documentation/index.html")
 
@@ -574,7 +577,7 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
     if {item["id"] for item in search_index} != set(by_id) or len(search_index) != len(entries):
         fail("search index does not cover every article exactly once")
     for entry in entries:
-        if f'<a href="{entry["slug"]}.html">' not in article_nav and entry["slug"] != "index":
+        if f'<a href="{entry["slug"]}.html">' not in topics and entry["slug"] != "index":
             fail(f"navigation is missing {entry['slug']}")
 
     pdf_path = docs_out / "selvaraos-complete-manual.pdf"

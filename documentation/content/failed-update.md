@@ -33,11 +33,7 @@ An update that stops leaves the computer as it was: the message says "Nothing wa
 
 ## If the computer does not start afterwards
 
-1. Turn the computer off by holding the power button, then on again.
-2. While it starts, press Escape a few times, or hold Shift, until the start menu appears.
-3. Choose Go back to a ring and pick the newest Ring, the one made just before the update.
-4. The computer starts as it was before the update; your documents are untouched, because they are never part of a Ring.
-5. If it starts, but the picture is wrong, choose Safe Graphics instead, then open Settings, then System Drivers, and go back to the previous drivers.
+Follow the steps in [The computer does not start or the screen stays black](troubleshooting.md); the newest Ring is the one made just before this update.
 
 ## Afterwards
 
@@ -47,7 +43,7 @@ An update that stops leaves the computer as it was: the message says "Nothing wa
 
 ## If something goes wrong
 
-If the computer does not start even from a Ring, see [When something goes wrong](troubleshooting.md).
+If the computer does not start even from a Ring, the last steps of [the start procedure](troubleshooting.md) cover it.
 
 ```steps
 # Machine-readable steps for the walkthrough harness, not shown in the app.

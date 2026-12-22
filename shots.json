@@ -1,0 +1,197 @@
+{
+  "images": {
+    "windows": {
+      "file": "Beta1/windows.webp",
+      "title": "Working",
+      "caption": "Files, a recipe in Text Editor and the Calculator.",
+      "gallery": "Desktop",
+      "alt": "SelvaraOS Canopy Beta 1: Working. Files, a recipe in Text Editor and the Calculator."
+    },
+    "desktop": {
+      "file": "Beta1/desktop.webp",
+      "title": "The desktop",
+      "caption": "The taskbar and a few widgets on a forest wallpaper.",
+      "gallery": "Desktop",
+      "alt": "SelvaraOS Canopy Beta 1: The desktop. The taskbar and a few widgets on a forest wallpaper."
+    },
+    "start": {
+      "file": "Beta1/start.webp",
+      "title": "App menu",
+      "caption": "Pinned apps, one click from the taskbar.",
+      "gallery": "Desktop",
+      "alt": "SelvaraOS Canopy Beta 1: App menu. Pinned apps, one click from the taskbar."
+    },
+    "control": {
+      "file": "Beta1/control.webp",
+      "title": "Control Center",
+      "caption": "Network, sound, brightness, dark mode and power.",
+      "gallery": "Desktop",
+      "alt": "SelvaraOS Canopy Beta 1: Control Center. Network, sound, brightness, dark mode and power."
+    },
+    "pill-timer": {
+      "file": "Beta1/pill-timer.webp",
+      "title": "Activity Pill",
+      "caption": "A timer and a download in the taskbar, with their controls.",
+      "alt": "SelvaraOS Canopy Beta 1: Activity Pill. A timer and a download in the taskbar, with their controls.",
+      "gallery": "Desktop"
+    },
+    "pill-download": {
+      "file": "Beta1/pill-download.webp",
+      "title": "A download in the Activity Pill",
+      "caption": "How far it is, how fast, and how long is left.",
+      "alt": "SelvaraOS Canopy Beta 1: A download in the Activity Pill. How far it is, how fast, and how long is left."
+    },
+    "pill-record": {
+      "file": "Beta1/pill-record.webp",
+      "title": "Recording the screen",
+      "caption": "The time so far, and one button to stop.",
+      "alt": "SelvaraOS Canopy Beta 1: Recording the screen. The time so far, and one button to stop."
+    },
+    "pill-keep": {
+      "file": "Beta1/pill-keep.webp",
+      "title": "Keep Awake",
+      "caption": "The screen stays on until the time you chose.",
+      "alt": "SelvaraOS Canopy Beta 1: Keep Awake. The screen stays on until the time you chose."
+    },
+    "bar-left": {
+      "file": "Beta1/bar-left.webp",
+      "title": "Taskbar on the side",
+      "caption": "The same taskbar along the left edge.",
+      "alt": "SelvaraOS Canopy Beta 1: Taskbar on the side. The same taskbar along the left edge.",
+      "gallery": "Desktop"
+    },
+    "bar-weather": {
+      "file": "Beta1/bar-weather.webp",
+      "title": "Taskbar widgets",
+      "caption": "The next appointment and the weather, next to the clock.",
+      "alt": "SelvaraOS Canopy Beta 1: Taskbar widgets. The next appointment and the weather, next to the clock.",
+      "gallery": "Desktop"
+    },
+    "notifications": {
+      "file": "Beta1/notifications.webp",
+      "title": "Notifications",
+      "caption": "What happened, one click on the clock.",
+      "gallery": "Desktop",
+      "alt": "SelvaraOS Canopy Beta 1: Notifications. What happened, one click on the clock."
+    },
+    "lock": {
+      "file": "Beta1/lock.webp",
+      "title": "Lock screen",
+      "caption": "The time, your picture and your password.",
+      "gallery": "Desktop",
+      "alt": "SelvaraOS Canopy Beta 1: Lock screen. The time, your picture and your password."
+    },
+    "search": {
+      "file": "Beta1/search.webp",
+      "title": "Search",
+      "caption": "Every app, from one field.",
+      "gallery": "Search",
+      "alt": "SelvaraOS Canopy Beta 1: Search. Every app, from one field."
+    },
+    "search-math": {
+      "file": "Beta1/search-math.webp",
+      "title": "Sums",
+      "caption": "Type a sum and copy the answer.",
+      "gallery": "Search",
+      "alt": "SelvaraOS Canopy Beta 1: Sums. Type a sum and copy the answer."
+    },
+    "search-app": {
+      "file": "Beta1/search-app.webp",
+      "title": "Find and open",
+      "caption": "Apps and settings appear as you type.",
+      "gallery": "Search",
+      "alt": "SelvaraOS Canopy Beta 1: Find and open. Apps and settings appear as you type."
+    },
+    "files": {
+      "file": "Beta1/files.webp",
+      "title": "Files",
+      "caption": "Folders with a sidebar.",
+      "gallery": "Apps",
+      "alt": "SelvaraOS Canopy Beta 1: Files. Folders with a sidebar."
+    },
+    "pictures": {
+      "file": "Beta1/pictures.webp",
+      "title": "Pictures",
+      "caption": "Previews for every picture in a folder.",
+      "gallery": "Apps",
+      "alt": "SelvaraOS Canopy Beta 1: Pictures. Previews for every picture in a folder."
+    },
+    "store": {
+      "file": "Beta1/store.webp",
+      "title": "Store",
+      "caption": "Apps from Flathub and Debian in one place.",
+      "gallery": "Apps",
+      "alt": "SelvaraOS Canopy Beta 1: Store. Apps from Flathub and Debian in one place."
+    },
+    "calendar": {
+      "file": "Beta1/calendar.webp",
+      "title": "Calendar",
+      "caption": "A month of plans, kept on your computer.",
+      "gallery": "Apps",
+      "alt": "SelvaraOS Canopy Beta 1: Calendar. A month of plans, kept on your computer."
+    },
+    "editor": {
+      "file": "Beta1/editor.webp",
+      "title": "Text Editor",
+      "caption": "Markdown with a live preview.",
+      "gallery": "Apps",
+      "alt": "SelvaraOS Canopy Beta 1: Text Editor. Markdown with a live preview."
+    },
+    "terminal": {
+      "file": "Beta1/terminal.webp",
+      "title": "Terminal",
+      "caption": "kitty, when you want it.",
+      "gallery": "Apps",
+      "alt": "SelvaraOS Canopy Beta 1: Terminal. kitty, when you want it."
+    },
+    "appearance": {
+      "file": "Beta1/appearance.webp",
+      "title": "Appearance",
+      "caption": "Light or dark, an accent color and how clear the glass is.",
+      "gallery": "Settings",
+      "alt": "SelvaraOS Canopy Beta 1: Appearance. Light or dark, an accent color and how clear the glass is."
+    },
+    "wallpaper": {
+      "file": "Beta1/wallpaper.webp",
+      "title": "Wallpaper",
+      "caption": "Abstract art and photographs, light and dark.",
+      "gallery": "Settings",
+      "alt": "SelvaraOS Canopy Beta 1: Wallpaper. Abstract art and photographs, light and dark."
+    },
+    "taskbar": {
+      "file": "Beta1/taskbar.webp",
+      "title": "Taskbar",
+      "caption": "Bottom, top, left or right.",
+      "gallery": "Settings",
+      "alt": "SelvaraOS Canopy Beta 1: Taskbar. Bottom, top, left or right."
+    },
+    "privacy": {
+      "file": "Beta1/privacy.webp",
+      "title": "Privacy",
+      "caption": "Everything that can use the internet, on one page.",
+      "gallery": "Settings",
+      "alt": "SelvaraOS Canopy Beta 1: Privacy. Everything that can use the internet, on one page."
+    },
+    "updates": {
+      "file": "Beta1/updates.webp",
+      "title": "Software Update",
+      "caption": "What is new, installed when you choose.",
+      "gallery": "Settings",
+      "alt": "SelvaraOS Canopy Beta 1: Software Update. What is new, installed when you choose."
+    },
+    "rings": {
+      "file": "Beta1/rings.webp",
+      "title": "Rings",
+      "caption": "Saved copies of the system to go back to.",
+      "gallery": "Settings",
+      "alt": "SelvaraOS Canopy Beta 1: Rings. Saved copies of the system to go back to."
+    },
+    "about": {
+      "file": "Beta1/about.webp",
+      "title": "About",
+      "caption": "Which version you have, and on what.",
+      "gallery": "Settings",
+      "alt": "SelvaraOS Canopy Beta 1: About. Which version you have, and on what."
+    }
+  }
+}

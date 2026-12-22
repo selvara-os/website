@@ -2,7 +2,7 @@
 title: Selvara Glass and window management
 category: developers
 keywords: [Glass, blur, contrast, shader, tokens, KWin, Wayland, X11, reduced transparency]
-source: packages/distro-design, packages/distro-shell/src/glassarea.*, docs/decisions.md
+source: packages/distro-design, packages/distro-shell/src/glassarea.*
 ---
 
 # Selvara Glass and window management

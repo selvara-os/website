@@ -50,4 +50,4 @@ The systemd unit restarts the shell after a process failure, but a restart polic
 
 ## Source basis and limits
 
-Read `packages/distro-shell/src/main.cpp`, `src/qml/Shell.qml`, the session unit and `CMakeLists.txt` together. The shell has many internal models; this chapter focuses on process and integration architecture, not a complete class-by-class API reference. The current source working copy included uncommitted changes when reviewed.
+Read `packages/distro-shell/src/main.cpp`, `src/qml/Shell.qml`, the session unit and `CMakeLists.txt` together. The shell has many internal models; this chapter focuses on process and integration architecture, not a complete class-by-class API reference.

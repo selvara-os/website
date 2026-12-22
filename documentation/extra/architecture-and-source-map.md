@@ -2,7 +2,7 @@
 title: Architecture and source map
 category: developers
 keywords: [architecture, source code, packages, shell, Debian, Qt, QML, KWin, Wayland]
-source: Project README.md, docs/brief.md, package tree
+source: Project README.md, package tree
 ---
 
 # Architecture and source map
@@ -27,19 +27,20 @@ This is a conceptual map based on the repository README and directory structure.
 
 ## Where to look in the source tree
 
+The source is at [github.com/selvara-os/selvara](https://github.com/selvara-os/selvara).
+
 | Area | Source location | What the location supports |
 |---|---|---|
 | Distribution identity | `branding.env` | Shared distribution name, identifier, version and colors are described in the README. |
 | Build and live image | `build/` | Container, scripts and live-build configuration. |
 | Selvara packages | `packages/` | One Debian source package per project directory, according to the README. |
 | Automated checks | `tests/` | Smoke, privacy, performance and virtual machine checks are present in the project layout. |
-| User and feature guides | `docs/guide/` and `docs/features/` | User guides and feature specifications. |
-| Decisions and release work | `docs/decisions.md`, `docs/release-checklist.md`, `local/canopy-beta1-rc/ledger.md` | Recorded decisions and current work/evidence state. |
+| User guide and release notes | `docs/guide/` and `docs/release-notes/` | The user guide in English and Italian, and the notes of each release. |
 | Third-party notices | `THIRD-PARTY-NOTICES.md` and package copyright files | Attribution and licensing information. |
 
 ## How to read component status
 
-A package directory proves only that source is organized there. To assess a component, read its build files, implementation, tests, integration points, documentation and ledger findings. The project distinguishes code that exists from behavior that is verified and from readiness for a release. This manual does not replace that review.
+A package directory proves only that source is organized there. To assess a component, read its build files, implementation, tests, integration points, documentation. That code exists does not mean it has been tested.
 
 ## Diagrams and limits
 

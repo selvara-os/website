@@ -1,0 +1,51 @@
+/* Progressive enhancement only: the site works without this file. */
+(function () {
+  var d = document;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = d.querySelectorAll('.rise');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.05 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  // Close the phone menu when a link is chosen.
+  d.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+  // Gallery filter
+  var chips = d.querySelectorAll('.chip');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-filter');
+      chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
+      d.querySelectorAll('.gitem').forEach(function (g) { g.hidden = !(f === 'all' || g.getAttribute('data-group') === f); });
+    });
+  });
+  // Lightbox
+  var links = d.querySelectorAll('a[data-full]');
+  if (links.length && d.createElement('dialog').showModal) {
+    var dlg = d.createElement('dialog');
+    dlg.className = 'lb';
+    dlg.innerHTML = '<button type="button">Close</button><img alt=""><p></p>';
+    d.body.appendChild(dlg);
+    var img = dlg.querySelector('img'), cap = dlg.querySelector('p');
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var im = a.querySelector('img');
+        img.src = a.getAttribute('href'); img.alt = im ? im.alt : '';
+        var fc = a.parentNode.querySelector('figcaption'); cap.textContent = fc ? fc.textContent : '';
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', function (e) { if (e.target !== img) dlg.close(); });
+  }
+  // Copy buttons
+  d.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = d.querySelector(b.getAttribute('data-copy'));
+      if (t && navigator.clipboard) navigator.clipboard.writeText(t.textContent.trim()).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); });
+    });
+  });
+})();

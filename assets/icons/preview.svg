@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="790"><stop offset="0" stop-color="#B192F2"/><stop offset="1" stop-color="#7E4FD1"/></linearGradient>
+<linearGradient id="inkLight" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="790"><stop offset="0" stop-color="#DCCEF9"/><stop offset="1" stop-color="#B89EE6"/></linearGradient>
+</defs>
+<g transform="translate(512 512) scale(1.42) translate(-512 -512)">
+<g transform="rotate(-6 470 470)"><rect x="250" y="290" width="440" height="340" rx="48" fill="none" stroke="url(#ink)" stroke-width="52" stroke-linejoin="round"/><path d="M290,600 L390,486 a24,24 0 0 1 36,0 L520,592" fill="none" stroke="url(#ink)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><circle cx="574" cy="398" r="40" fill="url(#ink)"/></g><circle cx="624" cy="626" r="104" fill="none" stroke="url(#inkLight)" stroke-width="40"/><circle cx="624" cy="626" r="104" fill="none" stroke="url(#ink)" stroke-width="28"/><path d="M700,702 L772,774" fill="none" stroke="url(#ink)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

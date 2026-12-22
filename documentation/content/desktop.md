@@ -3,7 +3,7 @@ title: Your desktop at a glance
 category: getting-started
 keywords: [desktop, wallpaper, taskbar, top bar, dock, windows, first steps, where to start]
 settings_page: kcm_landingpage
-related: [dock.md, top-bar.md, widgets.md, troubleshooting.md]
+related: [taskbar.md, activity-pill.md, dock.md, top-bar.md, widgets.md, troubleshooting.md]
 ---
 
 # Your desktop at a glance
@@ -15,7 +15,9 @@ New installs and new user accounts start with the taskbar. If you already use Se
 - Select the Selvara button to open the app menu. Search for an app or open the full-screen launcher.
 - Select an app icon to open it or return to its window.
 - Open [Control Center](control-center.md) for Wi-Fi, sound, brightness and other quick controls.
-- Select the activity pill when a timer is running or music is playing to see its controls.
+- Select the [Activity Pill](activity-pill.md) when a timer, a download or music is under way to see its controls.
+
+[The taskbar](taskbar.md) guide covers the rest: volume for each app, widgets, and moving the bar to another side.
 
 ## Choose a different layout
 
@@ -35,7 +37,7 @@ Settings offers three layouts: Taskbar, Dock with top bar, and Dock without top 
 ## Make it yours
 
 1. Open Settings, then Appearance, to choose light or dark and the accent color.
-2. Open Settings, then Dock & Launcher, to move the Dock, hide it or change its size.
+2. Open Settings, then Taskbar, to move the taskbar, hide it or change its size.
 3. Open Settings, then Wallpaper, to put your own picture behind the windows.
 
 {{screenshot: desktop-appearance-page}}

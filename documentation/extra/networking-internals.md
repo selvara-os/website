@@ -45,4 +45,4 @@ For an unknown secured network, the UI captures a password in a password-mode te
 4. Use Advanced network settings for the upstream network-management page.
 5. If the adapter is missing, consult [No sound or no Wi-Fi](no-sound-no-wifi.html) and the project hardware support evidence; do not claim a Wi-Fi chipset works from package presence alone.
 
-Source paths: `packages/distro-shell/src/qml/NetworkPanel.qml`, `packages/distro-settings/app/qml/NetworkPage.qml`, and both package CMake files. Current device and hardware support are covered separately in [Release status and evidence](release-status-and-evidence.html).
+Source paths: `packages/distro-shell/src/qml/NetworkPanel.qml`, `packages/distro-settings/app/qml/NetworkPage.qml`, and both package CMake files.

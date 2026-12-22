@@ -2,7 +2,7 @@
 title: Glossary
 category: reference
 keywords: [glossary, terms, definitions, Debian, Wayland, KWin, APT, Flatpak]
-source: Project README.md, docs/brief.md and user guides
+source: Project README.md and user guides
 ---
 
 # Glossary
@@ -16,7 +16,6 @@ source: Project README.md, docs/brief.md and user guides
 | Dock | The row of app icons and shortcuts along the desktop edge, described by the desktop guides. |
 | Flatpak | An application packaging format mentioned in the project brief and guides. The actual permissions depend on the app and portal integration. |
 | KWin | KDE’s window manager and compositor, named in the SelvaraOS project documentation. |
-| Ledger | The findings and evidence record for the Canopy Beta 1 release-candidate work. |
 | Meta key | The keyboard key used in the documented Selvara desktop shortcuts; its physical label varies by keyboard. |
 | Panorama | The overview of open windows and desktops described in the user guide. |
 | QML | Qt’s declarative language used for interfaces in the project brief. |

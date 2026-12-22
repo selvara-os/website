@@ -5,8 +5,8 @@ English-only static website for SelvaraOS, published at <https://selvaraos.org/>
 ## Content sources
 
 - `site.json` contains the site language, canonical address, project and community links, and the current release state. Keep a release marked `planned` until a real public download is available. The build rejects a planned release that has a download URL and an available release without one.
-- `pages/index.html` and `pages/features.html` are the authored landing and feature pages. They pass through the same build and image checks as the generated pages.
-- `build.py` creates the privacy, release, screenshots, FAQ, 404, news index, article pages and Atom feed.
+- `pages/*.html` are the authored pages. They pass through the same build and image checks as the generated pages.
+- `build.py` creates the 404 page, the news index, article pages and the Atom feed.
 - `news/*.md` contains news posts. A leading underscore keeps a post private; `draft: true` also excludes it.
 - `screenshots/` holds dated Dark and Light screenshot folders. The build creates optimized WebP images and captions from their file names.
 - `assets/` contains the site's local fonts, screenshots and styles.
@@ -21,15 +21,9 @@ The build stops with a file-specific message if required fields, categories or c
 
 ## Adding screenshots
 
-Use this layout:
+Put the picture in `screenshots/` and describe it in `shots.json`: file, title, caption, alternative text and gallery group. The build writes WebP files in several widths. In a page, `{{shot:name}}` places a picture and `{{GALLERY}}` lists every picture that has a gallery group.
 
-```
-screenshots/
-  Dark/2026-11-26/01-desktop.png
-  Light/2026-11-26/01-desktop.png
-```
-
-The date folder is shown on the page. File names determine the order and caption; for example, `03-control-center.png` becomes “Control Center”.
+The wallpaper "Sentiero di luce" in the Beta 1 pictures is a photograph by John Towner, as credited in the system.
 
 ## Building and previewing
 

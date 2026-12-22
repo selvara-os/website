@@ -8,7 +8,7 @@ related: [control-center.md, no-sound-no-wifi.md, printers.md]
 
 # Join a Wi-Fi network
 
-Connect once and the computer remembers the network. The whole thing takes a click and a password.
+Connect once and the computer remembers the network. Most home networks need only a password; schools and workplaces may use a separate sign-in method.
 
 ## Connect
 
@@ -27,9 +27,11 @@ Connect once and the computer remembers the network. The whole thing takes a cli
 
 ## A network that asks for a name and a password
 
-1. Schools and offices often ask for a name and a password instead of a single key.
-2. Type your own name and password, the ones the place gave you.
-3. If a page opens afterwards with rules to accept, read it and accept.
+1. Schools and workplaces may use an enterprise network instead of one shared password. Open the network's advanced settings and choose the authentication method your organization gave you, such as PEAP, TTLS or TLS.
+2. Enter credentials only in the fields named for them. For example, your organization may give you a username and password, or a client certificate instead of a password.
+3. If the organization provides a certificate or server name, use those details to verify the network. Do not turn off certificate checks or accept an unexpected certificate just to make the connection work.
+4. If you do not know which method or certificate to use, ask the school's or workplace's network administrator before entering your credentials.
+5. If a sign-in page opens after connecting, check that it belongs to the network you intended to join before entering more information.
 
 {{screenshot: wifi-settings}}
 

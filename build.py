@@ -13,7 +13,7 @@ from urllib.parse import unquote, urljoin
 from xml.etree import ElementTree
 
 import markdown
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 from documentation.build_docs import build_documentation
 
@@ -37,9 +37,12 @@ RELEASE_NAME = RELEASE["name"]
 RELEASE_WINDOW = RELEASE["candidate_window"]
 RELEASE_WINDOW_TITLE = RELEASE["candidate_window_title"]
 PUBLIC_DOWNLOAD_STATUS = (
-    "A public download is not available yet."
+    "The download link is being added."
     if RELEASE["status"] == "planned" else "A public download is available."
 )
+SHA256 = RELEASE.get("sha256")
+if RELEASE["status"] == "available" and not re.fullmatch(r"[0-9a-f]{64}", SHA256 or ""):
+    sys.exit("site.json: an available release needs release.sha256 (64 lowercase hex characters)")
 DOWNLOAD_ACTION = (
     f'<a class="btn btn-main" href="{html.escape(RELEASE["download_url"], quote=True)}" rel="noopener">Download {html.escape(RELEASE_NAME)}</a>'
     if RELEASE["status"] == "available" else ""
@@ -65,33 +68,42 @@ def rings(cls="", animated=False):
 
 LOGO = rings()
 STYLE_VERSION = hashlib.sha256((SRC / "assets/style.css").read_bytes()).hexdigest()[:12]
-NAV = [("features.html", "Features"), ("privacy.html", "Privacy"),
-       ("screenshots.html", "Screenshots"), ("releases.html", "Releases"), ("news.html", "News"), ("documentation/index.html", "Documentation"), ("faq.html", "FAQ")]
+JS_VERSION = hashlib.sha256((SRC / "assets/site.js").read_bytes()).hexdigest()[:12]
+HOME_CSS_VERSION = hashlib.sha256((SRC / "assets/home.css").read_bytes()).hexdigest()[:12]
+HOME_JS_VERSION = hashlib.sha256((SRC / "assets/home.js").read_bytes()).hexdigest()[:12]
+NAV = [("features.html", "Features"), ("screenshots.html", "Screenshots"),
+       ("privacy.html", "Privacy"), ("documentation/index.html", "Docs")]
+FOOTER = [
+    ("SelvaraOS", [("features.html", "Features"), ("screenshots.html", "Screenshots"),
+                   ("download.html", "Download"), ("releases.html", "Release notes")]),
+    ("Help", [("documentation/index.html", "Documentation"), ("faq.html", "Questions"),
+              ("documentation/troubleshooting.html", "Troubleshooting")]),
+    ("Project", [("news.html", "News"), ("privacy.html", "Privacy"), (GITHUB, "GitHub"), (DISCORD, "Discord")]),
+]
 
 
-def authored_navigation(file):
-    links = []
-    for href, label in NAV:
-        if href == "privacy.html":
-            href = "#privacy" if file == "index.html" else "index.html#privacy"
-        active = ' aria-current="page"' if file == href else ""
-        links.append(f'<a href="{href}"{active}>{label}</a>')
-    links.append(f'<a href="{html.escape(GITHUB, quote=True)}" rel="noopener">GitHub</a>')
-    return "\n".join(links)
-
-
-def page(file, title, desc, body, current=None):
+def page(file, title, desc, body, current=None, og_image="assets/img/og.png"):
     # 404.html is served at any missing address, so it needs absolute paths
     base = "/" if file == "404.html" else "../" * file.count("/")
     current = current or file
-    docs_search = file == "documentation/index.html"
-    script_policy = "'self'" if docs_search else "'none'"
     docs_css = f'<link rel="stylesheet" href="{base}assets/documentation.css">' if file.startswith("documentation/") else ""
-    search_script = f'<script src="{base}assets/documentation.js" defer></script>' if docs_search else ""
-    nav = "".join(
-        f'<a href="{base}{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>'
-        for href, label in NAV)
-    foot = "".join(f'<li><a href="{base}{href}">{label}</a></li>' for href, label in NAV)
+    search_script = f'<script src="{base}assets/documentation.js" defer></script>' if file == "documentation/index.html" else ""
+    home = file == "index.html"
+    home_css = f'<link rel="stylesheet" href="{base}assets/home.css?v={HOME_CSS_VERSION}">' if home else ""
+    home_js = f'<script src="{base}assets/home.js?v={HOME_JS_VERSION}" defer></script>' if home else ""
+    body_class = ' class="home"' if home else ""
+    def nav_links(items):
+        return "".join(f'<a href="{base}{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>'
+                       for href, label in items)
+
+    links = nav_links(NAV)
+    all_links = nav_links([NAV[0], NAV[1], ("download.html", "Download"), *NAV[2:]])
+    foot = "".join(
+        f'<div><h2>{title}</h2><ul>' + "".join(
+            f'<li><a href="{href if href.startswith("https:") else base + href}"{" rel=\"noopener\"" if href.startswith("https:") else ""}>{label}</a></li>'
+            for href, label in items) + "</ul></div>"
+        for title, items in FOOTER)
+    cta = f'<a class="btn btn-primary btn-sm head-cta" href="{base}download.html">Download</a>'
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -99,26 +111,37 @@ def page(file, title, desc, body, current=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f0c">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src {script_policy}; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="{SITE_URL}{file}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SelvaraOS">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE_URL}assets/img/og.png">
+<meta property="og:image" content="{SITE_URL}{og_image}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{base}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="SelvaraOS news" href="{base}feed.xml">
-<link rel="preload" href="{base}assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{base}assets/fonts/interdisplay-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}assets/style.css?v={STYLE_VERSION}">
 {docs_css}
+{home_css}
+<script src="{base}assets/js-on.js"></script>
+<script src="{base}assets/site.js?v={JS_VERSION}" defer></script>
 {search_script}
+{home_js}
 </head>
-<body>
+<body{body_class}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{base}index.html" aria-label="SelvaraOS home">{LOGO}<span class="word">Selvara<span class="os">OS</span></span></a>
-    <div class="head-right"><nav class="nav" aria-label="Main">{nav}</nav><div class="head-btns"><a class="btn btn-quiet btn-sm" href="{GITHUB}" rel="noopener">GitHub</a><a class="btn btn-primary btn-sm" href="{DISCORD}" rel="noopener">Discord</a></div></div>
+    <nav class="nav" aria-label="Main">{links}</nav>
+    <div class="head-right">{cta}
+      <details class="mnav"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu">{all_links}<a href="{GITHUB}" rel="noopener">GitHub</a><a href="{DISCORD}" rel="noopener">Discord</a></nav></details>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -127,13 +150,13 @@ def page(file, title, desc, body, current=None):
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot">
-      <a class="brand" href="{base}index.html" aria-label="SelvaraOS home">{LOGO}<span>Selvara<span class="os">OS</span></span></a>
-      <ul class="foot-nav">{foot}<li><a href="{GITHUB}" rel="noopener">GitHub</a></li><li><a href="{DISCORD}" rel="noopener">Discord</a></li></ul>
+      <div class="foot-brand"><a class="brand" href="{base}index.html" aria-label="SelvaraOS home">{LOGO}<span class="word">Selvara<span class="os">OS</span></span></a>
+      <p>Linux, made simple.</p></div>
+      {foot}
     </div>
-    <div class="foot-note fine">
-      <p>This website sets no cookies and uses no analytics or third-party resources. Documentation search runs locally in your browser.</p>
-      <p>SelvaraOS is free software under the GPL-3.0 licence, built on Debian and KDE technologies. Debian is a registered trademark of Software in the Public Interest, Inc. SelvaraOS is an independent project and is not affiliated with Debian, KDE or Apple.</p>
-      <p>Screenshots show development builds and will change.</p>
+    <div class="foot-note">
+      <p>No cookies, no analytics, nothing loaded from other companies.</p>
+      <p>SelvaraOS is free software under the GPL-3.0 licence, built on Debian and KDE technologies. Debian is a registered trademark of Software in the Public Interest, Inc. SelvaraOS is an independent project, not affiliated with Debian, KDE or Apple. Wallpaper photographs from Unsplash: John Towner, Dejan Zakic, Marita Kavelashvili, Pine Watt, Rafi Ahamed and Roberto Shumski.</p>
     </div>
   </div>
 </footer>
@@ -249,193 +272,6 @@ if POSTS:
 </section>
 """
 
-feature_groups = json.loads((SRC / "features.json").read_text(encoding="utf-8"))
-FEATURE_GROUPS = "".join(
-    f'<section class="fx10"><h2 class="fx11">{html.escape(group)}</h2>'
-    f'<div class="fx12">{"".join(
-        f'<article class="row fx13"><h3 class="fx15">{html.escape(name)}</h3>'
-        f'<p class="fx17">{html.escape(description)}</p></article>'
-        for name, description in entries
-    )}</div></section>'
-    for group, entries in feature_groups.items()
-)
-
-# ------------------------------------------------------------------ privacy
-PRIVACY = f"""
-<section class="wrap page-head">
-  <h1>Privacy</h1>
-  <p class="lead">Here are the privacy checks still open for Canopy Beta 1.</p>
-</section>
-<section class="wrap band-tight rule">
-  {terms([
-      ("Privacy goal", "SelvaraOS is designed without usage telemetry."),
-      ("Release checks", "The current network audit and the check for listening services remain open."),
-      ("Source code", f"Explore the project on <a href='{GITHUB}'>GitHub</a>."),
-  ])}
-</section>
-<section class="band rule">
-  <div class="wrap closing">
-    <h2>This website follows the same rule.</h2>
-    <p class="lead">This site uses no cookies, analytics or third-party resources. Documentation search runs in your browser.</p>
-  </div>
-</section>
-"""
-
-# ------------------------------------------------------------------ releases
-RELEASES = f"""
-<section class="wrap page-head">
-  <h1>Releases</h1>
-  <p class="lead">Every SelvaraOS release will be listed here, betas included. {PUBLIC_DOWNLOAD_STATUS} The release candidate for {RELEASE_NAME} will ship {RELEASE_WINDOW}; there is no fixed date.</p>
-  <div class="actions">
-    {DOWNLOAD_ACTION}
-    <a class="btn btn-primary" href="{TESTER_FORM}" rel="noopener">Become a beta tester</a>
-    <a class="btn btn-quiet" href="{DISCORD}" rel="noopener">Join the Discord</a>
-    <a class="btn btn-quiet" href="news/canopy-beta-release-status.html">Read the release update</a>
-  </div>
-</section>
-<section class="band rule">
-  <div class="wrap">
-    <div class="head"><h2>Release plan</h2><p class="lead">There is no fixed date. The first public build will ship when it is ready.</p></div>
-    <ol class="timeline">
-      <li class="now"><span class="when">Testing</span><h3>Nightly builds</h3><p>Nightly builds are available to approved testers.</p></li>
-      <li><span class="when">{RELEASE_WINDOW_TITLE}</span><h3>{RELEASE_NAME} release candidate</h3><p>The first build everyone can download, for PCs with Intel or AMD processors.</p></li>
-      <li><span class="when">After Beta 1</span><h3>Canopy Beta 2</h3><p>The next step toward a stable release.</p></li>
-      <li><span class="when">When it's ready</span><h3>SelvaraOS Canopy 1.0</h3><p>The stable release, tested on real hardware by real people.</p></li>
-    </ol>
-  </div>
-</section>
-<section class="band rule">
-  <div class="wrap">
-    <div class="head"><h2>Become a beta tester</h2><p class="lead">Approved testers help try development builds and report problems before the public beta.</p></div>
-    <div class="actions">
-      <a class="btn btn-primary" href="{TESTER_FORM}" rel="noopener">Apply now</a>
-    </div>
-  </div>
-</section>
-<section class="band rule">
-  <div class="wrap">
-    <div class="head"><h2>What you'll need</h2><p class="lead">Expected requirements for the first release.</p></div>
-    <dl class="reqs">
-      <div><dt>Processor</dt><dd>64-bit Intel or AMD</dd></div>
-      <div><dt>Memory</dt><dd>4 GB or more</dd></div>
-      <div><dt>Storage</dt><dd>25 GB free</dd></div>
-      <div><dt>To install</dt><dd>A USB stick, 8 GB</dd></div>
-    </dl>
-  </div>
-</section>
-<section class="band rule">
-  <div class="wrap closing">
-    <h2>Join the official Discord server for updates.</h2>
-    <p class="lead">Be the first to hear about new builds, see previews and talk with the people making SelvaraOS.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="{DISCORD}" rel="noopener">Join the Discord</a>
-      <a class="btn btn-quiet" href="{GITHUB}" rel="noopener">Open GitHub</a>
-    </div>
-  </div>
-</section>
-"""
-
-# ------------------------------------------------------------------ screenshots
-# Layout: screenshots/<Dark|Light>/<YYYY-MM-DD>/<NN-name>.<png|jpg|webp>
-# The date folder is the day the screenshots were taken; newest first on the page.
-# Inside a day they are sorted by file name. The caption comes from the name:
-# "03-control-center.png" becomes "Control Center".
-SHOT_EXT = {".png", ".jpg", ".jpeg", ".webp"}
-SHOT_FULL, SHOT_THUMB = 1920, 800
-SHOT_THEMES = ("Dark", "Light")
-MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-          "August", "September", "October", "November", "December"]
-
-
-def shot_caption(stem):
-    words = re.sub(r"^\d+[-_ ]*", "", stem).replace("_", " ").replace("-", " ").split()
-    return html.escape(" ".join(w[:1].upper() + w[1:] for w in words) if words else stem)
-
-
-def shot_date(name, where):
-    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", name)
-    if not m or not (1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31):
-        sys.exit(f"{where}: date folders must be named YYYY-MM-DD, like 2026-11-15")
-    y, mo, d = (int(x) for x in m.groups())
-    return f"{d} {MONTHS[mo - 1]} {y}"
-
-
-shot_root = SRC / "screenshots"
-(OUT / "screenshots").mkdir(parents=True, exist_ok=True)
-for f in sorted(shot_root.glob("*")) if shot_root.exists() else []:
-    if f.name.startswith(".") or f.name.lower() == "readme.md":
-        continue
-    if not (f.is_dir() and f.name.lower() in ("dark", "light")):
-        sys.exit(f"screenshots/{f.name}: put screenshots in screenshots/Dark/<date>/ or screenshots/Light/<date>/")
-
-shot_sections, shot_total = [], 0
-for theme in SHOT_THEMES:
-    tdir = next((d for d in shot_root.glob("*") if d.is_dir() and d.name.lower() == theme.lower()), None) if shot_root.exists() else None
-    if tdir is None:
-        continue
-    days = []
-    for ddir in sorted((d for d in tdir.iterdir() if not d.name.startswith(".")), key=lambda d: d.name, reverse=True):
-        where = f"screenshots/{tdir.name}/{ddir.name}"
-        if not ddir.is_dir():
-            sys.exit(f"{where}: put screenshots inside a date folder, like screenshots/{tdir.name}/2026-11-15/")
-        nice = shot_date(ddir.name, where)
-        items = []
-        for f in sorted(ddir.iterdir(), key=lambda x: x.name.lower()):
-            if f.name.startswith(".") or f.suffix.lower() not in SHOT_EXT:
-                continue
-            try:
-                im = Image.open(f)
-                im.load()
-            except Exception:
-                sys.exit(f"{where}/{f.name}: this file can't be opened as an image")
-            im = im.convert("RGB")
-            stem = re.sub(r"[^a-z0-9]+", "-", f.stem.lower()).strip("-") or "screenshot"
-            slug = f"{theme.lower()}-{ddir.name}-{stem}"
-            for width, name in ((SHOT_FULL, f"{slug}.webp"), (SHOT_THUMB, f"{slug}-sm.webp")):
-                out = im if im.width <= width else im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-                out.save(OUT / "screenshots" / name, quality=86, method=6)
-            cap = shot_caption(f.stem)
-            items.append(
-                f'<figure><a class="frame" href="screenshots/{slug}.webp">'
-                f'<img src="screenshots/{slug}-sm.webp" alt="{cap}, {theme.lower()} theme, {nice}" loading="lazy"></a>'
-                f'<figcaption>{cap} <span class="shot-date">{nice}</span></figcaption></figure>')
-        if items:
-            shot_total += len(items)
-            days.append(f'<h3 class="shot-day">Taken {nice}</h3><div class="shots">{"".join(items)}</div>')
-    if days:
-        shot_sections.append(f'<section class="band" id="{theme.lower()}"><div class="wrap">'
-                             f'<h2 class="shot-theme">{theme}</h2>{"".join(days)}</div></section>')
-
-SHOTS = f"""
-<section class="wrap page-head">
-  <h1>Canopy screenshots</h1>
-  <p class="lead">Explore the default taskbar, the app launcher, desktop widgets and apps from recent Canopy development builds. Select a screenshot to see it larger.</p>
-</section>
-{"".join(shot_sections) if shot_total else '<section class="band"><div class="wrap"><p class="lead">No screenshots yet. Check back soon.</p></div></section>'}
-{'<section class="wrap"><p class="fine">Screenshots show development builds. Details may change before release.</p></section>' if shot_total else ''}
-"""
-
-# ------------------------------------------------------------------ faq
-QA = [
-    ("Is SelvaraOS free?", "Yes. It is free to download and use, and everything we write is free software under the GPL-3.0 licence."),
-    ("Do I need to know Linux?", "No. SelvaraOS is designed for people who have never used Linux. The app menu and Settings provide a graphical way to start."),
-    ("Will it run on my old computer?", "If it has a 64-bit Intel or AMD processor and at least 4 GB of memory, it meets the published target requirements, but compatibility and performance depend on the exact hardware."),
-    ("Is it a copy of macOS?", "No. The design and the code are our own. If you come from a Mac, the layout and the shortcuts will feel familiar, which makes switching easier."),
-    ("What is it built on?", "Debian 13, one of the most stable Linux distributions, and the KWin compositor. The desktop, the settings and the system apps are written by us."),
-    ("Does it collect any data?", "SelvaraOS is designed without usage telemetry. The current network audit remains open."),
-    ("Can I install the apps I use?", "Availability varies by app. Debian and Flathub are sources for Linux apps."),
-    ("Can I keep Windows next to it?", "Dual boot depends on your disk setup. Check the installation guidance when the public build is available."),
-    ("When will it be released?", f"The release candidate of {RELEASE_NAME} will ship {RELEASE_WINDOW}; there is no fixed date. Approved beta testers get nightly builds before the public release. {PUBLIC_DOWNLOAD_STATUS}"),
-    ("How do I become a beta tester?", f'Fill in the <a href="{TESTER_FORM}" rel="noopener">beta tester application</a>. We review every application and email you if you are in.'),
-    ("Will it run on a Mac?", "The first public Canopy build is planned for PCs with 64-bit Intel or AMD processors."),
-]
-FAQ = f"""
-<section class="wrap page-head"><h1>Questions and answers</h1></section>
-<section class="wrap faq">
-  {"".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in QA)}
-</section>
-"""
-
 NOTFOUND = """
 <section class="wrap page-head">
   <h1>This page doesn't exist</h1>
@@ -444,14 +280,7 @@ NOTFOUND = """
 </section>
 """
 
-page("privacy.html", "SelvaraOS privacy",
-     "Privacy goals, the latest published network test and current verification status for SelvaraOS.", PRIVACY)
-page("releases.html", "SelvaraOS releases",
-     "Every SelvaraOS release, the release plan and how to become a beta tester.", RELEASES)
-page("screenshots.html", "SelvaraOS screenshots",
-     "Screenshots of SelvaraOS from current development builds.", SHOTS)
-page("faq.html", "SelvaraOS questions and answers",
-     "Frequently asked questions about SelvaraOS.", FAQ)
+
 page("404.html", "Page not found, SelvaraOS", "This page doesn't exist.", NOTFOUND)
 
 # ------------------------------------------------------------------ news pages
@@ -533,54 +362,267 @@ entries = "".join(f"""
 </feed>
 """)
 
-# These authored pages are the sole source for the landing page and feature list.
-# All routes still pass through this build, so image dimensions and link checks
-# apply to them alongside the generated pages.
-AUTHORED_PAGES = {"index.html", "features.html"}
-pages_dir = SRC / "pages"
-page_sources = {p.name for p in pages_dir.glob("*.html")} if pages_dir.is_dir() else set()
-if page_sources != AUTHORED_PAGES:
-    missing = ", ".join(sorted(AUTHORED_PAGES - page_sources)) or "none"
-    unexpected = ", ".join(sorted(page_sources - AUTHORED_PAGES)) or "none"
-    sys.exit(f"pages/: expected authored pages {sorted(AUTHORED_PAGES)}; missing: {missing}; unexpected: {unexpected}")
-for name in sorted(AUTHORED_PAGES):
-    shutil.copy2(pages_dir / name, OUT / name)
 
-# Replace the release facts from one small content file. This makes an upcoming
-# release visible without adding a made-up public download destination.
-replacements = {
-    "{{HOME_CSS_VERSION}}": hashlib.sha256((SRC / "assets/home.css").read_bytes()).hexdigest()[:12],
-    "{{RELEASE_NAME}}": RELEASE_NAME,
-    "{{RELEASE_WINDOW}}": RELEASE_WINDOW,
-    "{{RELEASE_WINDOW_TITLE}}": RELEASE_WINDOW_TITLE,
-    "{{PUBLIC_DOWNLOAD_STATUS}}": PUBLIC_DOWNLOAD_STATUS,
-    "{{PROJECT_URL}}": GITHUB,
-    "{{DISCORD_URL}}": DISCORD,
-    "{{TESTER_APPLICATION_URL}}": TESTER_FORM,
+
+# ------------------------------------------------------------------ screenshots
+# shots.json lists every picture: file under screenshots/, alt text, caption and
+# gallery group. The build writes optimised WebP files in several widths.
+SHOT_WIDTHS = (640, 1000, 1600, 2560, 3840)
+SHOTS_META = json.loads((SRC / "shots.json").read_text(encoding="utf-8"))
+(OUT / "assets/shots").mkdir(parents=True, exist_ok=True)
+SHOT_SIZES = {}
+# Encoding is slow, so finished pictures are kept in .cache, named after the
+# content of their source and the settings. Deleting the folder is always safe.
+CACHE = SRC / ".cache"
+CACHE.mkdir(exist_ok=True)
+
+
+def cached(target, source_id, make):
+    """Write `target` from the cache, or call make(path) and remember the result."""
+    kept = CACHE / f"{source_id}-{target.name}"
+    if not kept.is_file():
+        part = kept.with_name("part-" + kept.name)
+        make(part)
+        part.replace(kept)
+    shutil.copyfile(kept, target)
+
+
+for key, meta in SHOTS_META["images"].items():
+    src = SRC / "screenshots" / meta["file"]
+    if not src.is_file():
+        sys.exit(f"shots.json: {key}: screenshots/{meta['file']} not found")
+    if not meta.get("alt") or not meta.get("caption"):
+        sys.exit(f"shots.json: {key}: alt and caption are required")
+    source_id = hashlib.sha256(src.read_bytes() + b"q84m6").hexdigest()[:16]
+    with Image.open(src) as im:
+        made = []
+        for w in SHOT_WIDTHS:
+            if w > im.width and made:
+                continue
+            w = min(w, im.width)
+
+            def make(path, im=im, w=w):
+                rgb = im.convert("RGB")
+                out = rgb if im.width == w else rgb.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+                out.save(path, quality=84, method=6)
+            cached(OUT / "assets/shots" / f"{key}-{w}.webp", source_id, make)
+            made.append(w)
+        SHOT_SIZES[key] = (made, im.width, im.height)
+
+
+def shot(key, cls="", eager=False, sizes="(min-width: 1100px) 1060px, 92vw", base=""):
+    if key not in SHOT_SIZES:
+        sys.exit(f"pages: unknown screenshot {key!r}")
+    widths, w, h = SHOT_SIZES[key]
+    meta = SHOTS_META["images"][key]
+    srcset = ", ".join(f"{base}assets/shots/{key}-{x}.webp {x}w" for x in widths)
+    mid = widths[min(1, len(widths) - 1)]
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<img class="shot {cls}" src="{base}assets/shots/{key}-{mid}.webp" srcset="{srcset}" sizes="{sizes}" '
+            f'alt="{html.escape(meta["alt"], quote=True)}" {load}>')
+
+
+def gallery():
+    groups = {}
+    for key, meta in SHOTS_META["images"].items():
+        if meta.get("gallery"):
+            groups.setdefault(meta["gallery"], []).append(key)
+    chips = '<button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>' + "".join(
+        f'<button type="button" class="chip" data-filter="{html.escape(g, quote=True)}" aria-pressed="false">{html.escape(g)}</button>'
+        for g in groups)
+    figs = []
+    for g, keys in groups.items():
+        for k in keys:
+            m = SHOTS_META["images"][k]
+            figs.append(
+                f'<figure class="gitem{" is-lead" if k == keys[0] else ""}" data-group="{html.escape(g, quote=True)}">'
+                f'<a class="gframe" href="assets/shots/{k}-{SHOT_SIZES[k][0][-1]}.webp" data-full>'
+                f'{shot(k, sizes="(min-width: 1296px) 1200px, 92vw" if k == keys[0] else "(min-width: 900px) 590px, 92vw")}</a>'
+                f'<figcaption><strong>{html.escape(m["title"])}</strong> {html.escape(m["caption"])}</figcaption></figure>')
+    return f'<div class="chips" role="group" aria-label="Filter screenshots">{chips}</div><div class="ggrid">{"".join(figs)}</div>'
+
+
+# ------------------------------------------------------------------ desktop pieces
+# Windows and panels cut out of the real screenshots, all taken with the same
+# wallpaper: name -> (screenshot key, box in pixels of the 3840x2400 original,
+# corner radius). They are written at two thirds of that size, corners clear.
+DESK_CROPS = {
+    "cal": ("desktop", (40, 36, 644, 1344), 0),
+    "pad": ("desktop", (836, 36, 1344, 844), 0),
+    "sbar": ("search", (970, 480, 2870, 630), 75),
+    "sres": ("search", (970, 650, 2870, 2130), 30),
+    "start": ("start", (308, 1038, 1748, 2206), 60),
+    "control": ("control", (2635, 1135, 3485, 2205), 30),
+    "noti": ("notifications", (2640, 1273, 3533, 2206), 30),
+    "files": ("files", (595, 275, 3245, 1926), 25),
+    "pictures": ("pictures", (595, 275, 3245, 1926), 25),
+    "store": ("store", (470, 150, 3370, 2101), 25),
+    "term": ("terminal", (670, 250, 3170, 2001), 25),
+    "calendar": ("calendar", (470, 175, 3370, 2076), 25),
+    "editor": ("editor", (545, 225, 3295, 2026), 25),
+    "settings": ("appearance", (570, 150, 3270, 2051), 25),
+    "rings": ("rings", (570, 150, 3270, 2051), 25),
+    "privacy": ("privacy", (570, 150, 3270, 2051), 25),
+    "updates": ("updates", (570, 150, 3270, 2051), 25),
+    "pill-timer": ("pill-timer", (900, 1260, 3640, 2400), 0),
+    "pill-download": ("pill-download", (900, 1260, 3640, 2400), 0),
+    "pill-record": ("pill-record", (900, 1260, 3640, 2400), 0),
+    "pill-keep": ("pill-keep", (900, 1260, 3640, 2400), 0),
+    "bar-left": ("bar-left", (0, 0, 2240, 2400), 0),
+    "bar-weather": ("bar-weather", (1700, 1380, 3580, 2400), 0),
+    "calc": ("windows", (2875, 200, 3700, 1568), 25),
 }
-for name in sorted(AUTHORED_PAGES):
-    authored = OUT / name
-    content = authored.read_text(encoding="utf-8")
-    for token, value in replacements.items():
-        content = content.replace(token, html.escape(value))
-    content = content.replace("{{DOWNLOAD_ACTION}}", DOWNLOAD_ACTION)
-    content = content.replace("{{LATEST_STORY_LINK}}", latest_story_link)
-    content = content.replace("{{LATEST_NEWS}}", LATEST)
-    content = content.replace("{{FEATURE_GROUPS}}", FEATURE_GROUPS)
-    content = content.replace("{{MAIN_NAV}}", authored_navigation(name))
-    content = content.replace("{{FOOTER_NAV}}", "\n".join(
-        [f'<a href="{href}">{label}</a>' for href, label in NAV]
-        + [f'<a href="{html.escape(GITHUB, quote=True)}" rel="noopener">GitHub</a>',
-           f'<a href="{html.escape(DISCORD, quote=True)}" rel="noopener">Discord</a>']))
-    content = content.replace("{{COMMUNITY_CTA}}", f'<a href="{html.escape(DISCORD, quote=True)}" class="cta-sm" rel="noopener">Join on Discord</a>')
-    if re.search(r"\{\{[A-Z_]+\}\}", content):
-        sys.exit(f"pages/{name}: unresolved content placeholder")
-    authored.write_text(content, encoding="utf-8")
+DESK_SIZES = {}
 
-# Feed and news generation share the configured canonical address; authored
-# pages use the same source through placeholders above.
 
-docs = build_documentation(SRC, OUT, page, "30 November 2026")
+def desk_images():
+    def source_id(*parts):
+        files = {k for part in parts for k in [part[0]]}
+        blob = b"".join((SRC / "screenshots" / SHOTS_META["images"][k]["file"]).read_bytes() for k in sorted(files))
+        return hashlib.sha256(blob + repr(parts).encode() + b"desk-2").hexdigest()[:16]
+
+    def load(key):
+        with Image.open(SRC / "screenshots" / SHOTS_META["images"][key]["file"]) as im:
+            if im.size != (3840, 2400):
+                sys.exit(f"desktop pieces: {key} must be 3840x2400, is {im.size[0]}x{im.size[1]}")
+            return im.convert("RGB")
+
+    def save(im, path, radius=0):
+        size = (round(im.width * 2 / 3), round(im.height * 2 / 3))
+        if radius:
+            mask = Image.new("L", im.size, 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius, fill=255)
+            im = im.convert("RGBA")
+            im.putalpha(mask)
+        im.resize(size, Image.LANCZOS).save(path, quality=86, method=6)
+
+    (OUT / "assets/desk").mkdir(parents=True, exist_ok=True)
+    for name, (key, box, radius) in DESK_CROPS.items():
+        cached(OUT / "assets/desk" / f"{name}.webp", source_id((key, box, radius)),
+               lambda path: save(load(key).crop(box), path, radius))
+        DESK_SIZES[name] = (round((box[2] - box[0]) * 2 / 3), round((box[3] - box[1]) * 2 / 3))
+
+    # An empty desktop: the one with widgets, their corner taken from a shot without them.
+    def empty():
+        base, corner = load("desktop"), (0, 0, 1500, 1500)
+        base.paste(load("notifications").crop(corner), corner)
+        return base
+
+    both = source_id(("desktop",), ("notifications",))
+    cached(OUT / "assets/desk/base.webp", both, lambda path: save(empty(), path))
+    # The light the screen throws on the page around it.
+    cached(OUT / "assets/desk/ambient.webp", both, lambda path: empty().resize((48, 30), Image.LANCZOS).filter(
+        ImageFilter.GaussianBlur(3)).save(path, quality=80))
+
+
+desk_images()
+
+
+def piece(name, alt, cls="", eager=False):
+    if name not in DESK_SIZES:
+        sys.exit(f"pages: unknown desktop piece {name!r}")
+    w, h = DESK_SIZES[name]
+    load = "" if eager else ' loading="lazy" decoding="async"'
+    return (f'<img{f" class=\"{cls}\"" if cls else ""} src="assets/desk/{name}.webp" width="{w}" height="{h}" '
+            f'alt="{html.escape(alt, quote=True)}"{load}>')
+
+
+def scene(name, wall, alt):
+    """A window on one of the wallpapers that come with the system."""
+    if not (SRC / f"assets/wall/{wall}.webp").is_file():
+        sys.exit(f"pages: unknown wallpaper {wall!r}")
+    return (f'<div class="scene scene-{name}"><img class="scene-wall" src="assets/wall/{wall}.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">'
+            f'{piece(name, alt, "scene-win")}</div>')
+
+
+def tree_rings(count=19, marked=(18, 13, 9, 3)):
+    """Growth rings of a trunk; the marked ones are the saved copies of the system."""
+    points, out = 72, []
+    for i in range(count):
+        base = 34 + i * 25 + 5 * math.sin(i * 1.9) + 4 * math.sin(i * 0.7)
+        pts = []
+        for k in range(points):
+            a = 2 * math.pi * k / points
+            wobble = (0.045 * math.sin(2 * a + 0.7) + 0.026 * math.sin(3 * a + 2.1)
+                      + 0.013 * math.sin(5 * a + i * 0.16) + 0.006 * math.sin(9 * a + i * 0.4))
+            r = base * (1 + wobble)
+            pts.append((520 + r * math.cos(a), 520 + r * math.sin(a)))
+        mid = [((x + pts[(k + 1) % points][0]) / 2, (y + pts[(k + 1) % points][1]) / 2) for k, (x, y) in enumerate(pts)]
+        d = f"M{mid[-1][0]:.1f} {mid[-1][1]:.1f}" + "".join(
+            f"Q{x:.1f} {y:.1f} {m[0]:.1f} {m[1]:.1f}" for (x, y), m in zip(pts, mid)) + "Z"
+        mark = f' data-ring="{marked.index(i)}"' if i in marked else ""
+        out.append(f'<path d="{d}"{mark}/>')
+    return ('<svg class="trunk" viewBox="0 0 1040 1040" aria-hidden="true">' + "".join(out)
+            + '<circle cx="520" cy="520" r="9"/></svg>')
+
+
+# ------------------------------------------------------------------ authored pages
+AUTHORED_PAGES = {
+    "index.html": ("SelvaraOS: Linux, made simple",
+                   "SelvaraOS Canopy Beta 1 is a beautiful, private Linux desktop for the computer you already have. Free, no telemetry, runs well on 4 GB."),
+    "features.html": ("SelvaraOS features", "A tour of SelvaraOS Canopy Beta 1: the taskbar, Control Center, Search, Files, Store, Rings and the privacy tools."),
+    "screenshots.html": ("SelvaraOS screenshots", "Real screenshots of SelvaraOS Canopy Beta 1: desktop, apps, Settings and privacy pages."),
+    "download.html": ("Download SelvaraOS Canopy Beta 1", "Download SelvaraOS Canopy Beta 1, check the file, and install it step by step. Requirements, verification and known limits."),
+    "releases.html": ("SelvaraOS Canopy Beta 1 release notes", "What is new in SelvaraOS Canopy Beta 1, what is not in it yet, and the road to Canopy 1.0."),
+    "privacy.html": ("SelvaraOS privacy", "What SelvaraOS never sends, what can use the network, and how to see and control it."),
+    "faq.html": ("SelvaraOS questions and answers", "Answers about SelvaraOS Canopy Beta 1: requirements, installing, privacy, apps and updates."),
+}
+pages_dir = SRC / "pages"
+page_sources = {p.name for p in pages_dir.glob("*.html")}
+if page_sources != set(AUTHORED_PAGES):
+    sys.exit(f"pages/: expected {sorted(AUTHORED_PAGES)}, found {sorted(page_sources)}")
+
+if RELEASE["status"] == "available":
+    DOWNLOAD_BUTTON = (f'<a class="btn btn-primary btn-lg" href="{html.escape(RELEASE["download_url"], quote=True)}" rel="noopener">'
+                       f'Download Beta 1</a>')
+    DOWNLOAD_BLOCK = (f'<div class="dl-card"><div class="dl-main"><h3>{html.escape(RELEASE_NAME)}</h3>'
+                      f'<p class="muted">{html.escape(RELEASE.get("file_note", ""))}</p>'
+                      f'<p class="actions">{DOWNLOAD_BUTTON}</p></div>'
+                      f'<dl class="dl-facts"><div><dt>File</dt><dd>{html.escape(RELEASE["filename"])}</dd></div>'
+                      f'<div><dt>Size</dt><dd>{html.escape(RELEASE["size"])}</dd></div>'
+                      f'<div><dt>SHA256</dt><dd><code class="hash">{SHA256}</code></dd></div></dl></div>')
+else:
+    DOWNLOAD_BUTTON = '<a class="btn btn-primary btn-lg" href="download.html#get">Download SelvaraOS Canopy Beta 1</a>'
+    # Not published yet: the facts of the file are shown, the link is not.
+    facts = "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in (
+        ("File", html.escape(RELEASE.get("filename") or "")), ("Size", html.escape(RELEASE.get("size") or "")),
+        ("SHA256", f'<code class="hash">{SHA256}</code>' if SHA256 else "")) if value)
+    DOWNLOAD_BLOCK = (f'<div class="dl-card"><div class="dl-main"><h3>{html.escape(RELEASE_NAME)}</h3>'
+                      '<p class="muted">The download opens on release day.</p>'
+                      '<p class="actions"><span class="btn btn-primary btn-lg is-disabled" aria-disabled="true">Not available yet</span></p></div>'
+                      f'<dl class="dl-facts">{facts}</dl></div>')
+FILENAME = RELEASE.get("filename") or "selvaraos-canopy-beta-1-amd64.iso"
+VERIFY_LINE = (f'echo "{SHA256}  {FILENAME}" | sha256sum -c -' if SHA256
+               else f'echo "PLACEHOLDER-SHA256  {FILENAME}" | sha256sum -c -')
+
+for name, (title, desc) in AUTHORED_PAGES.items():
+    content = (pages_dir / name).read_text(encoding="utf-8")
+    content = re.sub(r"\{\{scene:([a-z-]+):([a-z]+):([^}]+)\}\}", lambda m: scene(*m.groups()), content)
+    content = re.sub(r"\{\{piece:([a-z-]+):([a-z0-9 -]*):([^}]*)\}\}", lambda m: piece(m.group(1), m.group(3), m.group(2), eager="now" in m.group(2)), content)
+    content = content.replace("{{TREE_RINGS}}", tree_rings()).replace("{{MARK}}", LOGO)
+    content = re.sub(r"\{\{shot:([a-z0-9-]+)(:eager)?\}\}", lambda m: shot(m.group(1), eager=bool(m.group(2))), content)
+    reps = {
+        "{{RELEASE_NAME}}": html.escape(RELEASE_NAME),
+        "{{DOWNLOAD_BUTTON}}": DOWNLOAD_BUTTON,
+        "{{DOWNLOAD_BLOCK}}": DOWNLOAD_BLOCK,
+        "{{VERIFY_LINE}}": html.escape(VERIFY_LINE),
+        "{{FILENAME}}": html.escape(FILENAME),
+        "{{RELEASE_DATE}}": html.escape(RELEASE.get("date", "December 2026")),
+        "{{PROJECT_URL}}": html.escape(GITHUB, quote=True),
+        "{{DISCORD_URL}}": html.escape(DISCORD, quote=True),
+        "{{TESTER_APPLICATION_URL}}": html.escape(TESTER_FORM, quote=True),
+        "{{LATEST_NEWS}}": LATEST,
+        "{{GALLERY}}": gallery() if "{{GALLERY}}" in content else "",
+    }
+    for token, value in reps.items():
+        content = content.replace(token, value)
+    if "{{" in content:
+        sys.exit(f"pages/{name}: unresolved placeholder {content[content.index('{{'):][:60]!r}")
+    og = "assets/img/og.png"
+    page(name, title, desc, content, og_image=og)
+
+# Feed and news generation share the configured canonical address.
+docs = build_documentation(SRC, OUT, page, "22 December 2026")
 
 # real image dimensions on every page
 for f in OUT.rglob("*.html"):
@@ -606,16 +648,16 @@ for f in OUT.rglob("*.html"):
 (OUT / "assets/img/favicon.svg").write_text(
     LOGO.replace('<svg viewBox', '<svg xmlns="http://www.w3.org/2000/svg" viewBox').replace(' aria-hidden="true"', ''))
 (OUT / ".nojekyll").write_text("")
-# Static redirects keep old shared links useful without including superseded articles.
+# Static redirects keep old shared links useful.
 REDIRECTS = {
-    "download.html": "releases.html",
     "news/welcome-to-selvaraos.html": "news/a-first-look-at-the-canopy-taskbar.html",
-    "news/where-selvaraos-is-today.html": "news/canopy-beta-release-status.html",
-    "news/straight-to-canopy-beta-1.html": "news/canopy-beta-release-status.html",
+    "news/where-selvaraos-is-today.html": "news/canopy-beta-1-is-here.html",
+    "news/straight-to-canopy-beta-1.html": "news/canopy-beta-1-is-here.html",
+    "news/canopy-beta-release-status.html": "news/canopy-beta-1-is-here.html",
 }
 for old_route, destination in REDIRECTS.items():
     if (OUT / old_route).exists() or not (OUT / destination).is_file():
-        sys.exit(f"Invalid redirect: {old_route} → {destination}")
+        sys.exit(f"Invalid redirect: {old_route} -> {destination}")
     target = "../" * old_route.count("/") + destination
     (OUT / old_route).write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -627,5 +669,7 @@ for old_route, destination in REDIRECTS.items():
         '</p></main></body></html>\n',
         encoding="utf-8",
     )
+if RELEASE["status"] == "planned":
+    print("WARNING: release.status is 'planned': the download page has no link yet.")
 print(f'Documentation: {docs["articles"]} articles, PDF {docs["pages"]} pages ({docs["bytes"]:,} bytes).')
-print(f"Built {len(list(OUT.rglob('*.html')))} HTML files, {len(POSTS)} news posts and {shot_total} screenshots.")
+print(f"Built {len(list(OUT.rglob('*.html')))} HTML files, {len(POSTS)} news posts and {len(SHOT_SIZES)} screenshots.")

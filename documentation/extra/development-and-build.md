@@ -27,8 +27,8 @@ The README says generated files, caches and test virtual machines are kept under
 
 ## Read before building
 
-1. Read the root `AGENTS.md` and the relevant package guidance.
-2. Read `docs/decisions.md` and the specification for the component you are changing.
+1. Get the source from [github.com/selvara-os/selvara](https://github.com/selvara-os/selvara) and read its `README.md`.
+2. Read the package you want to change, with its tests.
 3. Check `git status` so existing work remains intact.
 4. Read the target recipe and its prerequisites; do not assume every make target is safe or available in every environment.
 5. Use disposable virtual machines for installer, storage, migration, driver and rollback testing.
@@ -37,5 +37,3 @@ The README says generated files, caches and test virtual machines are kept under
 These are documentation-based contributor reminders. They do not mean this manual has built the operating system or run its full release suite.
 
 ## Build evidence and known environment limits
-
-The current checkout’s ledger records release work that is incomplete and environment-blocked in places. In particular, the project’s earlier official ISO build encountered a rootless Podman `newuidmap` permission failure. Do not treat that historical result as a current build attempt or as proof that all later builds fail; inspect the latest evidence in the ledger.
