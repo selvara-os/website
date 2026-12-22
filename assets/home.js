@@ -61,7 +61,7 @@
     if (flat.matches) { stage.style.transform = ''; desk.style.transform = ''; intro.style.transform = ''; intro.style.opacity = ''; intro.style.visibility = ''; photo.style.opacity = ''; return; }
     stage.style.transform = '';
     // The desktop starts under the headline and ends centred above the captions.
-    var free = w.innerHeight - 142;
+    var free = w.innerHeight - 178;
     var finalTop = Math.max(84, (free - desk.offsetHeight) / 2 + 30);
     stage.style.top = finalTop + 'px';
     startOffset = Math.max(0, intro.offsetTop + intro.offsetHeight + 46 - finalTop);
