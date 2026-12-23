@@ -13,5 +13,5 @@ SelvaraOS is a desktop operating system built on Debian stable (trixie). Its own
 
 The user guides explain the desktop, Settings, apps, networking, updates, privacy, moving from another computer and troubleshooting. The technical articles explain how the source code is organised and how to build it.
 
-This edition describes SelvaraOS Canopy Beta 1. It is a beta: keep a copy of your important files.
+This edition describes SelvaraOS Canopy Beta 2. It is a beta: keep a copy of your important files.
 

@@ -74,6 +74,7 @@ STYLE_VERSION = hashlib.sha256((SRC / "assets/style.css").read_bytes()).hexdiges
 JS_VERSION = hashlib.sha256((SRC / "assets/site.js").read_bytes()).hexdigest()[:12]
 HOME_CSS_VERSION = hashlib.sha256((SRC / "assets/home.css").read_bytes()).hexdigest()[:12]
 OS_CSS_VERSION = hashlib.sha256((SRC / "assets/os.css").read_bytes()).hexdigest()[:12]
+APPS_JS_VERSION = hashlib.sha256((SRC / "assets/apps.js").read_bytes()).hexdigest()[:12]
 OS_JS_VERSION = hashlib.sha256((SRC / "assets/os.js").read_bytes()).hexdigest()[:12]
 HOME_JS_VERSION = hashlib.sha256((SRC / "assets/home.js").read_bytes()).hexdigest()[:12]
 NAV = [("features.html", "Features"), ("screenshots.html", "Screenshots"),
@@ -95,7 +96,7 @@ def page(file, title, desc, body, current=None, og_image="assets/img/og.png"):
     search_script = f'<script src="{base}assets/documentation.js" defer></script>' if file == "documentation/index.html" else ""
     home = file == "index.html"
     home_css = f'<link rel="stylesheet" href="{base}assets/home.css?v={HOME_CSS_VERSION}"><link rel="stylesheet" href="{base}assets/os.css?v={OS_CSS_VERSION}">' if home else ""
-    home_js = f'<script src="{base}assets/os.js?v={OS_JS_VERSION}" defer></script><script src="{base}assets/home.js?v={HOME_JS_VERSION}" defer></script>' if home else ""
+    home_js = f'<script src="{base}assets/apps.js?v={APPS_JS_VERSION}" defer></script><script src="{base}assets/os.js?v={OS_JS_VERSION}" defer></script><script src="{base}assets/home.js?v={HOME_JS_VERSION}" defer></script>' if home else ""
     body_class = ' class="home"' if home else ""
     def nav_links(items):
         return "".join(f'<a href="{base}{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>'
@@ -454,11 +455,11 @@ def gallery():
 DESK_CROPS = {
     "cal": ("desktop", (40, 36, 644, 1344), 0),
     "pad": ("desktop", (836, 36, 1344, 844), 0),
-    "sbar": ("search", (970, 480, 2870, 630), 75),
-    "sres": ("search", (970, 650, 2870, 2130), 30),
-    "start": ("start", (308, 1038, 1748, 2206), 60),
-    "control": ("control", (2635, 1135, 3485, 2205), 30),
-    "noti": ("notifications", (2640, 1273, 3533, 2206), 30),
+    "sbar": ("search", (970, 480, 2870, 630), 30),
+    "sres": ("search", (970, 650, 2870, 2135), 30),
+    "start": ("start", (308, 830, 1748, 2206), 30),
+    "control": ("control", (2670, 1000, 3520, 2206), 30),
+    "noti": ("notifications", (2640, 1243, 3533, 2206), 30),
     "files": ("files", (595, 275, 3245, 1926), 25),
     "pictures": ("pictures", (595, 275, 3245, 1926), 25),
     "store": ("store", (470, 150, 3370, 2101), 25),
@@ -564,13 +565,13 @@ def tree_rings(count=19, marked=(18, 13, 9, 3)):
 # ------------------------------------------------------------------ authored pages
 AUTHORED_PAGES = {
     "index.html": ("Meet SelvaraOS, a calm Linux desktop",
-                   "SelvaraOS Canopy Beta 1 is a beautiful, private Linux desktop for the computer you already have. Free, no telemetry, runs well on 4 GB."),
-    "features.html": ("SelvaraOS features", "A tour of SelvaraOS Canopy Beta 1: the taskbar, Control Center, Search, Files, Store, Rings and the privacy tools."),
-    "screenshots.html": ("SelvaraOS screenshots", "Real screenshots of SelvaraOS Canopy Beta 1: desktop, apps, Settings and privacy pages."),
-    "download.html": ("Download SelvaraOS Canopy Beta 1", "Download SelvaraOS Canopy Beta 1, check the file, and install it step by step. Requirements, verification and known limits."),
-    "releases.html": ("SelvaraOS Canopy Beta 1 release notes", "What is new in SelvaraOS Canopy Beta 1, what is not in it yet, and the road to Canopy 1.0."),
+                   "SelvaraOS Canopy Beta 2 is a beautiful, private Linux desktop for the computer you already have. Free, no telemetry, runs well on 4 GB."),
+    "features.html": ("SelvaraOS features", "A tour of SelvaraOS Canopy Beta 2: the taskbar, Control Center, Search, Files, Store, Rings and the privacy tools."),
+    "screenshots.html": ("SelvaraOS screenshots", "Real screenshots of SelvaraOS Canopy Beta 2: desktop, apps, Settings and privacy pages."),
+    "download.html": ("Download SelvaraOS Canopy Beta 2", "Download SelvaraOS Canopy Beta 2, check the file, and install it step by step. Requirements, verification and known limits."),
+    "releases.html": ("SelvaraOS Canopy Beta 2 release notes", "What is new in SelvaraOS Canopy Beta 2, what is not in it yet, and the road to Canopy 1.0."),
     "privacy.html": ("SelvaraOS privacy", "What SelvaraOS never sends, what can use the network, and how to see and control it."),
-    "faq.html": ("SelvaraOS questions and answers", "Answers about SelvaraOS Canopy Beta 1: requirements, installing, privacy, apps and updates."),
+    "faq.html": ("SelvaraOS questions and answers", "Answers about SelvaraOS Canopy Beta 2: requirements, installing, privacy, apps and updates."),
 }
 pages_dir = SRC / "pages"
 page_sources = {p.name for p in pages_dir.glob("*.html")}
@@ -579,7 +580,7 @@ if page_sources != set(AUTHORED_PAGES):
 
 if RELEASE["status"] == "available":
     DOWNLOAD_BUTTON = (f'<a class="btn btn-primary btn-lg" href="{html.escape(RELEASE["download_url"], quote=True)}" rel="noopener">'
-                       f'Download Beta 1</a>')
+                       f'Download Beta 2</a>')
     DOWNLOAD_BLOCK = (f'<div class="dl-card"><div class="dl-main"><h3>{html.escape(RELEASE_NAME)}</h3>'
                       f'<p class="muted">{html.escape(RELEASE.get("file_note", ""))}</p>'
                       f'<p class="actions">{DOWNLOAD_BUTTON}</p></div>'
@@ -587,7 +588,7 @@ if RELEASE["status"] == "available":
                       f'<div><dt>Size</dt><dd>{html.escape(RELEASE["size"])}</dd></div>'
                       f'<div><dt>SHA256</dt><dd><code class="hash">{SHA256}</code></dd></div></dl></div>')
 else:
-    DOWNLOAD_BUTTON = '<a class="btn btn-primary btn-lg" href="download.html#get">Download SelvaraOS Canopy Beta 1</a>'
+    DOWNLOAD_BUTTON = '<a class="btn btn-primary btn-lg" href="download.html#get">Download SelvaraOS Canopy Beta 2</a>'
     # Not published yet: the facts of the file are shown, the link is not.
     facts = "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in (
         ("File", html.escape(RELEASE.get("filename") or "")), ("Size", html.escape(RELEASE.get("size") or "")),
@@ -596,7 +597,7 @@ else:
                       '<p class="muted">The download opens on release day.</p>'
                       '<p class="actions"><span class="btn btn-primary btn-lg is-disabled" aria-disabled="true">Not available yet</span></p></div>'
                       f'<dl class="dl-facts">{facts}</dl></div>')
-FILENAME = RELEASE.get("filename") or "selvaraos-canopy-beta-1-amd64.iso"
+FILENAME = RELEASE.get("filename") or "selvaraos-canopy-beta-2-amd64.iso"
 VERIFY_LINE = (f'echo "{SHA256}  {FILENAME}" | sha256sum -c -' if SHA256
                else f'echo "PLACEHOLDER-SHA256  {FILENAME}" | sha256sum -c -')
 

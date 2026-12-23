@@ -49,6 +49,7 @@
   // ---- scroll tour
   var startOffset = 0, ticking = false;
   function measure() {
+    if (d.fullscreenElement) return;
     if (flat.matches) { stage.style.transform = ''; desk.style.transform = ''; intro.style.transform = ''; intro.style.opacity = ''; intro.style.visibility = ''; photo.style.opacity = ''; return; }
     stage.style.transform = '';
     // The desktop starts under the headline and ends centred above the captions.
@@ -65,7 +66,7 @@
   }
   function paint() {
     ticking = false;
-    if (flat.matches) return;
+    if (flat.matches || d.fullscreenElement) return;
     var p = progress();
     var t = Math.min(1, p / LEAD), e = 1 - Math.pow(1 - t, 3);
     photo.style.opacity = String(1 - t);
@@ -104,9 +105,17 @@
   d.addEventListener('keydown', function (ev) {
     var r = desk.getBoundingClientRect();
     if (r.bottom < 0 || r.top > w.innerHeight) return;
-    if (ev.key === 'Escape') { os.onuse(); os.shut(); }
+    if (ev.key === 'Escape') { os.onuse(); os.shut(); return; }
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     if (ev.key === '/' && !/input|textarea/i.test(ev.target.tagName)) { ev.preventDefault(); os.onuse(); os.show('search'); os.focusSearch(); }
   });
+  var fullBtn = d.querySelector('[data-full]');
+  if (desk.requestFullscreen) {
+    fullBtn.hidden = false;
+    fullBtn.addEventListener('click', function () { os.onuse(); desk.requestFullscreen().catch(function () {}); });
+    d.addEventListener('fullscreenchange', function () { setTimeout(function () { os.size(flat.matches && !d.fullscreenElement); measure(); }, 60); });
+    w.addEventListener('resize', function () { if (d.fullscreenElement) os.size(false); });
+  }
   if ('IntersectionObserver' in w) new IntersectionObserver(function (e) { os.active = e[e.length - 1].isIntersecting; }).observe(desk);
 
   w.addEventListener('scroll', onScroll, { passive: true });

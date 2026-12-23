@@ -37,7 +37,7 @@ Connect once and the computer remembers the network. Most home networks need onl
 
 ## Manage the networks you know
 
-1. Open Settings, then Wi-Fi & Internet.
+1. Open Settings, then Network, then Wi-Fi & Internet.
 2. Read the details of the network you are on: its speed and its address.
 3. Press Forget on a network you no longer want the computer to join by itself.
 4. Move a network up the list to join it first when several are in range.

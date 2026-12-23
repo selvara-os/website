@@ -16,7 +16,7 @@ Two problems that look serious and are usually one switch away. Take them in ord
 2. Look at the entry above the slider: it names the output in use. Choose the one you want, such as the speakers or the headphones.
 3. If your headphones are Bluetooth, click the Bluetooth symbol and check that they are connected.
 4. Play something and click an app's icon in the Dock with the middle button: a line through it means that app is muted on its own.
-5. Open Settings, then Sound, and check that the right output is chosen there too, and that the volume of each app is not at zero.
+5. Open Settings, then Display & sound, then Sound, and check that the right output is chosen there too, and that the volume of each app is not at zero.
 6. Restart the app that has no sound; some apps choose their output only when they start.
 
 {{screenshot: sound-settings}}
@@ -35,7 +35,7 @@ Two problems that look serious and are usually one switch away. Take them in ord
 ## When it still does not work
 
 1. Try another device on the same network: if it also fails, the problem is the network, not the computer.
-2. Open Settings, then Privacy, and check that Network Guard is not blocking the app you are using.
+2. Open Settings, then Privacy & users, then Privacy, and check that Network Guard is not blocking the app you are using.
 3. A page that will not load may be a website problem rather than a connection problem: try another site.
 4. If the sound is silent in one app only, the app's own audio settings may be set to a device that is not connected.
 

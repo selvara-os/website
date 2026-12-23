@@ -16,7 +16,7 @@ A second screen gives you more room. Plug it in and Selvara picks a sensible set
 
 1. Connect the screen with its cable, then turn it on and choose the right input on it.
 2. Wait a few seconds: the picture appears, and the second screen is placed to the right of the first.
-3. Open Settings, then Displays, to see both screens drawn to scale.
+3. Open Settings, then Display & sound, then Displays, to see both screens drawn to scale.
 
 ## Place them as they are on your desk
 
@@ -37,7 +37,7 @@ A second screen gives you more room. Plug it in and Selvara picks a sensible set
 
 1. Move a window from one screen to the other by dragging it across the edge.
 2. Unplug the second screen and your windows come back to the first; plug it in again and they return.
-3. On a laptop, closing the lid can turn the built-in screen off and keep the external one on; choose that in Settings, then Power.
+3. On a laptop, closing the lid can turn the built-in screen off and keep the external one on; choose that in Settings, then Energy, then Power.
 
 ## If something goes wrong
 

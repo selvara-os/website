@@ -14,7 +14,7 @@ One setting decides how much the computer holds back to save energy and how much
 
 ## Choose a profile
 
-1. Open Settings, then Power, or use the Control Center tile.
+1. Open Settings, then Energy, then Power, or use the Control Center tile.
 2. Pick one:
     - **Energy Saving**: the screen dims sooner, the processor holds back, the animations get shorter and Glass turns off, because you asked for it.
     - **Balanced**: the default. Full speed when you need it, quiet when you do not.
@@ -25,7 +25,7 @@ One setting decides how much the computer holds back to save energy and how much
 ## Read the battery
 
 1. Click the battery symbol in the top bar to see how much is left and how long it will last at the current pace.
-2. Open Settings, then Battery, to read Battery health: how much of its original capacity the battery still holds.
+2. Open Settings, then Energy, then Battery, to read Battery health: how much of its original capacity the battery still holds.
 3. Read the list of what used the most energy today, with the share of each app.
 4. Turn on the charge limit if you keep the computer plugged in all day; the battery then stops at the level you choose and lasts longer.
 
@@ -34,7 +34,7 @@ One setting decides how much the computer holds back to save energy and how much
 ## Small things that help
 
 1. Turn the brightness down in the Control Center; the screen is usually the largest drain.
-2. Close apps you are not using, or let the desktop show you which ones are heavy in Settings, then Battery.
+2. Close apps you are not using, or let the desktop show you which ones are heavy in Settings, then Energy, then Battery.
 3. Turn off Bluetooth and Wi-Fi when you are not using them.
 4. Use Energy Saving on a plane or in a lesson, and Performance only while gaming or rendering.
 

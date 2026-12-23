@@ -25,7 +25,7 @@ The Store is where you look for an app and install it with one button. Nothing i
 1. Watch the badge on the Store icon in the Dock: it counts the apps with an update waiting.
 2. Open the Store and choose Updates at the bottom of the sidebar.
 3. Press Update all, or update one app at a time.
-4. App updates live only in the Store; the system's own updates are in Settings, then Software Update.
+4. App updates live only in the Store; the system's own updates are in Settings, then Updates, then Software Update.
 
 ## Remove an app
 
@@ -37,7 +37,7 @@ The Store is where you look for an app and install it with one button. Nothing i
 
 1. On the page of an app, read the part that says what it may use: the camera, the microphone, your files, the screen.
 2. After you install it, the first time the app asks for one of those things, a window asks you whether to allow it.
-3. Change your answer later in Settings, then Privacy; see [App permissions](app-permissions.md).
+3. Change your answer later in Settings, then Privacy & users, then Privacy; see [App permissions](app-permissions.md).
 
 ## Good to know
 

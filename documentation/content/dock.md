@@ -37,7 +37,7 @@ The Dock is the row of icons at the bottom of the screen. It opens apps, shows w
 
 ## Make the Dock fit you
 
-1. Open Settings, then Dock & Launcher.
+1. Open Settings, then Desktop, then Taskbar.
 2. Turn on "Automatically hide and show the Dock" to keep the screen free; the Dock returns when the pointer reaches the bottom edge.
 3. Choose the size, the magnification and the place of the Dock: bottom, left or right.
 4. Choose how close, minimize and zoom look in the window buttons, and what a double-click on a title bar does.

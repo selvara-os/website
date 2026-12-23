@@ -9,12 +9,12 @@
     "tester_application": "https://forms.gle/Z6By2JMZiq7L3i2GA"
   },
   "release": {
-    "name": "SelvaraOS Canopy Beta 1",
+    "name": "SelvaraOS Canopy Beta 2",
     "status": "available",
     "candidate_window": "when it is ready",
     "candidate_window_title": "When it is ready",
-    "download_url": "https://updates.selvaraos.org/iso/selvaraos-canopy-beta-1-amd64.iso",
-    "filename": "selvaraos-canopy-beta-1-amd64.iso",
+    "download_url": "https://updates.selvaraos.org/iso/selvaraos-canopy-beta-2-amd64.iso",
+    "filename": "selvaraos-canopy-beta-2-amd64.iso",
     "size": "3.2 GB",
     "sha256": "009664f5ad316a28da3a95af57a11fb54c20f3b9e6da1622e02e804fa8007ac7"
   }

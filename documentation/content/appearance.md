@@ -41,10 +41,10 @@ The look of Selvara is a few settings that apply to every app at once, with no r
 
 ## The rest of the look
 
-1. Open Settings, then Wallpaper, to choose a picture or a folder of pictures that change by themselves.
-2. Open Settings, then Pointer Style, to pick the pointer.
+1. Open Settings, then Appearance, then Wallpaper, to choose a picture or a folder of pictures that change by themselves.
+2. Open Settings, then Appearance, then Pointer, to pick the pointer.
 3. Open Settings, then Top Bar, to decide what the bar shows.
-4. Open Settings, then Lock Screen, to choose its picture and clock, when the computer locks, and which apps may show notifications there. The preview at the top changes as you choose.
+4. Open Settings, then Appearance, then Lock Screen, to choose its picture and clock, when the computer locks, and which apps may show notifications there. The preview at the top changes as you choose.
 
 ## If something goes wrong
 

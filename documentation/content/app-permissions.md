@@ -19,7 +19,7 @@ An app that needs your camera, your microphone or your files asks you first. You
 
 ## See and change the answers
 
-1. Open Settings, then Privacy.
+1. Open Settings, then Privacy & users, then Privacy.
 2. Choose what you want to review: the camera, the microphone, screen recording, files and folders, or your location.
 3. Read the list of apps: each one shows whether it may use that thing.
 4. Turn an app off to take the permission back at once; the app asks again the next time it needs it.

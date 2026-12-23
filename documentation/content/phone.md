@@ -32,7 +32,7 @@ With your phone paired, its notifications arrive on the desktop, files travel be
 
 1. Nothing here works until you pair: the computer does not look for phones before that.
 2. All of it travels inside your own network, never through the internet.
-3. Open Settings, then Privacy to read that the phone link is listed there and to turn it off completely.
+3. Open Settings, then Privacy & users, then Privacy to read that the phone link is listed there and to turn it off completely.
 4. Press Unpair on a phone you no longer use; the connection ends at once.
 5. Pairing works with phones on the same network only; if the phone is on mobile data, it will not appear.
 

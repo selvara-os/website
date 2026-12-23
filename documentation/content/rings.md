@@ -14,7 +14,7 @@ A Ring is a saved picture of the system taken before something important changes
 
 ## Look at your Rings
 
-1. Open Rings from the grid of all apps, or from Settings, then Rings.
+1. Open Rings from the grid of all apps, or from Settings, then Updates, then Rings.
 2. The window shows the Rings as the rings of a tree: the newest is on the outside.
 3. Click a Ring, or move with the arrow keys, to select it.
 4. Read beside the trunk when it was made, why ("Before an update", "Before installing a driver", "Made by you"), and what changed after it.
@@ -43,7 +43,7 @@ A Ring is a saved picture of the system taken before something important changes
 
 ## Settings and space
 
-1. In Settings, then Rings, turn automatic Rings on or off, and choose when Selvara should warn you about space.
+1. In Settings, then Updates, then Rings, turn automatic Rings on or off, and choose when Selvara should warn you about space.
 2. Read how many Rings you have and how much room is left.
 3. Delete a Ring and confirm. The Ring made before the last update cannot be deleted, and the button says why.
 4. When space runs short, a notification appears; you can delete the oldest Ring, raise the limit or pause automatic Rings.

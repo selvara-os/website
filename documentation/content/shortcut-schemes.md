@@ -14,7 +14,7 @@ The same key combination can mean different things on different systems. Selvara
 
 ## Choose a scheme
 
-1. Open Settings, then Keyboard Shortcuts.
+1. Open Settings, then Keyboard & mouse, then Shortcuts.
 2. Choose **Linux** if you come from Windows or Linux: Ctrl for copy, paste, save and the other app commands; Super for the system, such as Spotlight, Panorama and tiling.
 3. Choose **macOS** if you come from a Mac: the key next to the space bar acts as Command, so the thumb reaches copy, paste, save, quit and Spotlight exactly where it used to be.
 4. Close the window: the change applies at once, and it stays after a restart.

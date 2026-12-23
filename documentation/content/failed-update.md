@@ -12,7 +12,7 @@ An update that stops leaves the computer as it was: the message says "Nothing wa
 
 ## Read the message first
 
-1. Open Settings, then Software Update, and find the entry that failed.
+1. Open Settings, then Updates, then Software Update, and find the entry that failed.
 2. Read the line under it: it says in plain words whether something was changed and what to do next.
 3. Press Show details, then Copy details, if you want to keep the exact list for help later.
 4. Press Try Again once. A network problem solved by waiting is the most common case.
@@ -28,7 +28,7 @@ An update that stops leaves the computer as it was: the message says "Nothing wa
 ## If the update stopped while installing
 
 1. Leave the window open until it ends by itself; the system finishes or stops the work and says which.
-2. Restart when asked, then open Settings, then Software Update, to see the state.
+2. Restart when asked, then open Settings, then Updates, then Software Update, to see the state.
 3. If it offers the same update again, take it: the first attempt left nothing behind.
 
 ## If the computer does not start afterwards

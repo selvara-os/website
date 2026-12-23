@@ -35,12 +35,21 @@
       a.addEventListener('click', function (e) {
         e.preventDefault();
         var im = a.querySelector('img');
-        img.src = a.getAttribute('href'); img.alt = im ? im.alt : '';
+        // The picture before this one would stay in sight until the new one
+        // has arrived: empty the frame first, and show the small picture of
+        // the page meanwhile.
+        img.removeAttribute('src');
+        img.alt = im ? im.alt : '';
+        dlg.style.setProperty('--wait', im && im.currentSrc ? 'url("' + im.currentSrc + '")' : 'none');
+        dlg.classList.add('is-loading');
+        img.src = a.getAttribute('href');
         var fc = a.parentNode.querySelector('figcaption'); cap.textContent = fc ? fc.textContent : '';
         dlg.showModal();
         // On a phone the picture is wider than the screen: start in the middle.
         var centre = function () { dlg.scrollLeft = (dlg.scrollWidth - dlg.clientWidth) / 2; };
-        if (img.complete) centre(); else img.onload = centre;
+        var ready = function () { dlg.classList.remove('is-loading'); centre(); };
+        img.onload = img.onerror = ready;
+        if (img.complete && img.naturalWidth) ready();
       });
     });
     dlg.addEventListener('click', function (e) { if (e.target !== img) dlg.close(); });

@@ -27,7 +27,7 @@ Spotlight finds an app, a file, a settings page or a sum without opening anythin
 
 ## Keep it private
 
-1. Open Settings, then Search.
+1. Open Settings, then Apps & search, then Search.
 2. Leave "Search inside files" off if you prefer that Spotlight looks only at names; when it is on, an index of your own files is kept on this computer.
 3. Leave Ask off unless you want it: Ask sends the words you type to the AI provider whose key you enter, and that provider sees them.
 4. Read the note on the page: Selvara itself collects nothing from what you search.

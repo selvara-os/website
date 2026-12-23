@@ -10,7 +10,7 @@ The 34 English user guides in `content/` were imported from the Canopy source tr
 
 Guide articles are documentation snapshots, not verification records. The project-status chapters distinguish code presence, test evidence, VM evidence, physical-hardware evidence, provisional status, planned work and undocumented areas. Do not mark a whole product or package verified from a passing unit test or a package directory alone.
 
-The edition currently describes the configured identity in the project source: SelvaraOS Canopy Beta 1, version `0.1.0~beta1`, channel `beta`. The source worktree used for research contained uncommitted changes. This identity does not prove that the exact source tree was built into a published image.
+The edition currently describes the configured identity in the project source: SelvaraOS Canopy Beta 2, version `0.1.0~beta2`, channel `beta`. The source worktree used for research contained uncommitted changes. This identity does not prove that the exact source tree was built into a published image.
 
 ## Build
 

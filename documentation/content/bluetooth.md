@@ -23,13 +23,13 @@ Bluetooth connects headphones, speakers, a mouse, a keyboard or a phone without 
 1. Click the Bluetooth symbol to see the connected devices.
 2. Read the battery next to a wireless mouse, keyboard or headphones: a level that starts with a tilde, such as ~70%, is an approximate figure the device reports in steps of ten.
 3. Click a device to disconnect it without forgetting it; click it again to reconnect.
-4. Choose the headphones as the sound output in the Island or in Settings, then Sound, if the sound stays on the speakers.
+4. Choose the headphones as the sound output in the Island or in Settings, then Display & sound, then Sound, if the sound stays on the speakers.
 
 {{screenshot: bluetooth-settings}}
 
 ## Manage the devices
 
-1. Open Settings, then Bluetooth.
+1. Open Settings, then Network, then Bluetooth.
 2. Read every paired device and turn off "Connect automatically" for one you do not want to join by itself.
 3. Press Remove on a device you no longer use; you can pair it again at any time.
 4. Keep Bluetooth off when you do not need it: it saves battery and closes one way in.

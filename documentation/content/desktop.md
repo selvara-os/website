@@ -37,8 +37,8 @@ Settings offers three layouts: Taskbar, Dock with top bar, and Dock without top 
 ## Make it yours
 
 1. Open Settings, then Appearance, to choose light or dark and the accent color.
-2. Open Settings, then Taskbar, to move the taskbar, hide it or change its size.
-3. Open Settings, then Wallpaper, to put your own picture behind the windows.
+2. Open Settings, then Desktop, then Taskbar, to move the taskbar, hide it or change its size.
+3. Open Settings, then Appearance, then Wallpaper, to put your own picture behind the windows.
 
 {{screenshot: desktop-appearance-page}}
 

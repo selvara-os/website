@@ -25,7 +25,7 @@ Two windows side by side fill a screen better than one. Selvara places them for 
 
 ## Automatic tiling, if you want it
 
-1. Open Settings, then Dock & Launcher, or use the Control Center tile, and turn on automatic tiling.
+1. Open Settings, then Desktop, then Taskbar, or use the Control Center tile, and turn on automatic tiling.
 2. Every new window takes its place in a grid and never overlaps another.
 3. Move a window to swap it with its neighbour; drag its edge to make it larger or smaller.
 4. Turn it off again whenever you want windows to float as usual.
@@ -34,7 +34,7 @@ Two windows side by side fill a screen better than one. Selvara places them for 
 
 1. Use the window shortcuts to move the focused window to the left or right half, to a corner, or to full screen.
 2. Use the focus shortcuts to jump between tiled windows without the mouse.
-3. The exact key combinations follow your scheme: Super with the Linux shortcuts, Cmd with the macOS ones. They are all listed in Settings, then Keyboard Shortcuts.
+3. The exact key combinations follow your scheme: Super with the Linux shortcuts, Cmd with the macOS ones. They are all listed in Settings, then Keyboard & mouse, then Shortcuts.
 
 {{screenshot: tiling-shortcuts}}
 

@@ -14,7 +14,7 @@ One page shows what fills each disk, what you can remove, and what you can do wi
 
 ## See what fills a disk
 
-1. Open Settings, then Storage.
+1. Open Settings, then System, then Storage.
 2. Read the bar of each drive: Apps, Documents, Pictures, Videos, Music, System, Rings and Other, then the free space.
 3. Click a drive to read its details: name, model, size, file system, health and whether it is connected.
 4. Click Apps to see every installed app with the space it takes, including its data; sort by size to find the heavy ones, and press Uninstall or Clear cache there.

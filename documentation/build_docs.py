@@ -272,7 +272,7 @@ def build_pdf(site_root: Path, entries: list[dict], output: Path, stamp: str) ->
     story = [Spacer(1, 38*mm), Paragraph("SelvaraOS", styles["CoverTitle"]),
         Paragraph("Complete Manual", styles["CoverTitle"]),
         Paragraph("A source-based guide to using SelvaraOS and understanding its project structure.", styles["CoverSub"]),
-        Spacer(1, 7*mm), Paragraph(f"SelvaraOS Canopy Beta 1 - {stamp}", styles["DocBody"]),
+        Spacer(1, 7*mm), Paragraph(f"SelvaraOS Canopy Beta 2 - {stamp}", styles["DocBody"]),
         Spacer(1, 4*mm), Paragraph("SelvaraOS is a beta. Keep a copy of your important files.", styles["DocCallout"]),
         Paragraph("This manual and the website are built from the same articles.", styles["DocBody"]),
         PageBreak(), Paragraph("Contents", styles["ContentsTitle"])]
@@ -440,7 +440,7 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
         fail("article IDs must be unique")
     # The articles a new person needs come first in their group, the rest by title.
     first = ["desktop", "taskbar", "activity-pill", "control-center", "spotlight", "window-tiling", "panorama",
-             "whats-new-beta-1", "store", "install-app-file", "updates", "rings"]
+             "whats-new-beta-2", "store", "install-app-file", "updates", "rings"]
     entries.sort(key=lambda e: (GROUP_ORDER.index(e["category"]),
         first.index(e["slug"]) if e["slug"] in first else len(first), e["title"].casefold()))
     by_id = {e["slug"]: e for e in entries}
@@ -486,7 +486,7 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
 </nav>
 <div class="docs-download"><p><strong>Need help with a problem?</strong> Our Discord server has a troubleshooting channel. Open a ticket there and we will help you.</p><a class="btn btn-primary" href="{ticket}" rel="noopener">Get help on Discord</a></div>
 <div class="docs-topics">{topics}</div>
-<div class="docs-download"><p>{len(entries)} articles for SelvaraOS Canopy Beta 1, updated {stamp}.</p>{download}</div>
+<div class="docs-download"><p>{len(entries)} articles for SelvaraOS Canopy Beta 2, updated {stamp}.</p>{download}</div>
 </section>'''
     page_function("documentation/index.html", "SelvaraOS Documentation",
         "English SelvaraOS user and developer documentation with local search and a complete downloadable manual.", index_body,

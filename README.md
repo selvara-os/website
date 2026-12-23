@@ -23,7 +23,7 @@ The build stops with a file-specific message if required fields, categories or c
 
 Put the picture in `screenshots/` and describe it in `shots.json`: file, title, caption, alternative text and gallery group. The build writes WebP files in several widths. In a page, `{{shot:name}}` places a picture and `{{GALLERY}}` lists every picture that has a gallery group.
 
-The wallpaper "Sentiero di luce" in the Beta 1 pictures is a photograph by John Towner, as credited in the system.
+The wallpaper "Sentiero di luce" in the Beta 2 pictures is a photograph by John Towner, as credited in the system.
 
 ## Building and previewing
 

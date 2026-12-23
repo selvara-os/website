@@ -3,7 +3,7 @@ title: The three kinds of updates
 category: system
 keywords: [updates, security update, quick fix, release, restart, update tonight]
 settings_page: kcm_{id}_updates
-related: [rings.md, failed-update.md, whats-new-beta-1.md]
+related: [rings.md, failed-update.md, whats-new-beta-2.md]
 ---
 
 # The three kinds of updates
@@ -14,10 +14,10 @@ Selvara presents updates as releases, the way an app does, and not as a pile of 
 
 ## See what is available
 
-1. Open Settings, then Software Update.
+1. Open Settings, then Updates, then Software Update.
 2. Press Check Now. Selvara checks once a day by itself if you leave "Check for updates once a day" on; until you press something, nothing is downloaded, except the security fixes that install by themselves while "Install security updates automatically" is on.
 3. Read the list. Each entry says which kind it is:
-    - **Selvara Update**: a new release, with its name, such as Canopy Beta 1, short notes, the size and one button.
+    - **Selvara Update**: a new release, with its name, such as Canopy Beta 2, short notes, the size and one button.
     - **Selvara Quick Fix**: a small urgent repair to Selvara itself. It installs right away.
     - **Security Update**: one item that carries the day's security fixes. It installs right away.
 4. Open Show details on any entry to read the list of what changes. Copy Details puts that list on the clipboard if you need to ask for help.
@@ -32,7 +32,7 @@ Selvara presents updates as releases, the way an app does, and not as a pile of 
 
 ## After an update
 
-1. Open Settings, then About, to read the exact release name you are running.
+1. Open Settings, then System, then About, to read the exact release name you are running.
 2. Read What's New from the Welcome app to see what changed for you.
 3. Look in the Store for app updates: apps update there, not here, and the Store icon in the Dock carries a badge while something waits.
 

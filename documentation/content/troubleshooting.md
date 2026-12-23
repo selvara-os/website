@@ -20,7 +20,7 @@ This is the one procedure for a computer that does not start, whether it follows
 2. If nothing appears, hold the power button until the computer turns off, then turn it on again.
 3. While it starts, the start menu appears for three seconds: press an arrow key to stop the countdown.
 4. Choose **Go back to a ring** and pick the newest Ring, the one made just before the problem began. The computer starts as it was then; your documents are untouched, because they are never part of a Ring. See [Rings: go back in time](rings.md).
-5. If it starts but the picture is wrong or black, restart and choose **Safe Graphics** instead. It starts the computer with the simplest possible picture and always reaches the desktop. Then open Settings, then System Drivers, and press Go back to the previous drivers if you changed one recently.
+5. If it starts but the picture is wrong or black, restart and choose **Safe Graphics** instead. It starts the computer with the simplest possible picture and always reaches the desktop. Then open Settings, then System, then Drivers, and press Go back to the previous drivers if you changed one recently.
 6. If neither works, open the recovery menu from the start menu; it is described below.
 
 ## The start menu, and what is in it
@@ -40,7 +40,7 @@ This is the one procedure for a computer that does not start, whether it follows
 1. An update that stopped halfway: see [An update that did not finish](failed-update.md).
 2. No sound, or no Wi-Fi: see [No sound or no Wi-Fi](no-sound-no-wifi.md).
 3. A program that will not open, a printer that is not found, a drive that does not appear: read the guide of that subject first; the last section of each one points back here.
-4. If you need to ask for help, open Settings, then About, and press Create Hardware Report: it collects what is needed in one file, and nothing is sent anywhere.
+4. If you need to ask for help, open Settings, then System, then About, and press Create Hardware Report: it collects what is needed in one file, and nothing is sent anywhere.
 
 {{screenshot: troubleshooting-about}}
 

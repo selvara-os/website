@@ -14,7 +14,7 @@ A driver is the part of the system that talks to a piece of hardware. Selvara ch
 
 ## See what is in use
 
-1. Open Settings, then System Drivers.
+1. Open Settings, then System, then Drivers.
 2. Read the row of each graphics card: the name of the card and the driver in use.
 3. "Built into the system" means the driver that came with Selvara and needs nothing from you.
 4. Read below each card whether a newer tested driver is available, and what it brings.
@@ -38,7 +38,7 @@ A driver is the part of the system that talks to a piece of hardware. Selvara ch
 
 1. Driver updates arrive through Software Update as a Quick Fix, only after the version has been tested on Selvara.
 2. Selvara checks for them once a day with the other updates, and never installs one by itself.
-3. On a laptop with two graphics cards, the desktop uses the one that saves energy and the other one starts for games and heavy apps; choose that per app in Settings, then Graphics.
+3. On a laptop with two graphics cards, the desktop uses the one that saves energy and the other one starts for games and heavy apps; choose that per app in Settings, then System, then Graphics.
 
 ## If something goes wrong
 

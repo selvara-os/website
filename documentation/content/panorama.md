@@ -29,8 +29,8 @@ Panorama pulls every open window into one view, so you never have to hunt for on
 ## Work with desktops
 
 1. Swipe left or right with three or four fingers to move to the next desktop; the windows slide with your fingers.
-2. Or use the desktop shortcuts listed in Settings, then Keyboard Shortcuts.
-3. Open Settings, then Desktops, to add a desktop, remove one or give it a name.
+2. Or use the desktop shortcuts listed in Settings, then Keyboard & mouse, then Shortcuts.
+3. Open Settings, then Desktop, then Desktops, to add a desktop, remove one or give it a name.
 4. Keep the windows of one job on one desktop: Panorama then shows them together.
 
 ## See the desktop alone

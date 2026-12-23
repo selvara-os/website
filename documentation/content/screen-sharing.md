@@ -30,7 +30,7 @@ In a video call you can show one window or the whole screen. Selvara asks every 
 1. Share one window rather than the whole screen: the rest of your desktop stays private, and so do notifications that pop up elsewhere.
 2. Close what you do not want seen before you press Share, in the window you share.
 3. Choose Don't Allow if you pressed Share Screen by mistake: the app cannot see anything.
-4. Read what the app may do in Settings, then Privacy, under screen recording; see [App permissions](app-permissions.md).
+4. Read what the app may do in Settings, then Privacy & users, then Privacy, under screen recording; see [App permissions](app-permissions.md).
 
 {{screenshot: screen-share-permissions}}
 
