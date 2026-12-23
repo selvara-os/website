@@ -79,3 +79,4 @@
   .docs-card{padding:20px 22px}
   .docs-sidebar nav a,.docs-home-link{padding:10px 8px;font-size:16px}
 }
+.docs-shortcuts + .docs-download { margin-top: 40px; }

@@ -10,6 +10,8 @@ related: [failed-update.md, no-sound-no-wifi.md, rings.md]
 
 Most problems have a short path out. This guide covers a computer that does not start normally or shows a black screen; the other two common cases have their own guide.
 
+**Want help from a person?** Our Discord server has a [troubleshooting channel](https://discord.gg/KttaWj8t5y): open a ticket there and we will help you. What to write in the ticket is at the end of this guide.
+
 ## The computer does not start or the screen stays black
 
 This is the one procedure for a computer that does not start, whether it follows an update, a driver change or nothing you know of. Go down the steps and stop as soon as the desktop appears.
@@ -46,7 +48,7 @@ This is the one procedure for a computer that does not start, whether it follows
 
 If none of this helps, ask us. You need a Discord account.
 
-1. Open [the ticket channel of our Discord server](https://discord.gg/wGJ56eGv3G) and create a ticket there.
+1. Open [the ticket channel of our Discord server](https://discord.gg/KttaWj8t5y) and create a ticket there.
 2. Say what you were doing, what happened and which computer you have.
 3. Add a photo or a screenshot of the problem.
 4. If the desktop still opens, add the hardware report described above. Read it first, and send it only if you are happy with what it says.

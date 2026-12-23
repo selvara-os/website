@@ -41,7 +41,7 @@ Two problems that look serious and are usually one switch away. Take them in ord
 
 ## If something goes wrong
 
-If both are still dead, or the computer behaves strangely in other ways, see [When something goes wrong](troubleshooting.md). If that does not help, [open a ticket on Discord](https://discord.gg/wGJ56eGv3G).
+If both are still dead, or the computer behaves strangely in other ways, see [When something goes wrong](troubleshooting.md). If that does not help, [open a ticket on Discord](https://discord.gg/KttaWj8t5y).
 
 ```steps
 # Machine-readable steps for the walkthrough harness, not shown in the app.

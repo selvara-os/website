@@ -43,7 +43,7 @@ Follow the steps in [The computer does not start or the screen stays black](trou
 
 ## If something goes wrong
 
-If the computer does not start even from a Ring, the last steps of [the start procedure](troubleshooting.md) cover it. If that does not help, [open a ticket on Discord](https://discord.gg/wGJ56eGv3G).
+If the computer does not start even from a Ring, the last steps of [the start procedure](troubleshooting.md) cover it. If that does not help, [open a ticket on Discord](https://discord.gg/KttaWj8t5y).
 
 ```steps
 # Machine-readable steps for the walkthrough harness, not shown in the app.

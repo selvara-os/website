@@ -484,8 +484,8 @@ def build_documentation(site_root: Path, output_root: Path, page_function, stamp
 <a class="docs-card" href="troubleshooting.html"><strong>Something is wrong</strong><span>Find a fix or report a problem</span></a>
 <a class="docs-card" href="development-and-build.html"><strong>Build it yourself</strong><span>Source code, builds and tests</span></a>
 </nav>
+<div class="docs-download"><p><strong>Need help with a problem?</strong> Our Discord server has a troubleshooting channel. Open a ticket there and we will help you.</p><a class="btn btn-primary" href="{ticket}" rel="noopener">Get help on Discord</a></div>
 <div class="docs-topics">{topics}</div>
-<div class="docs-download"><p><strong>Still stuck?</strong> Open a ticket in our Discord server and we will help you.</p><a class="btn btn-primary" href="{ticket}" rel="noopener">Open a ticket</a></div>
 <div class="docs-download"><p>{len(entries)} articles for SelvaraOS Canopy Beta 1, updated {stamp}.</p>{download}</div>
 </section>'''
     page_function("documentation/index.html", "SelvaraOS Documentation",
